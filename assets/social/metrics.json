@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T05:17:49.911Z",
+ "updatedAt": "2026-12-29T12:34:20.869Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2823,6 +2823,9 @@
   "auto-2026-11-22/26-u-bogothai-com": {
    "telegram": {
     "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -5959,6 +5962,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-26/06-u-smartfit-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-26/10-u-smcsdn-com": {
    "telegram": {
     "views": 1
@@ -5990,6 +5998,19 @@
   "auto-2026-12-27/04-u-sonda-com": {
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-27/04-u-spabuenosaires-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
+  "auto-2026-12-27/09-u-sparkynearby-com-au": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -7380,6 +7401,11 @@
     "views": 1
    }
   },
+  "live/2026-12-29": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -8656,6 +8682,11 @@
     "views": 1
    }
   },
+  "runs-100/67-elespectador": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9554,17 +9585,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 799,
-   "answered": 771,
-   "insights": 771,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AimT36ntyv9YoogU4YTOqHH\"}"
+   "asked": 810,
+   "answered": 782,
+   "insights": 782,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A4iA8EnMs4-3GVtJWKWcr7R\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-29T05:17:49.911Z",
+   "at": "2026-12-29T12:34:20.869Z",
    "history": [
     {
      "date": "2026-11-05",
