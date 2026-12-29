@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-28",
- "generatedAt": "2026-12-28T23:50:14.139Z",
+ "day": "2026-12-29",
+ "generatedAt": "2026-12-29T21:13:12.725Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-28T23:50:14.139Z",
+  "at": "2026-12-29T21:13:12.725Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -25,11 +25,11 @@
   },
   "eligibleInWindow": 129,
   "sampleKeys": [
-   "auto-2026-11-18/40-u-aktia-fi",
-   "auto-2026-11-19/39-u-anc-ua",
-   "auto-2026-11-20/38-u-auchan-pt",
-   "auto-2026-11-21/37-u-belot-bg",
-   "auto-2026-11-22/36-u-boursesqma-com"
+   "auto-2026-11-18/41-u-aktionis-ch",
+   "auto-2026-11-19/40-u-ancanaliving-com",
+   "auto-2026-11-22/37-u-bowlanedental-com",
+   "auto-2026-11-22/44-u-buale-cl",
+   "auto-2026-11-22/50-u-bruehwiler-sanitaer-ch"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-28T23:50:14.139Z",
+  "at": "2026-12-29T21:13:12.725Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-28T23:50:14.139Z",
+  "at": "2026-12-29T21:13:12.725Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,11 +554,11 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-28T23:50:14.139Z",
+  "at": "2026-12-29T21:13:12.725Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 30,
+    "sent": 32,
     "failed": 0,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-28) — 4 agents\nScout: 129 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-29) — 4 agents\nScout: 129 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
