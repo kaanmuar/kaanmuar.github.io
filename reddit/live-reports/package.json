@@ -10,10 +10,10 @@
     "upload": "node scripts/build.mjs && devvit upload"
   },
   "devDependencies": {
-    "@devvit/web": "0.15.6",
+    "@devvit/web": "0.15.9",
     "@fontsource/instrument-serif": "^5.2.8",
     "@fontsource/inter": "^5.2.8",
-    "devvit": "0.15.6",
+    "devvit": "0.15.9",
     "esbuild": "0.28.2"
   },
   "engines": {
