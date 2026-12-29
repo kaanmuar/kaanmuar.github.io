@@ -1413,22 +1413,22 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "621",
-    "at": "2026-12-29T02:31:27.796Z",
+    "id": "631",
+    "at": "2026-12-29T05:16:04.642Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/621",
-    "checked": "2026-12-29T02:31:30.473Z"
+    "url": "https://t.me/qalab_live/631",
+    "checked": "2026-12-29T05:16:06.172Z"
    }
   ],
   "auto-2026-11-22/26-u-bogothai-com": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "628",
-    "at": "2026-12-29T02:31:45.716Z",
+    "id": "638",
+    "at": "2026-12-29T05:16:19.444Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/628",
-    "checked": "2026-12-29T02:31:48.301Z"
+    "url": "https://t.me/qalab_live/638",
+    "checked": "2026-12-29T05:16:23.601Z"
    }
   ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
@@ -3794,22 +3794,22 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "622",
-    "at": "2026-12-29T02:31:30.473Z",
+    "id": "632",
+    "at": "2026-12-29T05:16:06.172Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/622",
-    "checked": "2026-12-29T02:31:33.223Z"
+    "url": "https://t.me/qalab_live/632",
+    "checked": "2026-12-29T05:16:07.798Z"
    }
   ],
   "auto-2026-12-24/10-u-sanitariabuceo-com": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "629",
-    "at": "2026-12-29T02:31:48.301Z",
+    "id": "639",
+    "at": "2026-12-29T05:16:23.601Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/629",
-    "checked": "2026-12-29T02:31:51.062Z"
+    "url": "https://t.me/qalab_live/639",
+    "checked": "2026-12-29T05:16:25.341Z"
    }
   ],
   "auto-2026-12-24/12-u-sanitariosjimenez-com": [
@@ -3893,22 +3893,22 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "623",
-    "at": "2026-12-29T02:31:33.223Z",
+    "id": "633",
+    "at": "2026-12-29T05:16:07.798Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/623",
-    "checked": "2026-12-29T02:31:35.634Z"
+    "url": "https://t.me/qalab_live/633",
+    "checked": "2026-12-29T05:16:12.515Z"
    }
   ],
   "auto-2026-12-25/08-u-serviciosberrocal-com": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "630",
-    "at": "2026-12-29T02:31:51.062Z",
+    "id": "640",
+    "at": "2026-12-29T05:16:25.341Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/630",
-    "checked": "2026-12-29T02:31:54.347Z"
+    "url": "https://t.me/qalab_live/640",
+    "checked": "2026-12-29T05:16:26.750Z"
    }
   ],
   "auto-2026-12-25/11-u-servimaninst-com": [
@@ -3970,21 +3970,21 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "624",
-    "at": "2026-12-29T02:31:35.634Z",
+    "id": "634",
+    "at": "2026-12-29T05:16:12.515Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/624",
-    "checked": "2026-12-29T02:31:37.701Z"
+    "url": "https://t.me/qalab_live/634",
+    "checked": "2026-12-29T05:16:13.592Z"
    }
   ],
   "auto-2026-12-26/06-u-smartfit-cl": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-29T02:31:54.347Z",
+    "at": "2026-12-29T05:16:26.750Z",
     "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 33",
-    "checked": "2026-12-29T02:31:55.894Z"
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 37",
+    "checked": "2026-12-29T05:16:27.351Z"
    }
   ],
   "auto-2026-12-26/10-u-smcsdn-com": [
@@ -4013,42 +4013,42 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "625",
-    "at": "2026-12-29T02:31:37.701Z",
+    "id": "635",
+    "at": "2026-12-29T05:16:13.592Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/625",
-    "checked": "2026-12-29T02:31:40.136Z"
+    "url": "https://t.me/qalab_live/635",
+    "checked": "2026-12-29T05:16:14.452Z"
    }
   ],
   "auto-2026-12-27/03-u-spabelgrano-com": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "626",
-    "at": "2026-12-29T02:31:40.136Z",
+    "id": "636",
+    "at": "2026-12-29T05:16:14.452Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/626",
-    "checked": "2026-12-29T02:31:42.364Z"
+    "url": "https://t.me/qalab_live/636",
+    "checked": "2026-12-29T05:16:18.568Z"
    }
   ],
   "auto-2026-12-27/04-u-spabuenosaires-com": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-29T02:31:55.894Z",
+    "at": "2026-12-29T05:16:27.351Z",
     "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 32",
-    "checked": "2026-12-29T02:31:56.996Z"
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 36",
+    "checked": "2026-12-29T05:16:28.314Z"
    }
   ],
   "auto-2026-12-27/09-u-sparkynearby-com-au": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-29T02:31:56.996Z",
+    "at": "2026-12-29T05:16:28.314Z",
     "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 31",
-    "checked": "2026-12-29T02:31:58.082Z"
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 36",
+    "checked": "2026-12-29T05:16:28.780Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -6102,21 +6102,21 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "627",
-    "at": "2026-12-29T02:31:42.364Z",
+    "id": "637",
+    "at": "2026-12-29T05:16:18.568Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/627",
-    "checked": "2026-12-29T02:31:45.715Z"
+    "url": "https://t.me/qalab_live/637",
+    "checked": "2026-12-29T05:16:19.444Z"
    }
   ],
   "runs-100/67-elespectador": [
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-29T02:31:58.082Z",
+    "at": "2026-12-29T05:16:28.780Z",
     "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 29",
-    "checked": "2026-12-29T02:31:59.190Z"
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 36",
+    "checked": "2026-12-29T05:16:29.144Z"
    }
   ],
   "runs-2026-10/01-govuk": [
