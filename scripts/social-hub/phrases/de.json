@@ -346,6 +346,10 @@
   "text": "Fügen Sie auf jeder Seite einen Viewport „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone nicht kleiner werden …",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not…": {
+  "text": "Fügen Sie jeder Seite ein Ansichtsfenster „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone nicht…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Fügen Sie jeder Seite ein Ansichtsfenster „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone…",
   "machine": true
@@ -614,6 +618,10 @@
  },
  "But ⟦1⟧ cookies are sent without Secure, and ⟦2⟧ session cookies are readable by scripts.": {
   "text": "Aber ⟦1⟧ Cookies werden ohne Secure gesendet und ⟦2⟧ Sitzungscookies sind von Skripten lesbar.",
+  "machine": true
+ },
+ "But ⟦1⟧ Core Web Vitals got worse for real phone visitors over six months.": {
+  "text": "Aber ⟦1⟧ Die Core Web Vitals verschlechterten sich für echte Telefonbesucher im Laufe von sechs Monaten.",
   "machine": true
  },
  "But ⟦1⟧ Core Web Vitals got worse for real visitors over six months.": {
@@ -1555,6 +1563,10 @@
  },
  "First fix: measurement.": {
   "text": "Erste Lösung: Messung.",
+  "machine": true
+ },
+ "First fix: meta descriptions.": {
+  "text": "Erster Fix: Meta-Beschreibungen.",
   "machine": true
  },
  "First fix: noindex.": {
@@ -2681,6 +2693,10 @@
   "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden ...",
   "machine": true
  },
+ "Resize images to at most twice the width they are…": {
+  "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte ihrer Breite.",
+  "machine": true
+ },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Mustern Sie das UA-Tag aus; speisen Sie eine GA4-Property über Tag Manager oder gtag, nicht beides.",
  "Return a real ⟦1⟧ status for unknown paths, with a helpful page, so search engines drop dead URLs.": "Liefern Sie für unbekannte Pfade einen echten ⟦1⟧-Status mit hilfreicher Seite, damit Suchmaschinen tote URLs entfernen.",
  "Return a real ⟦1⟧ status for unknown URLs, with a helpful page and a search box.": "Liefern Sie für unbekannte URLs einen echten ⟦1⟧-Status, mit hilfreicher Seite und Suchfeld.",
@@ -3110,6 +3126,10 @@
  },
  "Start here: pinch-zoom.": {
   "text": "Beginnen Sie hier: Pinch-Zoom.",
+  "machine": true
+ },
+ "Start here: real-user speed.": {
+  "text": "Beginnen Sie hier: Echte Benutzergeschwindigkeit.",
   "machine": true
  },
  "Start here: schema fields.": {
@@ -3898,6 +3918,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Schreiben Sie für jede wichtige Seite eine Beschreibung von etwa ⟦1⟧ Zeichen, damit Sie das Snippet wählen, nicht der Crawler.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Schreiben Sie eine Beschreibung mit etwa ⟦1⟧ Zeichen für jede Schlüsselseite, sodass Sie den Snippet auswählen, nicht den …",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not…": {
+  "text": "Schreiben Sie eine Beschreibung mit etwa ⟦1⟧ Zeichen für jede Schlüsselseite, sodass Sie den Ausschnitt auswählen, nicht ...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {

@@ -338,6 +338,10 @@
   "text": "Aggiungi una viewport width=device-width, partial-scale=⟦1⟧ a ogni pagina, in modo che i telefoni non si riducano...",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not…": {
+  "text": "Aggiungi una viewport width=device-width, partial-scale=⟦1⟧ a ogni pagina, in modo che i telefoni non...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Aggiungi una visualizzazione width=device-width, partial-scale=⟦1⟧ a ogni pagina, in modo che i telefoni...",
   "machine": true
@@ -590,6 +594,10 @@
  },
  "But ⟦1⟧ cookies are sent without Secure, and ⟦2⟧ session cookies are readable by scripts.": {
   "text": "Ma ⟦1⟧ cookie vengono inviati senza Secure e ⟦2⟧ cookie di sessione sono leggibili da script.",
+  "machine": true
+ },
+ "But ⟦1⟧ Core Web Vitals got worse for real phone visitors over six months.": {
+  "text": "Ma ⟦1⟧ Core Web Vitals è peggiorato per i visitatori reali tramite telefono nell'arco di sei mesi.",
   "machine": true
  },
  "But ⟦1⟧ Core Web Vitals got worse for real visitors over six months.": {
@@ -1507,6 +1515,10 @@
  },
  "First fix: measurement.": {
   "text": "Prima soluzione: la misurazione.",
+  "machine": true
+ },
+ "First fix: meta descriptions.": {
+  "text": "Prima correzione: meta descrizioni.",
   "machine": true
  },
  "First fix: noindex.": {
@@ -2561,6 +2573,10 @@
   "text": "Ridimensiona le immagini fino a un massimo del doppio della larghezza in cui sono mostrate...",
   "machine": true
  },
+ "Resize images to at most twice the width they are…": {
+  "text": "Ridimensiona le immagini fino a un massimo del doppio della larghezza che sono...",
+  "machine": true
+ },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Dismetti il tag UA-; alimenta una sola proprietà GA4 tramite Tag Manager o gtag, non entrambi.",
  "Return a real ⟦1⟧ status for unknown paths, with a helpful page, so search engines drop dead URLs.": "Restituisci un vero stato ⟦1⟧ per i percorsi sconosciuti, con una pagina utile, così i motori di ricerca scartano gli URL morti.",
  "Return a real ⟦1⟧ status for unknown URLs, with a helpful page and a search box.": "Restituisci un vero stato ⟦1⟧ per gli URL sconosciuti, con una pagina utile e una casella di ricerca.",
@@ -2958,6 +2974,10 @@
  },
  "Start here: pinch-zoom.": {
   "text": "Inizia da qui: pizzica-zoom.",
+  "machine": true
+ },
+ "Start here: real-user speed.": {
+  "text": "Inizia da qui: velocità dell'utente reale.",
   "machine": true
  },
  "Start here: schema fields.": {
@@ -3718,6 +3738,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, così lo snippet lo scegli tu, non il crawler.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, in modo da scegliere lo snippet, non il...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not…": {
+  "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, in modo da scegliere lo snippet, non...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {

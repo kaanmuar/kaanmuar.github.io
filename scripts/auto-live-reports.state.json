@@ -1208,9 +1208,5 @@
   "pf-field",
   "pf-field"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-29",
-  "count": 12,
-  "at": "2026-12-29T00:26:39.497Z"
- }
+ "socialPending": null
 }

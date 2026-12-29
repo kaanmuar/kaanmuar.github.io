@@ -480,6 +480,10 @@
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no se encojan...",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not…": {
+  "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos...",
   "machine": true
@@ -940,6 +944,10 @@
  },
  "But ⟦1⟧ cookies are sent without Secure, and ⟦2⟧ session cookies are readable by scripts.": {
   "text": "Pero ⟦1⟧ las cookies se envían sin Secure y ⟦2⟧ las cookies de sesión son legibles mediante scripts.",
+  "machine": true
+ },
+ "But ⟦1⟧ Core Web Vitals got worse for real phone visitors over six months.": {
+  "text": "Pero ⟦1⟧ Core Web Vitals empeoró para los visitantes telefónicos reales durante seis meses.",
   "machine": true
  },
  "But ⟦1⟧ Core Web Vitals got worse for real visitors over six months.": {
@@ -2066,6 +2074,10 @@
  },
  "First fix: measurement.": {
   "text": "Primera solución: medición.",
+  "machine": true
+ },
+ "First fix: meta descriptions.": {
+  "text": "Primera solución: metadescripciones.",
   "machine": true
  },
  "First fix: noindex.": {
@@ -3979,6 +3991,10 @@
   "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran...",
   "machine": true
  },
+ "Resize images to at most twice the width they are…": {
+  "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho que tienen...",
+  "machine": true
+ },
  "Resolve's Michael Johnson outlined a keep-or-cut approach to link building, from qualifying publishers and earning roundup placements to creating linkable assets and a ⟦1⟧-day execution plan.": {
   "text": "Michael Johnson, de Resolve, describió un enfoque de mantener o eliminar para la construcción de enlaces, desde la calificación de los editores y la obtención de ubicaciones de resumen hasta la creación de activos vinculables y un plan de ejecución de ⟦1⟧ días.",
   "machine": true
@@ -4560,6 +4576,10 @@
  },
  "Start here: pinch-zoom.": {
   "text": "Comience aquí: pellizcar y hacer zoom.",
+  "machine": true
+ },
+ "Start here: real-user speed.": {
+  "text": "Comience aquí: velocidad de usuario real.",
   "machine": true
  },
  "Start here: schema fields.": {
@@ -6225,6 +6245,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Escribe una descripción de unos ⟦1⟧ caracteres para cada página clave, así eliges tú el snippet y no el rastreador.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas el fragmento, no el...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not…": {
+  "text": "Escriba una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que usted elija el fragmento, no...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
