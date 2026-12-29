@@ -1,7 +1,7 @@
 {
 	"scout": "buffer-media",
 	"runs": 1,
-	"at": "2026-12-28T22:59:49.470Z",
+	"at": "2026-12-29T05:07:10.551Z",
 	"private": true,
 	"lessons": [
 		"Buffer media clean: no stranded LinkedIn documents or media failures this run."
@@ -10,7 +10,7 @@
 		{
 			"key": "buffer-media:playbook",
 			"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-			"at": "2026-12-28T22:59:49.470Z"
+			"at": "2026-12-29T05:07:10.551Z"
 		}
 	],
 	"exceptions": [
@@ -38,7 +38,7 @@
 		"deadAssets": 0,
 		"ledgerFails": 0,
 		"batches": [],
-		"scheduled": 1682,
+		"scheduled": 1654,
 		"total": 0
 	}
 }
