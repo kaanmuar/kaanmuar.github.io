@@ -8982,6 +8982,126 @@
     "checked": "2026-12-29T05:07:22.754Z"
    }
   ],
+  "auto-2026-12-29/01-u-tcd-ie": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2519350785543158",
+    "at": "2026-12-30T21:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:38:28.462Z"
+   }
+  ],
+  "auto-2026-12-29/02-u-tchatche-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2403397493783325",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:38:37.449Z"
+   }
+  ],
+  "auto-2026-12-29/03-u-tdsb-on-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1226654283264642",
+    "at": "2026-12-30T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:38:46.766Z"
+   }
+  ],
+  "auto-2026-12-29/04-u-team-planning-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2317640019096951",
+    "at": "2026-12-31T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:38:54.872Z"
+   }
+  ],
+  "auto-2026-12-29/05-u-tecfriosp-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1933338481432408",
+    "at": "2026-12-31T20:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:02.048Z"
+   }
+  ],
+  "auto-2026-12-29/06-u-tecniclima-pt": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1952455079467718",
+    "at": "2027-01-01T20:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:10.316Z"
+   }
+  ],
+  "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1209296814989841",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:19.278Z"
+   }
+  ],
+  "auto-2026-12-29/08-u-tecnicobre2000-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1192314533536943",
+    "at": "2027-01-01T21:36:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:27.148Z"
+   }
+  ],
+  "auto-2026-12-29/09-u-tecniobras-com-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1200629952919828",
+    "at": "2027-01-02T22:22:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:35.532Z"
+   }
+  ],
+  "auto-2026-12-29/10-u-tecno-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1884299015904683",
+    "at": "2027-01-02T23:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:46.905Z"
+   }
+  ],
+  "auto-2026-12-29/11-u-telegram-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1062040993622305",
+    "at": "2027-01-03T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:39:54.755Z"
+   }
+  ],
+  "auto-2026-12-29/12-u-tecnobusiness-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1995587184747375",
+    "at": "2027-01-03T17:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-29T11:40:04.263Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -10094,8 +10214,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122122673403532027",
     "at": "2026-12-29T05:27:17.000Z",
-    "result": "queued",
-    "checked": "2026-12-29T05:07:22.758Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1501455795519780/",
+    "checked": "2026-12-29T11:38:19.515Z"
    }
   ],
   "runs-100/17-stanford": [
@@ -10104,8 +10225,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122122673433532027",
     "at": "2026-12-29T05:57:27.000Z",
-    "result": "queued",
-    "checked": "2026-12-29T05:07:22.758Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1719369016439864/",
+    "checked": "2026-12-29T11:38:19.515Z"
    }
   ],
   "runs-100/18-harvard": [
@@ -11566,8 +11688,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122122673673532027",
     "at": "2026-12-29T06:27:39.000Z",
-    "result": "queued",
-    "checked": "2026-12-29T05:07:22.768Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1738269191420157/",
+    "checked": "2026-12-29T11:38:19.515Z"
    }
   ],
   "tips-2026-10/17-robots-ai": [
