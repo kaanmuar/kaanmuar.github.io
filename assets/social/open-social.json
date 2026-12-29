@@ -4182,10 +4182,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-29T05:15:30.910Z",
+    "at": "2026-12-29T10:05:51.978Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-20-u-boatlagoonyachting-com.jpg yet",
-    "checked": "2026-12-29T05:15:31.300Z"
+    "checked": "2026-12-29T10:05:52.428Z"
    },
    {
     "channel": "instagram",
@@ -4219,10 +4219,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-29T05:16:03.624Z",
+    "at": "2026-12-29T10:05:53.215Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-26-u-bogothai-com.jpg yet",
-    "checked": "2026-12-29T05:16:03.830Z"
+    "checked": "2026-12-29T10:05:53.642Z"
    },
    {
     "channel": "instagram",
@@ -10676,6 +10676,15 @@
   ],
   "auto-2026-12-24/10-u-sanitariabuceo-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5sfifzkhw2q",
+    "at": "2026-12-29T10:00:07.390Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5sfifzkhw2q",
+    "checked": "2026-12-29T10:00:39.871Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
     "id": "18581779375077334",
@@ -10692,6 +10701,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhgJKxWCe8p/",
     "checked": "2026-12-28T18:27:08.290Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18128193977090663",
+    "at": "2026-12-29T10:01:55.643Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dhh0TA7ALKl",
+    "checked": "2026-12-29T10:02:49.984Z"
    }
   ],
   "auto-2026-12-24/12-u-sanitariosjimenez-com": [
@@ -11000,6 +11018,15 @@
   ],
   "auto-2026-12-25/08-u-serviciosberrocal-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5sfjk2u372n",
+    "at": "2026-12-29T10:00:39.871Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5sfjk2u372n",
+    "checked": "2026-12-29T10:01:17.427Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
     "id": "18124372874064077",
@@ -11016,6 +11043,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhgJP2qufQ1/",
     "checked": "2026-12-28T18:27:52.411Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18130142867288652",
+    "at": "2026-12-29T10:02:49.984Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dhh0cFglckr",
+    "checked": "2026-12-29T10:04:04.172Z"
    }
   ],
   "auto-2026-12-25/11-u-servimaninst-com": [
@@ -11248,6 +11284,15 @@
   ],
   "auto-2026-12-26/06-u-smartfit-cl": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5sfk2fgrk2f",
+    "at": "2026-12-29T10:01:17.427Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5sfk2fgrk2f",
+    "checked": "2026-12-29T10:01:34.426Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
     "id": "17909117511673468",
@@ -11264,6 +11309,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhgNCKFBJjE/",
     "checked": "2026-12-28T19:00:56.234Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17971267319984120",
+    "at": "2026-12-29T10:04:04.173Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dhh0ioFAd0r",
+    "checked": "2026-12-29T10:04:57.914Z"
    }
   ],
   "auto-2026-12-26/10-u-smcsdn-com": [
@@ -11420,6 +11474,15 @@
   ],
   "auto-2026-12-27/04-u-spabuenosaires-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5sfkmymzr2a",
+    "at": "2026-12-29T10:01:34.426Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5sfkmymzr2a",
+    "checked": "2026-12-29T10:01:54.267Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
     "id": "18510064597104066",
@@ -11436,6 +11499,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhgM0URPMAr/",
     "checked": "2026-12-28T18:59:20.153Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17959127727083012",
+    "at": "2026-12-29T10:04:57.914Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dhh0pHTjIuX",
+    "checked": "2026-12-29T10:05:50.908Z"
    }
   ],
   "auto-2026-12-27/09-u-sparkynearby-com-au": [
@@ -15341,10 +15413,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-29T05:15:31.301Z",
+    "at": "2026-12-29T10:05:52.428Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-66-semana.jpg yet",
-    "checked": "2026-12-29T05:15:31.489Z"
+    "checked": "2026-12-29T10:05:52.849Z"
    },
    {
     "channel": "instagram",
@@ -15369,10 +15441,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-29T05:16:03.430Z",
+    "at": "2026-12-29T10:05:52.850Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-67-elespectador.jpg yet",
-    "checked": "2026-12-29T05:16:03.624Z"
+    "checked": "2026-12-29T10:05:53.215Z"
    },
    {
     "channel": "instagram",
