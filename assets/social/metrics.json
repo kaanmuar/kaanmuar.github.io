@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T12:34:20.869Z",
+ "updatedAt": "2026-12-29T17:10:51.129Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2826,6 +2826,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-11-22/38-u-bozogul-at": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -5891,6 +5896,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-25/10-u-servifriohn-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-25/11-u-servimaninst-com": {
    "telegram": {
     "views": 1
@@ -5967,6 +5977,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-26/08-u-smartfit-com-co": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-26/10-u-smcsdn-com": {
    "telegram": {
     "views": 1
@@ -6008,7 +6023,22 @@
     "likes": 1
    }
   },
+  "auto-2026-12-27/06-u-spar-ch": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-27/09-u-sparkynearby-com-au": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-28/04-u-studiosmilesnyc-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-28/08-u-sugarspunrun-com": {
    "telegram": {
     "views": 1
    }
@@ -8687,6 +8717,11 @@
     "views": 1
    }
   },
+  "runs-100/69-sura": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9588,14 +9623,14 @@
    "asked": 810,
    "answered": 782,
    "insights": 782,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A4iA8EnMs4-3GVtJWKWcr7R\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AEeIy1J3BRhMrL0l6VRHuyh\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-29T12:34:20.869Z",
+   "at": "2026-12-29T17:10:51.129Z",
    "history": [
     {
      "date": "2026-11-05",
