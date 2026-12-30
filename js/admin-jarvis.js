@@ -5589,10 +5589,8 @@ export function mountJarvis({
 					'.'
 				: '';
 			const company =
-				l.companyUrls > 0
-					? ` ${fmt(l.companyUrls)} company LinkedIn URLs still need a personal /in/ scrape before the day list can refill.`
-					: '';
-			return `Today's list (${esc(l.date)}) is empty: every named prospect with a personal LinkedIn (/in/) was already listed.${since}${company} Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352).`;
+				l.companyUrls > 0 ? ` ${fmt(l.companyUrls)} more are company pages, which cannot be invited.` : '';
+			return `Today's list (${esc(l.date)}) is empty: every named prospect with a personal LinkedIn (/in/) was already listed.${since}${company} The refill looks for new people every 3 hours; run the Outreach action with mode people to do it now (#3572).`;
 		};
 		const linkedinBody = !sy
 			? syWait

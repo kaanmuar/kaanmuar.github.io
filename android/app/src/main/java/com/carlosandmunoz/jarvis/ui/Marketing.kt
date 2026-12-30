@@ -219,7 +219,7 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
                     left > 0 -> "Today's list ($date) has nobody left to send, but $left named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564 / #5352)."
                     else -> "Today's list ($date) is empty: every named prospect with a personal LinkedIn (/in/) was already listed." +
                         (if (last.isNotEmpty()) " Last people were on $last" + (if (streak > 0) " · $streak empty working-day files since" else "") + "." else "") +
-                        (if (company > 0) " $company company LinkedIn URLs still need a personal /in/ scrape." else "") +
+                        (if (company > 0) " $company more are company pages, which cannot be invited." else "") +
                         " Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352)."
                 }
             )
@@ -295,7 +295,7 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
                         left > 0 -> "Today's list ($date) has nobody left to send, but $left named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564 / #5352)."
                         else -> "Today's list ($date) is empty: every named prospect with a personal LinkedIn (/in/) was already listed." +
                             (if (last.isNotEmpty()) " Last people were on $last" + (if (streak > 0) " · $streak empty working-day files since" else "") + "." else "") +
-                            (if (company > 0) " $company company LinkedIn URLs still need a personal /in/ scrape." else "") +
+                            (if (company > 0) " $company more are company pages, which cannot be invited." else "") +
                             " Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352)."
                     }
                 )

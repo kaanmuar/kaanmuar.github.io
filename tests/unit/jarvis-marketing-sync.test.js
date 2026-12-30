@@ -649,3 +649,30 @@ test("marketing sync (#2519): when the Action's commit fails, the folder edits i
 	]);
 	assert.equal(await sync.requeue(db, file + '.missing'), 0);
 });
+
+test('linkedinDay rewrites an empty list once the refill has people, and leaves a full one alone (#3572)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-li-refill-'));
+	fs.mkdirSync(path.join(dir, 'linkedin'));
+	fs.mkdirSync(path.join(dir, 'prospects'));
+	const day = path.join(dir, 'linkedin', '2026-12-30.md');
+	fs.writeFileSync(day, '# LinkedIn, 2026-12-30\n\n## No connections today\n');
+	const at = new Date(2026, 11, 30, 9).getTime();
+	let runs = 0;
+	const run = () => {
+		runs += 1;
+		fs.writeFileSync(
+			day,
+			'## [ ] Ana Pérez, CEO (Acme, CO)\n\n- Profile: [https://www.linkedin.com/in/ana](https://www.linkedin.com/in/ana)\n'
+		);
+	};
+	assert.equal(sync.linkedinDay(dir, at, run), '');
+	fs.writeFileSync(
+		path.join(dir, 'prospects', 'linkedin-people.csv'),
+		'org,host,contact_name,linkedin_url\nAcme,acme.co,Ana Pérez,https://www.linkedin.com/in/ana\nBeta,beta.co,Leo Diaz,https://www.linkedin.com/in/leo\n'
+	);
+	assert.equal(sync.linkedin(dir).left, 2);
+	assert.equal(sync.linkedinDay(dir, at, run), 'LinkedIn list for 2026-12-30 written');
+	assert.equal(sync.linkedinDay(dir, at, run), '');
+	assert.equal(runs, 1);
+	assert.equal(sync.linkedin(dir).left, 1);
+});
