@@ -1453,6 +1453,17 @@
     "checked": "2026-12-29T16:19:20.263Z"
    }
   ],
+  "auto-2026-11-22/44-u-buale-cl": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "667",
+    "at": "2026-12-30T16:23:55.385Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/667",
+    "checked": "2026-12-30T16:24:01.890Z"
+   }
+  ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
    {
     "channel": "telegram",
@@ -3977,6 +3988,17 @@
     "checked": "2026-12-26T19:49:03.255Z"
    }
   ],
+  "auto-2026-12-25/12-u-servsafe-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "668",
+    "at": "2026-12-30T16:24:01.890Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/668",
+    "checked": "2026-12-30T16:24:09.583Z"
+   }
+  ],
   "auto-2026-12-26/01-u-skynewsarabia-com": [
    {
     "channel": "telegram",
@@ -4065,6 +4087,17 @@
     "checked": "2026-12-29T16:19:25.999Z"
    }
   ],
+  "auto-2026-12-26/09-u-smartsheet-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "669",
+    "at": "2026-12-30T16:24:09.583Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/669",
+    "checked": "2026-12-30T16:24:14.784Z"
+   }
+  ],
   "auto-2026-12-26/10-u-smcsdn-com": [
    {
     "channel": "telegram",
@@ -4142,6 +4175,17 @@
     "checked": "2026-12-29T16:19:28.894Z"
    }
   ],
+  "auto-2026-12-27/07-u-speechgen-io": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "670",
+    "at": "2026-12-30T16:24:14.784Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/670",
+    "checked": "2026-12-30T16:24:28.613Z"
+   }
+  ],
   "auto-2026-12-27/09-u-sparkynearby-com-au": [
    {
     "channel": "telegram",
@@ -4197,6 +4241,17 @@
     "checked": "2026-12-29T16:19:32.599Z"
    }
   ],
+  "auto-2026-12-28/05-u-styleyoursmile-ch": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "671",
+    "at": "2026-12-30T16:24:28.613Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/671",
+    "checked": "2026-12-30T16:24:35.984Z"
+   }
+  ],
   "auto-2026-12-28/08-u-sugarspunrun-com": [
    {
     "channel": "telegram",
@@ -4206,6 +4261,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/655",
     "checked": "2026-12-29T16:19:36.468Z"
+   }
+  ],
+  "auto-2026-12-29/02-u-tchatche-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "672",
+    "at": "2026-12-30T16:24:35.984Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/672",
+    "checked": "2026-12-30T16:24:44.268Z"
+   }
+  ],
+  "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "673",
+    "at": "2026-12-30T16:24:44.268Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/673",
+    "checked": "2026-12-30T16:24:52.782Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -6321,6 +6398,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/656",
     "checked": "2026-12-29T16:19:40.350Z"
+   }
+  ],
+  "runs-100/70-compensar": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "674",
+    "at": "2026-12-30T16:24:52.782Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/674",
+    "checked": "2026-12-30T16:25:01.335Z"
    }
   ],
   "runs-2026-10/01-govuk": [
