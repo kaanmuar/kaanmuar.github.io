@@ -42,6 +42,20 @@ function urlBucket(url, n) {
 }
 
 /**
+ * The order a run that may stop early takes its jobs in (#5462): the core sitemap, then social pages with no score yet,
+ * then the rest from today's weekday bucket on, so each day's run starts where another day's did not reach.
+ */
+function inOrder(jobs, prevPages, day) {
+  const scored = new Set((prevPages || []).filter((p) => ok(p.mobile)).map((p) => p.url));
+  const rank = (j) =>
+    j.p.sitemap === "sitemap.xml" ? -2 : !scored.has(j.p.url) ? -1 : (urlBucket(j.p.url, 7) - day + 7) % 7;
+  return jobs
+    .map((j, i) => [rank(j), i, j])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map((row) => row[2]);
+}
+
+/**
  * PSI jobs for the daily check (#3684). Core sitemap: mobile + desktop every day.
  * Social: reuse yesterday when both scores were ≥ THRESHOLD unless this URL's weekday
  * bucket matches today; otherwise mobile only (desktop for the worst PER_RUN is a second pass).
@@ -73,7 +87,7 @@ function planCheck(list, prevPages, opts) {
     }
     jobs.push({ p, mode: "mobile", listIndex });
   });
-  return { jobs, reused };
+  return { jobs: inOrder(jobs, prevPages, day), reused };
 }
 
 function affected(changed, pages, readText) {

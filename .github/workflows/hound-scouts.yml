@@ -110,6 +110,9 @@ jobs:
         run: |
           set -euo pipefail
           branch="hound-scouts/$DATE"
+          # A later run of the day gets its own branch (#5461): its leads are new ones, and the earlier run's are already
+          # in the scout's memory, so replacing that branch would lose them.
+          if [ -n "$(git ls-remote --heads origin "$branch")" ]; then branch="$branch-$GITHUB_RUN_ID"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git switch -q -C "$branch"

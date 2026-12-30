@@ -711,7 +711,7 @@ async function queueProspects(db, body, now) {
 		const hosts = ((await tx.get(ref)).data() || {}).hosts || [];
 		const known = new Set(hosts.map((h) => h.host));
 		const fresh = parsed.hosts.filter((h) => !known.has(h.host) && known.add(h.host));
-		if (fresh.length) tx.set(ref, { hosts: hosts.concat(fresh), updated: new Date(now).toISOString() });
+		if (fresh.length) tx.set(ref, { hosts: sweep.outreachRows(hosts.concat(fresh)), updated: new Date(now).toISOString() });
 		return fresh;
 	});
 	return { added: added.length, already: parsed.hosts.length - added.length, skipped: parsed.skipped };
