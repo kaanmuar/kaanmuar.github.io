@@ -46,6 +46,7 @@ const crypto = require('crypto');
 const E = require('./engagement');
 const R = require('./engagement-reports');
 const Gemini = require('./gemini');
+const Shared = require('./jarvis-shared');
 
 const DAY = 24 * 3600000;
 const CAMPAIGN = 'owner-tags';
@@ -1674,6 +1675,26 @@ async function block(deps, target, why, by) {
 	};
 }
 
+/**
+ * status() reads every account and every owner-tags post, and is the same for each date range: kept once for all of them
+ * (#5499). Anything Carlos or the daily run changes drops it; what the Mac posts shows within STATUS_MS.
+ */
+const STATUS_MS = 30 * 60000;
+const STATUS_KEY = 'owner-tags';
+const sharedStatus = (db, now) => {
+	const at = now || Date.now();
+	return Shared.shared(db, STATUS_KEY, STATUS_MS, at, () => status(db, at));
+};
+const changes =
+	(fn) =>
+	async (deps, ...rest) => {
+		try {
+			return await fn(deps, ...rest);
+		} finally {
+			await Shared.drop(deps.db || deps, STATUS_KEY);
+		}
+	};
+
 module.exports = {
 	CAMPAIGN,
 	RELATED_MAX,
@@ -1708,18 +1729,19 @@ module.exports = {
 	accountId,
 	docKey,
 	capsFor,
-	run,
+	run: changes(run),
 	runNote,
-	decide,
-	account,
+	decide: changes(decide),
+	account: changes(account),
 	status,
+	sharedStatus,
 	readSettings,
-	saveSettings,
+	saveSettings: changes(saveSettings),
 	latestPost,
 	autoApprovable,
-	approveMany,
-	decideAllSuggested,
+	approveMany: changes(approveMany),
+	decideAllSuggested: changes(decideAllSuggested),
 	isStop,
 	stopRequests,
-	block,
+	block: changes(block),
 };

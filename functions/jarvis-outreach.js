@@ -20,6 +20,10 @@ const sweep = require('./url-review-sweep');
 const E = require('./engagement');
 const people = require('./outreach-people');
 const Companies = require('./company-prospects');
+const { shared } = require('./jarvis-shared');
+
+// outreach_people changes with the weekly outreach and a few replies a day; its counts are the same for every range.
+const PEOPLE_MS = 3 * 3600000;
 
 const ORIGIN = 'https://carlosandmunoz.com';
 const DAY = 24 * 60 * 60 * 1000;
@@ -653,11 +657,13 @@ async function outreach(ctx) {
 			);
 		}),
 		part('links', () => shortLinks(ctx, loggedP)),
-		part('companies', () => Companies.dashboard(ctx.db)),
+		part('companies', () => shared(ctx.db, 'companies', PEOPLE_MS, ctx.now, () => Companies.dashboard(ctx.db))),
 		part('instantly', () => instantly(ctx)),
 		part('people', async () => {
-			const snap = await ctx.db.collection(people.COLLECTION).select('stage', 'kind').limit(5000).get();
-			return Object.assign({ ok: true }, people.counts(snap.docs.map((d) => d.data())));
+			return shared(ctx.db, 'people', PEOPLE_MS, ctx.now, async () => {
+				const snap = await ctx.db.collection(people.COLLECTION).select('stage', 'kind').limit(5000).get();
+				return Object.assign({ ok: true }, people.counts(snap.docs.map((d) => d.data())));
+			});
 		}),
 		part('plan', async () => {
 			const snap = await ctx.db.collection('jarvis_settings').doc('outreach').get();
