@@ -4988,7 +4988,7 @@ exports.placesProspects = require('firebase-functions/v2/scheduler').onSchedule(
 		schedule: ops.cron('placesProspects'),
 		timeZone: ops.TIME_ZONE,
 		timeoutSeconds: 300,
-		memory: '256MiB',
+		memory: '512MiB',
 		maxInstances: 1,
 		secrets: SECRETS.prospects,
 	},

@@ -216,7 +216,7 @@ async function harvest(playwright, endpoint, state, nets) {
 	const hostRe = new RegExp(
 		want
 			.flatMap((k) => HOSTS[k] || [])
-			.map((h) => h.replace(/\./g, '\\.'))
+			.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
 			.join('|'),
 		'i'
 	);
