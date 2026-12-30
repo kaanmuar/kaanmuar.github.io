@@ -1464,6 +1464,17 @@
     "checked": "2026-12-30T16:24:01.890Z"
    }
   ],
+  "auto-2026-11-22/50-u-bruehwiler-sanitaer-ch": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "675",
+    "at": "2026-12-30T18:52:52.107Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/675",
+    "checked": "2026-12-30T18:52:57.391Z"
+   }
+  ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
    {
     "channel": "telegram",
@@ -4109,6 +4120,17 @@
     "checked": "2026-12-28T00:20:25.555Z"
    }
   ],
+  "auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "676",
+    "at": "2026-12-30T18:52:57.391Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/676",
+    "checked": "2026-12-30T18:53:02.486Z"
+   }
+  ],
   "auto-2026-12-27/01-u-soytufarmacia-net": [
    {
     "channel": "telegram",
@@ -4186,6 +4208,17 @@
     "checked": "2026-12-30T16:24:28.613Z"
    }
   ],
+  "auto-2026-12-27/08-u-sparkyelectricalservices-ca": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "677",
+    "at": "2026-12-30T18:53:02.486Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/677",
+    "checked": "2026-12-30T18:53:06.621Z"
+   }
+  ],
   "auto-2026-12-27/09-u-sparkynearby-com-au": [
    {
     "channel": "telegram",
@@ -4252,6 +4285,17 @@
     "checked": "2026-12-30T16:24:35.984Z"
    }
   ],
+  "auto-2026-12-28/06-u-sud-kz": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "678",
+    "at": "2026-12-30T18:53:06.621Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/678",
+    "checked": "2026-12-30T18:53:11.639Z"
+   }
+  ],
   "auto-2026-12-28/08-u-sugarspunrun-com": [
    {
     "channel": "telegram",
@@ -4272,6 +4316,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/672",
     "checked": "2026-12-30T16:24:44.268Z"
+   }
+  ],
+  "auto-2026-12-29/03-u-tdsb-on-ca": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "679",
+    "at": "2026-12-30T18:53:11.639Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/679",
+    "checked": "2026-12-30T18:53:16.243Z"
    }
   ],
   "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": [
@@ -6409,6 +6464,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/674",
     "checked": "2026-12-30T16:25:01.335Z"
+   }
+  ],
+  "runs-100/71-ecopetrol": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "680",
+    "at": "2026-12-30T18:53:16.243Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/680",
+    "checked": "2026-12-30T18:53:20.869Z"
    }
   ],
   "runs-2026-10/01-govuk": [
