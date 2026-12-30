@@ -9122,8 +9122,19 @@
     "profile": "Facebook Page",
     "id": "2008832206758500",
     "at": "2026-12-31T23:08:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:15.252Z"
+   }
+  ],
+  "auto-2026-12-30/01-u-todoobra-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1746638797107330",
+    "at": "2026-12-31T23:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:29:48.201Z"
+    "checked": "2026-12-30T12:13:04.063Z"
    }
   ],
   "auto-2026-12-30/02-u-tictuk-com": [
@@ -9132,8 +9143,19 @@
     "profile": "Facebook Page",
     "id": "1526250826310915",
     "at": "2026-12-30T17:18:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:18.672Z"
+   }
+  ],
+  "auto-2026-12-30/02-u-todoscomemos-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2724869551295568",
+    "at": "2026-12-31T18:56:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:29:56.757Z"
+    "checked": "2026-12-30T12:13:11.278Z"
    }
   ],
   "auto-2026-12-30/03-u-tiekoetter-com": [
@@ -9142,8 +9164,19 @@
     "profile": "Facebook Page",
     "id": "1067620896372227",
     "at": "2026-12-30T18:43:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:21.881Z"
+   }
+  ],
+  "auto-2026-12-30/03-u-toedolio5-gr": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1671893724981985",
+    "at": "2026-12-31T20:20:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:06.100Z"
+    "checked": "2026-12-30T12:13:21.696Z"
    }
   ],
   "auto-2026-12-30/04-u-tienda-online-5-ueniweb-com": [
@@ -9152,8 +9185,19 @@
     "profile": "Facebook Page",
     "id": "1233229635722883",
     "at": "2026-12-31T18:56:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:25.445Z"
+   }
+  ],
+  "auto-2026-12-30/04-u-tomanifesto-gr": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2892858421129720",
+    "at": "2027-01-01T20:13:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:15.619Z"
+    "checked": "2026-12-30T12:13:27.659Z"
    }
   ],
   "auto-2026-12-30/05-u-tienda-online-8-ueniweb-com": [
@@ -9162,8 +9206,19 @@
     "profile": "Facebook Page",
     "id": "2857008881363140",
     "at": "2026-12-31T20:20:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:28.857Z"
+   }
+  ],
+  "auto-2026-12-30/05-u-top-services-be": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1498061065778396",
+    "at": "2027-01-01T21:36:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:26.794Z"
+    "checked": "2026-12-30T12:13:35.597Z"
    }
   ],
   "auto-2026-12-30/06-u-tienda-metissage-cl": [
@@ -9172,8 +9227,19 @@
     "profile": "Facebook Page",
     "id": "1872984327350266",
     "at": "2026-12-30T17:18:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:33.587Z"
+   }
+  ],
+  "auto-2026-12-30/06-u-tophaandbold-dk": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2335592593648402",
+    "at": "2026-12-31T18:56:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:38.194Z"
+    "checked": "2026-12-30T12:13:42.447Z"
    }
   ],
   "auto-2026-12-30/07-u-tienda-rimmel-com-ar": [
@@ -9182,8 +9248,19 @@
     "profile": "Facebook Page",
     "id": "1745118190484712",
     "at": "2027-01-01T20:13:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:36.862Z"
+   }
+  ],
+  "auto-2026-12-30/07-u-topplumbernyc-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1212604817828950",
+    "at": "2027-01-02T22:22:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:47.471Z"
+    "checked": "2026-12-30T12:13:50.130Z"
    }
   ],
   "auto-2026-12-30/08-u-tiendatyc-cl": [
@@ -9192,8 +9269,19 @@
     "profile": "Facebook Page",
     "id": "1496962995160328",
     "at": "2027-01-01T21:36:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:40.509Z"
+   }
+  ],
+  "auto-2026-12-30/08-u-topsante-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1499023754941513",
+    "at": "2027-01-02T23:44:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:30:58.533Z"
+    "checked": "2026-12-30T12:13:59.609Z"
    }
   ],
   "auto-2026-12-30/09-u-tiffanyproduction-ba": [
@@ -9202,8 +9290,19 @@
     "profile": "Facebook Page",
     "id": "4582885321959900",
     "at": "2027-01-02T22:22:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:44.340Z"
+   }
+  ],
+  "auto-2026-12-30/09-u-toptransitalia-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1742098384003158",
+    "at": "2027-01-03T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:31:08.449Z"
+    "checked": "2026-12-30T12:14:08.222Z"
    }
   ],
   "auto-2026-12-30/10-u-tiksexo-com": [
@@ -9212,8 +9311,19 @@
     "profile": "Facebook Page",
     "id": "4865734163700049",
     "at": "2027-01-02T23:44:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:47.855Z"
+   }
+  ],
+  "auto-2026-12-30/10-u-torontowiring-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1175617721918643",
+    "at": "2027-01-03T17:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:31:16.795Z"
+    "checked": "2026-12-30T12:14:16.396Z"
    }
   ],
   "auto-2026-12-30/11-u-tiktokshopglobalselling-com": [
@@ -9222,8 +9332,29 @@
     "profile": "Facebook Page",
     "id": "1206343555212298",
     "at": "2027-01-03T23:23:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:51.871Z"
+   }
+  ],
+  "auto-2026-12-30/11-u-totalav-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1848087379819287",
+    "at": "2027-01-04T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-30T01:31:25.469Z"
+    "checked": "2026-12-30T12:14:24.489Z"
+   }
+  ],
+  "auto-2026-12-30/12-u-koora36-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4400078406791418",
+    "at": "2026-12-31T20:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-30T12:14:33.077Z"
    }
   ],
   "auto-2026-12-30/12-u-timecenter-jo": [
@@ -9232,8 +9363,9 @@
     "profile": "Facebook Page",
     "id": "1193407780046174",
     "at": "2026-12-30T18:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-30T01:31:35.086Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-30T12:12:55.287Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -10067,8 +10199,9 @@
     "profile": "Facebook Page",
     "id": "1046218031234107",
     "at": "2026-12-30T02:01:46.662Z",
-    "result": "queued",
-    "checked": "2026-12-30T00:11:58.042Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1046218031234107",
+    "checked": "2026-12-30T12:12:11.290Z"
    }
   ],
   "promo-social-hub-2026-10/32-copy-caption-fr": [
