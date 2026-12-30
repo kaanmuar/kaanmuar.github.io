@@ -1,64 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"tides4fishing.com: 58. Start here: AI crawler access.
+"todoobra.com.ar: 79. What slipped: the privacy notice.
 
-Decide per bot in robots.txt: allow the answer engines you want to be…
+Link a privacy notice from the footer of every page: who controls the data…
 
-carlosandmunoz.com/qa-review?live=u-tides4fishing-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tides4fishing-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/01-u-tides4fishing-com.jpg","","2026-12-31 08:35"
-"tictuk.com: 50. First fix: consent.
+carlosandmunoz.com/qa-review?live=u-todoobra-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-todoobra-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/01-u-todoobra-com-ar.jpg","","2026-12-31 08:35"
+"todoscomemos.com: 67. Start here: accessibility.
+
+Darken the text or lighten the background until normal text reaches 4.5:1 and…
+
+carlosandmunoz.com/qa-review?live=u-todoscomemos-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-todoscomemos-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-todoscomemos-com.jpg","","2027-01-01 13:25"
+"toedolio5.gr: 43. Start here: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+
+carlosandmunoz.com/qa-review?live=u-toedolio5-gr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-toedolio5-gr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-toedolio5-gr.jpg","","2027-01-02 11:35"
+"tomanifesto.gr: 55. Start here: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it…
+
+carlosandmunoz.com/qa-review?live=u-tomanifesto-gr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tomanifesto-gr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/04-u-tomanifesto-gr.jpg","","2027-01-03 09:50"
+"top-services.be: 34. What slipped: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers…
+
+carlosandmunoz.com/qa-review?live=u-top-services-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-top-services-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/05-u-top-services-be.jpg","","2027-01-04 16:55"
+"tophaandbold.dk: 51. First fix: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-tophaandbold-dk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tophaandbold-dk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tophaandbold-dk.jpg","","2027-01-05 16:05"
+"topplumbernyc.com: 56. First fix: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-topplumbernyc-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-topplumbernyc-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/07-u-topplumbernyc-com.jpg","","2027-01-06 15:30"
+"topsante.com: 57. First fix: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+
+carlosandmunoz.com/qa-review?live=u-topsante-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-topsante-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/08-u-topsante-com.jpg","","2027-01-07 11:15"
+"toptransitalia.it: 45. First fix: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-toptransitalia-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-toptransitalia-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/09-u-toptransitalia-it.jpg","","2027-01-08 14:10"
+"torontowiring.com: 56. First fix: search.
+
+Work through the listed checks: titles and descriptions, canonicals, links, sitemap…
+
+carlosandmunoz.com/qa-review?live=u-torontowiring-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-torontowiring-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/10-u-torontowiring-com.jpg","","2027-01-09 14:25"
+"totalav.com: 64. First fix: hreflang.
+
+Make every language version list all the others, itself included, with matching hreflang links.
+
+carlosandmunoz.com/qa-review?live=u-totalav-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-totalav-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/11-u-totalav-com.jpg","","2027-01-10 16:10"
+"koora36.com: 60. The gap: consent.
 
 Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-tictuk-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tictuk-com
-#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-tictuk-com.jpg","","2027-01-01 13:25"
-"tiekoetter.com: 73. First fix: search.
-
-Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured…
-
-carlosandmunoz.com/qa-review?live=u-tiekoetter-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tiekoetter-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-tiekoetter-com.jpg","","2027-01-02 11:35"
-"Scored 47 of 100. The gap: the sitemap host.
-
-Serve sitemap.xml from the same host as the pages it lists, and…
-
-carlosandmunoz.com/qa-review?live=u-tienda-online-5-ueniweb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tienda-online-5-ueniweb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/04-u-tienda-online-5-ueniweb-com.jpg","","2027-01-03 09:50"
-"Scored 45 of 100. Start here: pinch-zoom.
-
-Remove maximum-scale and user-scalable=no from the viewport tag…
-
-carlosandmunoz.com/qa-review?live=u-tienda-online-8-ueniweb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tienda-online-8-ueniweb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/05-u-tienda-online-8-ueniweb-com.jpg","","2027-01-04 16:55"
-"tienda.metissage.cl: 62. The miss: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to…
-
-carlosandmunoz.com/qa-review?live=u-tienda-metissage-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tienda-metissage-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tienda-metissage-cl.jpg","","2027-01-05 16:05"
-"tienda.rimmel.com.ar: 48. The miss: form labels.
-
-Give every input a visible label tied to it with for and id. Screen…
-
-carlosandmunoz.com/qa-review?live=u-tienda-rimmel-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tienda-rimmel-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/07-u-tienda-rimmel-com-ar.jpg","","2027-01-06 15:30"
-"tiendatyc.cl: 59. First fix: real-user speed.
-
-Start with the largest image on the first screen: size it, compress it, and preload it.
-
-carlosandmunoz.com/qa-review?live=u-tiendatyc-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tiendatyc-cl
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/08-u-tiendatyc-cl.jpg","","2027-01-07 11:15"
-"tiffanyproduction.ba: 40. The miss: JSON-LD.
-
-Validate each JSON-LD block after every release. One stray comma hides all of…
-
-carlosandmunoz.com/qa-review?live=u-tiffanyproduction-ba&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tiffanyproduction-ba","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/09-u-tiffanyproduction-ba.jpg","","2027-01-08 14:10"
-"tiksexo.com: 46. Start here: AI crawler access.
-
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block…
-
-carlosandmunoz.com/qa-review?live=u-tiksexo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tiksexo-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/10-u-tiksexo-com.jpg","","2027-01-09 14:25"
-"Scored 57 of 100. Start here: accessibility.
-
-Run an automated accessibility check on every release, then…
-
-carlosandmunoz.com/qa-review?live=u-tiktokshopglobalselling-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tiktokshopglobalselling-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/11-u-tiktokshopglobalselling-com.jpg","","2027-01-10 16:10"
-"timecenter.jo: 34. Start here: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the site second.
-
-carlosandmunoz.com/qa-review?live=u-timecenter-jo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-timecenter-jo
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-timecenter-jo.jpg","","2027-01-11 13:00"
+carlosandmunoz.com/qa-review?live=u-koora36-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-koora36-com
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg","","2027-01-11 13:00"

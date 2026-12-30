@@ -1557,6 +1557,10 @@
   "text": "Erste Lösung: Etiketten erstellen.",
   "machine": true
  },
+ "First fix: hreflang.": {
+  "text": "Erster Fix: hreflang.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Erster Fix: Bildformate.",
   "machine": true
@@ -2086,6 +2090,10 @@
  "Lighthouse says so itself: automatic detection can only detect a subset of issues, so manual testing is also encouraged.": "Lighthouse sagt es selbst: Die automatische Erkennung findet nur einen Teil der Probleme, deshalb werden auch manuelle Tests empfohlen.",
  "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.": {
   "text": "Verknüpfen Sie in der Fußzeile jeder Seite einen Datenschutzhinweis: Wer kontrolliert die Daten, was wird gesammelt, warum und welche Rechte der Besucher hat.",
+  "machine": true
+ },
+ "Link a privacy notice from the footer of every page: who controls the data…": {
+  "text": "Verlinken Sie in der Fußzeile jeder Seite einen Datenschutzhinweis: Wer kontrolliert die Daten?",
   "machine": true
  },
  "Link a privacy notice from the footer of every page: who controls…": {
@@ -3824,6 +3832,10 @@
  },
  "What slipped: the page language.": {
   "text": "Was verrutscht ist: die Seitensprache.",
+  "machine": true
+ },
+ "What slipped: the privacy notice.": {
+  "text": "Was verrutscht ist: die Datenschutzerklärung.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

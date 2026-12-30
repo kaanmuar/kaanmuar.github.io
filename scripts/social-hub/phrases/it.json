@@ -1509,6 +1509,10 @@
   "text": "Prima correzione: etichette dei moduli.",
   "machine": true
  },
+ "First fix: hreflang.": {
+  "text": "Prima correzione: hreflang.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Prima correzione: formati di immagine.",
   "machine": true
@@ -2010,6 +2014,10 @@
  "Lighthouse says so itself: automatic detection can only detect a subset of issues, so manual testing is also encouraged.": "Lo dice Lighthouse stesso: il rilevamento automatico trova solo una parte dei problemi, quindi consiglia anche test manuali.",
  "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.": {
   "text": "Collega un'informativa sulla privacy dal piè di pagina di ogni pagina: chi controlla i dati, cosa viene raccolto, perché e i diritti del visitatore.",
+  "machine": true
+ },
+ "Link a privacy notice from the footer of every page: who controls the data…": {
+  "text": "Link un'informativa privacy dal footer di ogni pagina: chi controlla i dati…",
   "machine": true
  },
  "Link a privacy notice from the footer of every page: who controls…": {
@@ -3644,6 +3652,10 @@
  },
  "What slipped: the page language.": {
   "text": "Cosa è sfuggito: il linguaggio della pagina.",
+  "machine": true
+ },
+ "What slipped: the privacy notice.": {
+  "text": "Cosa è sfuggito: l'informativa sulla privacy.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

@@ -1231,9 +1231,5 @@
   "a11y-labels",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-30",
-  "count": 12,
-  "at": "2026-12-30T11:04:41.823Z"
- }
+ "socialPending": null
 }
