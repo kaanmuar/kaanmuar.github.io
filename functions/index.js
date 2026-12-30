@@ -4984,17 +4984,22 @@ async function placesProspects() {
 			);
 	}
 	let added = 0;
+	let bytes = 0;
 	if (out.rows.length) {
 		added = await db.runTransaction(async (tx) => {
 			const ref = sweepRef.doc('outreach');
 			const list = ((await tx.get(ref)).data() || {}).hosts || [];
 			const known = new Set(list.map((h) => String(h.host || '').replace(/^www\./, '')));
 			const fresh = out.rows.filter((r) => !known.has(r.host.replace(/^www\./, '')));
-			if (fresh.length) tx.set(ref, { hosts: list.concat(fresh), updated: new Date().toISOString() }, { merge: true });
+			const rows = sweep.outreachRows(list.concat(fresh));
+			bytes = sweep.outreachBytes(rows);
+			if (fresh.length) tx.set(ref, { hosts: rows, updated: new Date().toISOString() }, { merge: true });
 			return fresh.length;
 		});
 	}
 	await sweepRef.doc('places').set(out.state);
+	if (bytes > sweep.OUTREACH_WARN_BYTES)
+		return { note: 'the outreach list is ' + bytes + ' bytes of the 1,048,576 a document may hold (#5459)', warn: true };
 	return out.state.last.skipped
 		? 'skipped: ' + out.state.last.waiting + ' prospects still waiting'
 		: out.calls + ' Places searches, ' + added + ' prospects added' + (out.errors ? ', ' + out.errors + ' errors' : '');
@@ -14092,6 +14097,8 @@ exports.jarvisWeeklyStrategy = scheduled(
 );
 // Outreach notices waiting for Send or Drop: one push for whatever arrived since the last, at most hourly.
 async function jarvisNoticesRun() {
+	// They send on their own and the daily report lists each one (#5470), so there is nothing to ask.
+	if (process.env.OWNER_NOTICES_LIVE === '1') return 'sent on their own by sendOwnerNotices';
 	const db = getFirestore();
 	const phones = await jarvisPush.targets(db, 'outreach');
 	if (!(await jarvisPush.anyTargets(db, 'outreach'))) return 'no phones or browsers for outreach';

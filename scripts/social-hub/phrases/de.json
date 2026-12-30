@@ -2638,6 +2638,10 @@
   "text": "Entfernen Sie „maximum-scale“ und „user-scalable=no“ aus dem Viewport-Tag.",
   "machine": true
  },
+ "Remove maximum-scale and user-scalable=no from the viewport tag…": {
+  "text": "Entfernen Sie „maximum-scale“ und „user-scalable=no“ aus dem Viewport-Tag…",
+  "machine": true
+ },
  "Remove positive tabindex values and order the HTML the way people should move through it.": "Entfernen Sie positive tabindex-Werte und ordnen Sie das HTML so, wie man sich hindurchbewegen soll.",
  "Remove retired UA- tags and keep the GA4 one.": "Entfernen Sie ausgemusterte UA-Tags und behalten Sie das GA4-Tag.",
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Entfernen Sie die alten ⟦1⟧-Tags: eine Anfrage und Cookies für Daten, die niemand empfängt.",
@@ -2721,6 +2725,10 @@
  },
  "Run an automated accessibility check on every release, then test the main paths with a keyboard and a…": {
   "text": "Führen Sie bei jeder Veröffentlichung eine automatisierte Barrierefreiheitsprüfung durch und testen Sie dann die Hauptpfade mit einer Tastatur und einem…",
+  "machine": true
+ },
+ "Run an automated accessibility check on every release, then…": {
+  "text": "Führen Sie bei jeder Veröffentlichung eine automatisierte Barrierefreiheitsprüfung durch, dann…",
   "machine": true
  },
  "Run curl -sI on your domain and look for strict-transport-security.": "Führen Sie curl -sI auf Ihrer Domain aus und suchen Sie nach strict-transport-security.",
@@ -3122,6 +3130,10 @@
  },
  "Start here: noindex.": {
   "text": "Beginnen Sie hier: noindex.",
+  "machine": true
+ },
+ "Start here: page titles.": {
+  "text": "Beginnen Sie hier: Seitentitel.",
   "machine": true
  },
  "Start here: pinch-zoom.": {

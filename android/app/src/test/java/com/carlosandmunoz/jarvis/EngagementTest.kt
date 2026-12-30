@@ -123,6 +123,14 @@ class EngagementTest {
         assertEquals(null, Engagement.reportLine(json("""{"campaign":"","report":null}""")))
     }
 
+    @Test fun aSendOfTheDailyReportSaysWhoWhereWhenAndHow() {
+        val m = json("""{"what":"Report invite","who":"Ana @ana.dev","network":"bluesky","where":"https://bsky.app/p/1","how":"the API","by":"Jarvis","text":"Hi","url":"","status":"failed","error":"HTTP 403"}""")
+        assertEquals("Report invite · Ana @ana.dev · bluesky", Engagement.sendTitle(m))
+        assertEquals("18:30, the API, Jarvis\nhttps://bsky.app/p/1\nHi\nFailed: HTTP 403", Engagement.sendBody(m, "18:30"))
+        assertEquals("https://bsky.app/p/1", Engagement.sendUrl(m))
+        assertEquals(null, Engagement.sendUrl(json("""{"url":"","where":"shop.co"}""")))
+    }
+
     @Test fun engagementIsAProductsChipSoItsPushesOpenIt() {
         assertTrue(CHIPS.any { it.first == "engagement" })
     }

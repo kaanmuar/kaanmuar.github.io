@@ -1,0 +1,15 @@
+---
+description: Mac HD is tight — generated bulk always goes to Carlos's personal Google Drive
+alwaysApply: true
+---
+# HD space: Google Drive
+Carlos, 2026-12-29: generated bulk goes to his personal Google Drive, not the ToshibaSSD, which is often unplugged (#5466).
+
+- Remote: rclone `gdrive:`. Save with `rclone copy <file|dir> "gdrive:QA Lab Media/<area>/<date>" -q`, check with `rclone lsf`, then delete the local copy.
+- Cards, flyers, SVGs, renders, video, PDFs, scout media: `gdrive:QA Lab Media/` (`posts-scout/<date>/` for the posts scout).
+- Cold leftovers: `gdrive:QA Lab Media/Archives/`.
+- Files stay private. Never run `rclone link` or change sharing unless Carlos asks.
+- Media he must review now still needs a local path in the reply (`media-review.mdc`); upload it after.
+- If Drive fails, skip bulky writes on the internal disk and say so.
+- The SSD keeps only `DockedOnly/` (Android SDK/AVD, phone-mask tmp), which cannot run from Drive.
+- Keep Pages light: do not commit bulky media into `assets/` or `media/` (`pages-weight.mdc`).

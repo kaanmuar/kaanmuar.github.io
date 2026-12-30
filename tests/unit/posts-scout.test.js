@@ -89,6 +89,34 @@ test('slimDraft drops inline SVG so the committed queue stays light', () => {
 	assert.equal(slim.noPost, true);
 });
 
+test('cards are copied to Google Drive and leave nothing on the Mac (#5466)', () => {
+	const plan = S.planDay({ date: '2026-12-19', now: NOW, trends: TRENDS });
+	let tmp = '';
+	const saved = S.offloadCards(plan.drafts, '2026-12-19', (from, to) => {
+		tmp = from;
+		assert.equal(to, S.MEDIA_ROOT + '/2026-12-19');
+		assert.equal(fs.readdirSync(from).length, plan.drafts.length);
+		return '';
+	});
+	assert.equal(saved.wrote, plan.drafts.length);
+	assert.equal(saved.skipped, '');
+	assert.ok(plan.drafts[0].card.file.startsWith(S.MEDIA_ROOT + '/2026-12-19/'));
+	assert.equal(fs.existsSync(tmp), false);
+});
+
+test('a failed Drive copy is reported and still cleans up (#5466)', () => {
+	const plan = S.planDay({ date: '2026-12-19', now: NOW, trends: TRENDS });
+	let tmp = '';
+	const saved = S.offloadCards(plan.drafts, '2026-12-19', (from) => {
+		tmp = from;
+		return 'rclone is not installed';
+	});
+	assert.equal(saved.wrote, 0);
+	assert.match(saved.skipped, /Google Drive: rclone is not installed/);
+	assert.equal(plan.drafts[0].card.file, undefined);
+	assert.equal(fs.existsSync(tmp), false);
+});
+
 test('posts is a learn scout and the daily workflow never posts', () => {
 	assert.ok(Learn.SCOUTS.includes('posts'));
 	assert.equal(Learn.normalizeScout('posts-scout'), 'posts');
