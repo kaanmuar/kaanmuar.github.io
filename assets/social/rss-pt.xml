@@ -269,6 +269,42 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/07-u-tecnico-electricista-caracas-org.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>A Educación Bogotá não tem robots.txt.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota-pt.html</link>
+      <guid isPermaLink="false">runs-100/79-educacionbogota-pt</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>HSTS de um ano, nosniff, framing limitado à própria origem, um canonical e um /sitemap.xml que funciona. Mas /robots.txt retorna 404, então os crawlers nunca ficam sabendo onde está esse sitemap.
+
+A lição para toda equipe: Sirva um robots.txt com uma linha Sitemap:. Duas linhas de texto apontam todo crawler para o seu mapa.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+
+#SEO #RobotsTxt #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>O sitemap da Movilidad Bogotá diz default.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota-pt.html</link>
+      <guid isPermaLink="false">runs-100/80-movilidadbogota-pt</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>HSTS, nosniff, framing limitado à própria origem, um canonical e GA4. Mas o sitemap lista URLs como http://default/ e http://default/en-gb, porque o CMS nunca aprendeu seu endereço público.
+
+A lição para toda equipe: Defina a URL base do CMS como seu endereço https público e gere o sitemap de novo.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
+
+#SEO #Sitemap #Mobility #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>aktionis.ch: 65. A lacuna: rótulos de formulário.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/41-u-aktionis-ch-pt.html</link>
       <guid isPermaLink="false">auto-2026-11-18/41-u-aktionis-ch-pt</guid>
@@ -963,44 +999,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 #Analytics #DevOps #Automation #QA #GA4 #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-spabuenosaires-com.jpg" length="226589" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-spabuenosaires-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sparkynearby.com.au: 58. A falta: consentimento.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/09-u-sparkynearby-com-au-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/09-u-sparkynearby-com-au-pt</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as tags de rastreamento são carregadas sem nenhuma ferramenta de consentimento na página.
-
-A lição para toda equipe: Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para que as tags aguardem.
-
-Uma análise automatizada de páginas públicas em 27 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-sparkynearby-com-au
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #Automation #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-sparkynearby-com-au.jpg" length="244284" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-sparkynearby-com-au.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>A Supersalud não carrega nenhuma tag de analytics.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/75-supersalud-pt.html</link>
-      <guid isPermaLink="false">runs-100/75-supersalud-pt</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>National</category>
-      <description>HSTS com preload, nosniff, no-referrer e um sitemap em robots.txt. Mas nenhuma das 20 páginas analisadas carrega uma tag de analytics conhecida, então a equipe pode não ver quais serviços os cidadãos procuram.
-
-A lição para toda equipe: Meça alguma coisa, nem que seja com uma ferramenta sem cookies e focada em privacidade. Você não melhora páginas cujo uso não consegue ver.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=supersalud
-
-#Analytics #Measurement #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/75-supersalud.jpg" length="243334" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/75-supersalud.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
