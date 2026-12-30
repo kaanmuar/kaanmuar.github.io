@@ -33,10 +33,10 @@ test.describe('Live reports', () => {
 	test('cards show a site favicon image, with letter monogram only as fallback (#5221)', async ({ page }) => {
 		await prime(page);
 		await page.goto('/qa-review.html#live-reports');
-		const cards = page.locator('#live-reports .live-card:not([hidden])');
+		const cards = page.locator('#live-reports .live-card.is-active');
 		await expect(cards.first()).toBeVisible();
-		await expect(page.locator('#live-reports .live-card:not([hidden]) .lc-mono').first()).toBeVisible();
-		const imgs = page.locator('#live-reports .live-card:not([hidden]) img.lc-mono');
+		await expect(page.locator('#live-reports .live-card.is-active .lc-mono').first()).toBeVisible();
+		const imgs = page.locator('#live-reports .live-card:not(.is-far) img.lc-mono');
 		await expect.poll(async () => imgs.count()).toBeGreaterThan(0);
 		const src = await imgs.first().getAttribute('src');
 		expect(src).toMatch(/^https:\/\//);
@@ -46,11 +46,13 @@ test.describe('Live reports', () => {
 		const violations = watchCsp(page);
 		await prime(page);
 		await page.goto('/qa-review.html');
-		const cards = page.locator('#live-reports .live-card:not([hidden])');
-		await expect(cards.first()).toBeVisible();
-		expect(await cards.count()).toBeGreaterThanOrEqual(10);
+		const cards = page.locator('#live-reports .live-card');
+		await expect(page.locator('#live-reports .live-card.is-active')).toBeVisible();
+		expect(await cards.count()).toBeGreaterThan(0);
+		expect(await cards.count()).toBeLessThan(40);
 		const count = page.locator('.live-count');
 		await expect(count).toContainText(/^\d+ \/ \d+/);
+		expect(Number((await count.textContent()).split('/')[1])).toBeGreaterThanOrEqual(10);
 		// The ring turns by itself every few seconds; a slow runner saw it turn between two steps.
 		await page.locator('.live-play').click();
 		await expect(page.locator('.live-play')).toHaveAttribute('aria-label', 'Play rotation');
@@ -73,16 +75,17 @@ test.describe('Live reports', () => {
 		await prime(page);
 		await page.goto('/qa-review.html');
 		await expect(page.locator('.live-card').first()).toBeAttached();
-		const total = await page.locator('.live-card:not([hidden])').count();
+		const total = Number((await page.locator('.live-count').textContent()).split('/')[1]);
 		await page.locator('.live-chips button[data-g="scope"][data-v="local"]').click();
 		await expect(page.locator('.live-chips button[data-g="scope"][data-v="local"]')).toHaveAttribute(
 			'aria-pressed',
 			'true'
 		);
 		const local = page.locator('.live-card:not([hidden])');
-		const localCount = await local.count();
+		const localCount = Number((await page.locator('.live-count').textContent()).split('/')[1]);
 		expect(localCount).toBeGreaterThan(0);
 		expect(localCount).toBeLessThan(total);
+		expect(await local.count()).toBeGreaterThan(0);
 		for (const scope of await local.locator('.lc-scope').allTextContents())
 			expect(scope.trim().toLowerCase()).toBe('local');
 		const scopes = await page
@@ -97,10 +100,11 @@ test.describe('Live reports', () => {
 		await expect(page.locator('.live-card.is-active')).toHaveCount(1);
 		await page.locator('.live-chips button[data-g="scope"][data-v=""]').click();
 		await page.locator('.live-chips button[data-g="country"][data-v="GB"]').click();
-		const gb = await page.locator('.live-card:not([hidden])').count();
+		const gb = Number((await page.locator('.live-count').textContent()).split('/')[1]);
 		expect(gb).toBeGreaterThan(0);
 		expect(gb).toBeLessThan(total);
 		await expect(page.locator('.live-count')).toContainText('/ ' + gb);
+		expect(await page.locator('.live-card:not([hidden])').count()).toBeGreaterThan(0);
 	});
 
 	test('a deep link opens one report, view and share only', async ({ page }) => {
@@ -247,16 +251,16 @@ test.describe('Live reports on a phone', () => {
 		expect(filters.height).toBeLessThan(200);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 
-		const total = await page.locator('.live-card:not([hidden])').count();
+		const total = Number((await page.locator('.live-count').textContent()).split('/')[1]);
 		await page.locator('#live-f-scope').selectOption('local');
 		await expect(page.locator('#live-f-scope')).toHaveValue('local');
-		const local = await page.locator('.live-card:not([hidden])').count();
+		const local = Number((await page.locator('.live-count').textContent()).split('/')[1]);
 		expect(local).toBeGreaterThan(0);
 		expect(local).toBeLessThan(total);
 		await expect(page.locator('.live-count')).toContainText('/ ' + local);
 		await expect(page.locator('#live-f-scope')).toBeFocused();
 		await page.locator('#live-f-scope').selectOption('');
-		await expect(page.locator('.live-card:not([hidden])')).toHaveCount(total);
+		await expect(page.locator('.live-count')).toContainText('/ ' + total);
 		expect(violations).toEqual([]);
 	});
 });

@@ -327,7 +327,7 @@
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const state = {
-    lang: "en", index: null, all: [], list: [], active: 0, drag: 0, dragging: false,
+    lang: "en", index: null, byId: new Map(), all: [], list: [], active: 0, drag: 0, dragging: false,
     filters: { sector: "", scope: "", country: "", focus: "" },
     auto: !reduced.matches, hover: false, focusIn: false, visible: false,
     cw: 300, R: 600, step: 30, vis: 2.6, flat: reduced.matches,
@@ -538,15 +538,58 @@
     ring.innerHTML = "";
     cards.clear();
     lastD.clear();
-    state.all.forEach((r) => {
-      const el = document.createElement("article");
-      el.className = "live-card";
-      el.dataset.id = r.id;
-      el.setAttribute("role", "group");
-      el.setAttribute("aria-roledescription", "slide");
-      el.style.setProperty("--h", HUES[r.sector] || 186);
-      ring.appendChild(el);
-      cards.set(r.id, el);
+    state.flatFrom = 0;
+    state.flatTo = 0;
+  }
+
+  /* Only the cards near the current one are in the page. The rest of the 9,000 stay in memory (#5476). */
+  function wantedIds() {
+    const n = state.list.length;
+    const ids = [];
+    if (!n) return ids;
+    if (state.flat) {
+      if (state.flatTo <= state.flatFrom) state.flatTo = Math.min(n, 24);
+      const from = Math.max(0, Math.min(state.flatFrom, n - 1));
+      const to = Math.max(from + 1, Math.min(n, Math.max(state.flatTo, state.active + 8)));
+      state.flatFrom = from;
+      state.flatTo = to;
+      for (let i = from; i < to; i++) ids.push(state.list[i].id);
+      return ids;
+    }
+    const span = Math.min(n, Math.ceil(state.vis) + 2);
+    const seen = new Set();
+    for (let k = -span; k <= span; k++) {
+      const id = state.list[((state.active + k) % n + n) % n].id;
+      if (!seen.has(id)) { seen.add(id); ids.push(id); }
+    }
+    return ids;
+  }
+
+  function syncCards() {
+    const want = wantedIds();
+    const keep = new Set(want);
+    cards.forEach((el, id) => {
+      if (keep.has(id)) return;
+      el.remove();
+      cards.delete(id);
+      lastD.delete(id);
+    });
+    let prev = null;
+    want.forEach((id) => {
+      let el = cards.get(id);
+      if (!el) {
+        const r = state.byId.get(id);
+        el = document.createElement("article");
+        el.className = "live-card";
+        el.dataset.id = id;
+        el.setAttribute("role", "group");
+        el.setAttribute("aria-roledescription", "slide");
+        if (r) el.style.setProperty("--h", HUES[r.sector] || 186);
+        cards.set(id, el);
+      }
+      if (prev) prev.after(el);
+      else ring.prepend(el);
+      prev = el;
     });
   }
 
@@ -607,14 +650,8 @@
     const target = keepId || before;
     const at = state.list.findIndex((r) => r.id === target);
     state.active = at >= 0 ? at : 0;
-    const listed = new Set(state.list);
-    state.all.forEach((r) => {
-      const el = cards.get(r.id);
-      const shown = listed.has(r);
-      if (el.hidden === shown) lastD.delete(r.id);
-      el.hidden = !shown;
-      if (!shown) el.classList.remove("is-active");
-    });
+    state.flatFrom = 0;
+    state.flatTo = 0;
     empty.hidden = state.list.length > 0;
     renderFilters();
     layout();
@@ -640,8 +677,10 @@
 
   function layout() {
     const n = state.list.length;
+    syncCards();
     state.list.forEach((r, i) => {
       const el = cards.get(r.id);
+      if (!el) return;
       const d = wrap(i - state.active + state.drag, n);
       const ad = Math.abs(d);
       const front = ad < 0.5;
@@ -884,6 +923,12 @@
       if (inCard || event.target === stage) focusActive();
     });
 
+    stage.addEventListener("scroll", () => {
+      if (!state.flat || state.flatTo >= state.list.length) return;
+      if (stage.scrollLeft + stage.clientWidth < stage.scrollWidth - 80) return;
+      state.flatTo = Math.min(state.list.length, state.flatTo + 16);
+      layout();
+    }, { passive: true });
     stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") state.hover = true; });
     stage.addEventListener("pointerleave", () => { state.hover = false; });
     section.addEventListener("focusin", () => { state.focusIn = true; });
@@ -1316,6 +1361,7 @@
       if (!res.ok) throw new Error("status " + res.status);
       state.index = await res.json();
       state.all = (state.index.reports || []).slice();
+      state.byId = new Map(state.all.map((r) => [r.id, r]));
     } catch (error) {
       stage.querySelector(".live-loading").textContent = t("failed");
       return;
