@@ -1,5 +1,5 @@
 {
- "since": "2026-12-29T04:01:32.664Z",
+ "since": "2026-12-30T00:20:50.733Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1199,14 +1199,30 @@
   "tecniobras.com.co": "2026-12-29",
   "tecno.com": "2026-12-29",
   "telegram.org": "2026-12-29",
-  "tecnobusiness.com": "2026-12-29"
+  "tecnobusiness.com": "2026-12-29",
+  "tides4fishing.com": "2026-12-30",
+  "tictuk.com": "2026-12-30",
+  "tiekoetter.com": "2026-12-30",
+  "tienda-online-5.ueniweb.com": "2026-12-30",
+  "tienda-online-8.ueniweb.com": "2026-12-30",
+  "tienda.metissage.cl": "2026-12-30",
+  "tienda.rimmel.com.ar": "2026-12-30",
+  "tiendatyc.cl": "2026-12-30",
+  "tiffanyproduction.ba": "2026-12-30",
+  "tiksexo.com": "2026-12-30",
+  "tiktokshopglobalselling.com": "2026-12-30",
+  "timecenter.jo": "2026-12-30"
  },
  "recent": [
-  "an-firing",
-  "a11y-alt",
-  "a11y-labels",
-  "pf-field",
+  "seo-title-missing",
+  "ax-aria-required-parent--css-arco-tabs-0-tab-0",
+  "geo-crawlers",
+  "seo-schema-parse",
   "pf-field"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-30",
+  "count": 12,
+  "at": "2026-12-30T00:22:22.974Z"
+ }
 }
