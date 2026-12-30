@@ -45,6 +45,7 @@ object Push {
     const val SOCIAL = "social"
     const val CODES = "codes"
     const val ENGAGEMENT = "engagement"
+    const val HOURLY = "hourly"
     const val EXTRA_TAB = "jarvis.tab"
     private val CHANNELS = mapOf(
         ALERTS to Triple("Alerts", "Threshold crossings from the hourly watch: a page down, TLS, failed jobs and runs.", NotificationManager.IMPORTANCE_HIGH),
@@ -56,6 +57,7 @@ object Push {
         DESK to Triple("Review desk", "URL review runs as they go, held re-runs, comparisons, and runs that need you.", NotificationManager.IMPORTANCE_DEFAULT),
         SOCIAL to Triple("Social posts", "Posts Jarvis proposes for the social hub, to post or skip.", NotificationManager.IMPORTANCE_DEFAULT),
         ENGAGEMENT to Triple("Social engagement", "Reply drafts to approve, edit or dismiss, and the daily, weekly and monthly engagement reports.", NotificationManager.IMPORTANCE_DEFAULT),
+        HOURLY to Triple("Hourly recap", "The last hour's most relevant events in one notification; silent at night.", NotificationManager.IMPORTANCE_DEFAULT),
         CODES to Triple("Sign-in codes", "Codes and confirm links mailed to qa@ and the channel addresses, with a Copy button.", NotificationManager.IMPORTANCE_HIGH),
         "review" to Triple("Reviews", "URL reviews you started by sharing a link to Jarvis.", NotificationManager.IMPORTANCE_DEFAULT),
         "test" to Triple("Tests", "Test notifications sent from Settings.", NotificationManager.IMPORTANCE_LOW)
@@ -66,7 +68,7 @@ object Push {
         CHANNELS.forEach { (id, c) -> nm.createNotificationChannel(NotificationChannel(id, c.first, c.third).apply { description = c.second }) }
     }
 
-    fun kinds(app: JarvisApp) = listOf(ALERTS, BRIEFING, MONEY, REVIEWS, OUTREACH, INBOX, DESK, SOCIAL, CODES, ENGAGEMENT).associateWith { app.vault.flag("push.$it", true) }
+    fun kinds(app: JarvisApp) = listOf(ALERTS, BRIEFING, MONEY, REVIEWS, OUTREACH, INBOX, DESK, SOCIAL, CODES, ENGAGEMENT, HOURLY).associateWith { app.vault.flag("push.$it", true) }
 
     suspend fun token(): String? = suspendCoroutine { done ->
         FirebaseMessaging.getInstance().token.addOnCompleteListener { done.resume(if (it.isSuccessful) it.result else null) }
@@ -103,7 +105,7 @@ object Push {
 
     private fun openAction(context: Context, data: Map<String, String>, button: Button): NotificationCompat.Action {
         val intent = openIntent(context, button.url?.takeIf { it.startsWith("https://") }, button.tab)
-        val pi = PendingIntent.getActivity(context, (tagOf(data) + "open").hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val pi = PendingIntent.getActivity(context, (tagOf(data) + "open" + button.tab.orEmpty() + button.url.orEmpty()).hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return NotificationCompat.Action.Builder(0, button.label, pi).build()
     }
 
@@ -190,7 +192,7 @@ object Push {
         val open = openIntent(context, data["url"]?.takeIf { it.startsWith("https://") }, data["tab"])
         val style = when {
             picture != null -> NotificationCompat.BigPictureStyle().bigPicture(CardImages.forPush(picture)).bigLargeIcon(null as Bitmap?).setSummaryText(body)
-            lines.size > 1 -> NotificationCompat.InboxStyle().also { s -> lines.forEach(s::addLine) }.setSummaryText(body.take(60))
+            lines.size > 1 -> NotificationCompat.InboxStyle().also { s -> lines.forEach(s::addLine); if (kind != HOURLY) s.setSummaryText(body.take(60)) }
             else -> NotificationCompat.BigTextStyle().bigText(body)
         }
         return NotificationCompat.Builder(context, kind)

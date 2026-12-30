@@ -96,7 +96,7 @@ function waitingLines(waiting) {
 }
 
 function digestMail({ pushes, waiting, actions, marked }) {
-	const pushed = (pushes || []).filter((p) => p && p.kind !== 'test');
+	const pushed = (pushes || []).filter((p) => p && p.kind !== 'test' && p.kind !== 'hourly');
 	const ran = (actions || []).filter((a) => a && a.status !== 'skipped');
 	const open = waitingLines(Object.assign({}, waiting, { proposals: openProposals(pushed, marked || new Set()) }));
 	if (!pushed.length && !ran.length && !open.length) return null;

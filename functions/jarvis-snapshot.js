@@ -14,6 +14,7 @@
    marks       snoozed and dismissed briefing lines         6 h, dropped by brief-mark
    countdowns  the last 40 countdowns                       5 min, dropped by a countdown decision
    ledger      the change ledger (#3784), once a day         1 h, dropped by jarvisChangeLedger
+   activity    events and errors per hour (#5473)           10 min
 
    The briefing, open proposals, readiness, connections and wide view are derived from the sections on every read, so
    they never lag them. Jarvis 2.0 (#2508) serves the sections by version. */
@@ -44,6 +45,8 @@ const SECTIONS = {
 	countdowns: { ttl: 5 * MINUTE, shared: true, build: (src) => src.countdowns() },
 	// The change ledger (#3784) is written once a day by jarvisChangeLedger, which drops this section when it writes.
 	ledger: { ttl: HOUR, shared: true, build: (src) => src.ledger() },
+	// Events per hour for the phone's live status (#5473); without it the chart is left out.
+	activity: { ttl: 10 * MINUTE, shared: true, build: (src) => (src.activity ? src.activity() : null) },
 };
 const NAMES = Object.keys(SECTIONS);
 
@@ -150,6 +153,7 @@ function compose(got, src, now) {
 		proposals: open,
 		countdowns: got.countdowns,
 		ledger: got.ledger || null,
+		activity: got.activity || null,
 		readiness: core.readiness(external),
 		connections: core.connections(external),
 		settings,

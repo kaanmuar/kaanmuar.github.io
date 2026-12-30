@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jarvis hourly notification and sliding status charts (#5472, #5473)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;background:#11161b;color:#e8eef2;padding:28px}
+h1{font-size:22px;font-weight:600}
+.sub{color:#93a3af;font-size:14px;margin:6px 0 22px;line-height:1.45;max-width:1200px}
+.row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.cap{font-size:14px;font-weight:600;margin-bottom:10px}
+.cap small{display:block;color:#93a3af;font-weight:400;margin-top:3px;font-size:12.5px;line-height:1.35}
+.shade{width:412px;background:linear-gradient(160deg,#27384a,#1a2330 60%,#2b2440);border-radius:28px;padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.clock{display:flex;justify-content:space-between;font-size:13px;padding:0 12px 6px;color:#dfe7ee}
+.n{background:#1f252b;border-radius:24px;padding:12px 16px}
+.hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b5be;height:20px;margin-bottom:6px;white-space:nowrap}
+.ic{width:18px;height:18px;border-radius:50%;border:2px solid #38e1ff;font-size:8px;font-weight:700;display:grid;place-items:center;color:#38e1ff;flex:none}
+.hd b{color:#dfe7ee;font-weight:500}.hd .x{margin-left:auto}
+.t{font-size:14.5px;font-weight:600;line-height:20px}
+.b{font-size:13.5px;color:#c0cbd3;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btns{display:flex;gap:26px;margin-top:10px;color:#38e1ff;font-size:13.5px;font-weight:500}
+.ring{position:relative;flex:none}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
+.view{overflow:hidden}
+.track{display:flex}
+.slide{flex:0 0 100%;min-width:0}
+.sh{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#a9b5be;height:22px;white-space:nowrap}
+.sh b{font-size:17px;color:#eef4f7;font-weight:600}.sh em{font-style:normal;font-size:12.5px}
+.dots{margin-left:auto;display:flex;gap:4px;align-self:center}.dots i{width:5px;height:5px;border-radius:3px;background:#56636d}.dots i.on{width:14px;background:#38e1ff}
+.ax{display:flex;justify-content:space-between;font-size:10.5px;color:#84929d;height:14px;line-height:14px}
+.foot{font-size:13px;color:#a9b5be;line-height:18px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{margin-bottom:10px}.bar div{display:flex;justify-content:space-between;font-size:14px;line-height:19px}.bar div span{font-size:12px;color:#a9b5be}
+.bar u{display:block;height:6px;border-radius:3px;background:#3a444c;margin-top:4px;overflow:hidden}.bar u i{display:block;height:100%;border-radius:3px}
+.set{width:412px;background:#0b141a;border:1px solid #1d2f3a;border-radius:20px;padding:18px}
+.set .l{display:flex;align-items:center;gap:12px;padding:9px 0}.set .l div{flex:1;font-size:14.5px}.set .l small{display:block;color:#8fb3c7;font-size:12px;line-height:1.35;margin-top:2px}
+.sw{width:44px;height:26px;border-radius:13px;background:#38e1ff;position:relative;flex:none}.sw:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#06222b}
+.sw.off{background:#2a3942}.sw.off:after{right:auto;left:3px;background:#8fa3ae}
+.set h3{font-size:12px;color:#38e1ff;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 2px}
+</style>
+<body><script>
+const C={cy:'#38e1ff',gr:'#34c759',am:'#ffb020',pk:'#ff4f9a',vi:'#a98bff'};
+const q=new URLSearchParams(location.hash.slice(1));
+const ring=(p,c,s)=>{const k=s*.08,r=(s-k)/2,L=2*Math.PI*r;return `<div class="ring" style="width:${s}px;height:${s}px"><svg width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#80808055" stroke-width="${k}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${k}" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 ${s/2} ${s/2})"/></svg><span style="font-size:${s*.27}px">${p}%</span></div>`};
+const W=356;
+function line(v,c,h){const lo=Math.min(...v)*.85,hi=Math.max(...v),x=i=>4+i*(W-10)/(v.length-1),y=n=>h-6-(n-lo)/(hi-lo)*(h-14);const p=v.map((n,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(n).toFixed(1)).join('');
+ return `<svg width="${W}" height="${h}" style="display:block"><defs><linearGradient id="g${c.slice(1)}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".38"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${p}L${x(v.length-1)} ${h}L4 ${h}Z" fill="url(#g${c.slice(1)})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(v.length-1)}" cy="${y(v.at(-1))}" r="4" fill="${c}"/></svg>`}
+function bars(v,c,h,v2){const m=Math.max(...v.map((n,i)=>n+(v2?v2[i]:0))),g=v.length>12?3:10,w=(W-g*(v.length-1))/v.length;
+ return `<svg width="${W}" height="${h}" style="display:block">`+v.map((n,i)=>{const a=Math.max(2,n/m*(h-6)),b=v2?v2[i]/m*(h-6):0,x=i*(w+g),o=i==v.length-1?1:.55;return `<rect x="${x}" y="${h-a}" width="${w}" height="${a}" rx="2" fill="${c}" opacity="${o}"/>`+(b?`<rect x="${x}" y="${h-a-b-1}" width="${w}" height="${b}" rx="2" fill="${C.pk}"/>`:'')}).join('')+'</svg>'}
+const wk=['Wed','Thu','Fri','Sat','Sun','Mon','Today'];
+const S=[
+ {k:'Activity, last 24 h',v:'67 events',d:'2 errors',dc:C.pk,g:h=>bars([1,0,1,2,1,1,2,3,4,2,3,5,3,2,4,3,2,4,5,3,2,3,4,5],C.cy,h,[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0]),ax:['8 PM','2 AM','8 AM','2 PM','Now']},
+ {k:'Visitors',v:'412',d:'+8%',dc:C.gr,g:h=>line([310,342,330,298,351,380,412],C.cy,h),ax:wk},
+ {k:'Revenue',v:'$87',d:'+$29 this hour',dc:C.gr,g:h=>bars([29,0,58,29,0,58,87],C.gr,h),ax:wk},
+ {k:'Reviews run',v:'14',d:'-12%',dc:C.am,g:h=>bars([12,18,9,11,15,16,14],C.vi,h),ax:wk}];
+const dots=(n,i)=>`<span class="dots">${Array.from({length:n},(_,j)=>`<i class="${j==i?'on':''}"></i>`).join('')}</span>`;
+const chart=(s,h,n,i)=>`<div class="slide"><div class="sh">${s.k} <b>${s.v}</b><em style="color:${s.dc}">${s.d}</em>${dots(n,i)}</div>${s.g(h)}<div class="ax">${s.ax.map(a=>`<span>${a}</span>`).join('')}</div></div>`;
+const hd=(x,time)=>`<div class="hd"><span class="ic">${x.r||'J'}</span><b>Jarvis</b>${x.s?` · ${x.s}`:''} · ${time}<span class="x">${x.o?'⌃':'⌄'}</span></div>`;
+const bar=(l,v,p,c)=>`<div class="bar"><div>${l}<span>${v}</span></div><u><i style="width:${p}%;background:${c}"></i></u></div>`;
+const today=`<div style="display:flex;gap:16px;align-items:center;height:144px"><div style="display:grid;gap:8px">${ring(94,C.cy,64)}${ring(100,C.gr,64)}</div><div style="flex:1;margin-top:8px">${bar('Connections','18 of 19 online',95,C.am)}${bar('Calls booked','2 of 10',20,C.am)}${bar('Clips posted','6 of 12',50,C.cy)}</div></div>`;
+function optA(p){const n=5;return `<div class="n">${hd({r:'94',s:'1 warning',o:1},'8:05 PM')}<div class="view"><div class="track" style="transform:translateX(${-100*p}%)"><div class="slide"><div class="sh" style="height:12px">${dots(n,0)}</div>${today}</div>${S.map((s,i)=>chart(s,120,n,i+1)).join('')}</div></div><div class="foot">TLS for one host expires in 9 days<br>Today $87 · 3 sales</div></div>`}
+function optB(p){const n=4;const m=(r,l,v)=>`<div style="display:flex;gap:9px;align-items:center">${r}<div style="font-size:12px;color:#a9b5be;line-height:16px">${l}<br><span style="color:#eef4f7;font-size:13px">${v}</span></div></div>`;
+ return `<div class="n">${hd({r:'94',s:'1 warning',o:1},'8:05 PM')}<div style="display:flex;justify-content:space-between;margin-bottom:8px">${m(ring(94,C.cy,40),'Readiness','1 warning')}${m(ring(100,C.gr,40),'Uptime','All pages up')}${m(ring(95,C.am,40),'Online','18 of 19')}</div><div class="view"><div class="track" style="transform:translateX(${-100*p}%)">${[...S,S[0]].map((s,i)=>chart(s,84,n,i%n)).join('')}</div></div><div class="foot">Today $87 · 3 sales · TLS for one host expires in 9 days</div></div>`}
+function small(i){const s=S[i];return `<div class="n">${hd({r:'94',s:'1 warning'},'8:05 PM')}<div style="display:flex;gap:12px;align-items:center;height:44px">${ring(94,C.cy,44)}<div style="width:112px;font-size:12px;color:#a9b5be;line-height:17px">${s.k.split(',')[0]}<br><b style="font-size:15px;color:#eef4f7">${s.v}</b> <span style="color:${s.dc};font-size:11px">${s.d.split(' this')[0]}</span></div><div style="flex:1;height:40px;overflow:hidden"><svg width="188" height="40" viewBox="0 0 ${W} 76" preserveAspectRatio="none">${s.g(76)}</svg></div></div></div>`}
+const phone=x=>`<div class="shade"><div class="clock"><span>8:05</span><span>Tue, Dec 29</span></div>${x}</div>`;
+const fig=(c,s,x)=>`<div><div class="cap">${c}<small>${s}</small></div>${x}</div>`;
+const lines=['$29 · Report paid · northwind.example','Pricing page was down 6 min, back up at 7:41','2 CI runs failed on main, both pass now','3 reviews finished, best score 91','2 outreach notices wait for Send or Drop'];
+const P={
+ hourly:()=>`<h1>Hourly notification (#5472)</h1><p class="sub">Sample data. Sent at five past each hour. Events are ranked: money and outages first, then failures, what waits for you, then finished work. Repeats are merged into one line. An hour with nothing relevant sends nothing.</p><div class="row">${
+  fig('Collapsed','The top event is the text',phone(`<div class="n">${hd({},'8:05 PM')}<div class="t">Last hour: 5 things to know</div><div class="b">${lines[0]}</div></div>`))}${
+  fig('Expanded','Up to six lines, most relevant first',phone(`<div class="n">${hd({o:1},'8:05 PM')}<div class="t">Last hour: 5 things to know</div>${lines.map(l=>`<div class="b">${l}</div>`).join('')}<div class="btns"><span>Open Jarvis</span><span>See all events</span></div></div>`))}${
+  fig('Settings','Its own switch, next to the other push kinds',`<div class="set"><h3>Push notifications</h3><div class="l"><div>Hourly recap<small>The last hour's most relevant events in one notification. Quiet hours send nothing.</small></div><span class="sw"></span></div><h3>Charts in the live status</h3>${[['Activity','Events and errors per hour',1],['Visitors','Per day, with the change',1],['Revenue','Per day',1],['Reviews run','Per day',1]].map(r=>`<div class="l"><div>${r[0]}<small>${r[1]}</small></div><span class="sw ${r[2]?'':'off'}"></span></div>`).join('')}</div>`)}</div>`,
+ a:()=>`<h1>Option A: whole card slides (#5473)</h1><p class="sub">Sample data. Today's card stays as the first slide, then each chart takes the full area. Bigger charts, but the rings are hidden while a chart shows. Slides by itself every 5 seconds.</p><div class="row">${[0,1,2,3,4].map(i=>fig(['Slide 1: today\'s card','Slide 2','Slide 3','Slide 4','Slide 5'][i],i?S[i-1].k:'Unchanged',phone(optA(i)))).join('')}</div>`,
+ b:()=>`<h1>Option B: rings stay, chart slides (#5473)</h1><p class="sub">Sample data. Readiness, uptime and connections stay on top; only the chart below slides, every 5 seconds. The target and goal bars leave the expanded card.</p><div class="row">${[0,1,2,3].map(i=>fig('Slide '+(i+1),S[i].k,phone(optB(i)))).join('')}</div>`,
+ small:()=>`<h1>Collapsed status card (#5473)</h1><p class="sub">Sample data. Same for both options: the readiness ring stays and a small chart slides beside it.</p><div class="row">${[0,1,2,3].map(i=>fig('Slide '+(i+1),S[i].k,phone(small(i)))).join('')}</div>`,
+ clip:()=>phone(q.get('o')=='a'?optA(+q.get('p')):optB(+q.get('p')))};
+if(q.get('v')=='clip')document.body.style.padding='14px';
+document.body.innerHTML=P[q.get('v')||'hourly']();
+</script>

@@ -11443,6 +11443,7 @@ const jarvisSum = (field) => AggregateField.sum(field);
 const jarvisSources = require('./jarvis-sources');
 const jarvisIndex = require('./jarvis-index');
 const jarvisPush = require('./jarvis-push');
+const jarvisHourly = require('./jarvis-hourly');
 const jarvisReview = require('./jarvis-review');
 const cube = require('./cube');
 const jarvisNotify = require('./jarvis-notify');
@@ -12689,6 +12690,7 @@ function jarvisLoadSnapshot(days) {
 					.doc('latest')
 					.get()
 					.then((snap) => (snap.exists ? snap.data() : null)),
+			activity: () => jarvisHourly.activity(db, now).catch(() => null),
 		},
 		now
 	);
@@ -14206,6 +14208,21 @@ exports.jarvisWatch = scheduled(
 			'; ' +
 			live
 		);
+	}
+);
+
+// Every hour at ten past (#5472): the recap push of the last hour, after jarvisWatch so its findings are in it.
+exports.jarvisHourly = scheduled(
+	functions.runWith({ timeoutSeconds: 60, memory: '256MB' }),
+	'jarvisHourly',
+	() => {
+		const db = getFirestore();
+		return jarvisHourly.run({
+			db,
+			now: Date.now(),
+			wanted: () => jarvisPush.anyTargets(db, 'hourly'),
+			send: async (msg) => jarvisPush.send(getMessaging(), db, await jarvisPush.targets(db, 'hourly'), msg),
+		});
 	}
 );
 

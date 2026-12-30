@@ -2,4 +2,6 @@
 <resources>
     <color name="notification_card_text">#DE000000</color>
     <color name="notification_card_muted">#8A000000</color>
+    <color name="notification_card_bad">#FFC2185B</color>
+    <color name="notification_card_good">#FF1E8E3E</color>
 </resources>

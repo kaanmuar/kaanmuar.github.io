@@ -2558,6 +2558,7 @@ test('push: phones register with their kinds, and each kind reaches only the pho
 		social: true,
 		codes: true,
 		engagement: true,
+		hourly: true,
 	});
 	assert.deepEqual(await push.targets(db, 'briefing'), [a]);
 	assert.deepEqual((await push.targets(db, 'alerts')).sort(), [a, b]);
@@ -2899,6 +2900,7 @@ test('phones keep the new push kinds on unless turned off', () => {
 		social: true,
 		codes: true,
 		engagement: true,
+		hourly: true,
 	});
 });
 

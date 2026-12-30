@@ -21,7 +21,8 @@ object StatusCard {
     data class Bar(val label: String, val value: String, val pct: Int, val color: Int)
     data class Ring(val pct: Int, val label: String, val color: Int)
     /** [note]: what must not hide in the collapsed card, such as a process that needs Carlos. */
-    data class Card(val rings: List<Ring>, val bars: List<Bar>, val footer: List<String>, val note: String? = null)
+    data class Card(val rings: List<Ring>, val bars: List<Bar>, val footer: List<String>, val note: String? = null,
+        val gauges: List<StatusCharts.Gauge> = emptyList(), val slides: List<StatusCharts.Slide> = emptyList())
 
     private val RING_BOXES = intArrayOf(R.id.card_ring_box, R.id.card_ring_box2)
     private val RINGS = intArrayOf(R.id.card_ring, R.id.card_ring2)

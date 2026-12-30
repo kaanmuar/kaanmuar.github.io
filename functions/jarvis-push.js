@@ -10,10 +10,22 @@ const webPush = require('./jarvis-webpush');
 const core = require('./jarvis-core');
 const jarvisLog = require('./jarvis-log');
 
-// Kinds that only make sense on the phone: app updates and reviews started from a shared link.
-const PHONE_ONLY = new Set(['update', 'review']);
+// Kinds that only make sense on the phone: app updates, reviews from a shared link and the hourly recap (#5472).
+const PHONE_ONLY = new Set(['update', 'review', 'hourly']);
 
-const KINDS = ['alerts', 'briefing', 'money', 'reviews', 'outreach', 'inbox', 'desk', 'social', 'codes', 'engagement'];
+const KINDS = [
+	'alerts',
+	'briefing',
+	'money',
+	'reviews',
+	'outreach',
+	'inbox',
+	'desk',
+	'social',
+	'codes',
+	'engagement',
+	'hourly',
+];
 const DEAD = new Set([
 	'messaging/registration-token-not-registered',
 	'messaging/invalid-registration-token',
@@ -31,6 +43,7 @@ const TTL = {
 	social: 24 * 3600 * 1000,
 	codes: 15 * 60 * 1000,
 	engagement: 6 * 3600 * 1000,
+	hourly: 3600 * 1000,
 	update: 24 * 3600 * 1000,
 	test: 3600 * 1000,
 };
