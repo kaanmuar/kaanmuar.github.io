@@ -8901,6 +8901,31 @@ export function mountJarvis({
 						g.reports
 					)
 				: '<p class="jv-empty">No report sent yet. The daily one goes out at 20:30.</p>') +
+			g.reports
+				.filter((x) => (x.sends || []).length)
+				.slice(0, 7)
+				.map(
+					(x) =>
+						`<details><summary>What went out, ${esc(x.to)} (${fmt(x.sends.length)})</summary>${table(
+							[
+								['When', (s) => `<span class="jv-nowrap">${esc(when(s.at))}</span>`],
+								['What', (s) => esc(s.what)],
+								['Who', (s) => esc(s.who)],
+								[
+									'Where',
+									(s) =>
+										/^https:/.test(s.url || s.where)
+											? `<a href="${esc(s.url || s.where)}" target="_blank" rel="noopener">${esc(s.network)}</a>`
+											: esc([s.network, s.where].filter(Boolean).join(' · ')),
+								],
+								['How', (s) => esc([s.how, s.by].filter(Boolean).join(', '))],
+								['Said', (s) => esc(s.text)],
+								['Result', (s) => esc(s.status + (s.error ? ': ' + s.error : ''))],
+							],
+							x.sends
+						)}</details>`
+				)
+				.join('') +
 			`<div class="jv-actions"><button type="button" class="jv-btn" data-eg-report="daily">Send today's report</button><button type="button" class="jv-btn" data-eg-report="weekly">Send the weekly report</button><button type="button" class="jv-btn" data-eg-report="monthly">Send last month's report</button></div>`;
 		const c = g.settings;
 		const num = (name, value, label, step) =>

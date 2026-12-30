@@ -1650,6 +1650,7 @@ function reportMail(r) {
 	}
 	const list = (title, items, fmt) => (items.length ? [title + ':', ...items.map(fmt), ''] : []);
 	const body = [
+		...(r.sends ? require('./auto-send').lines(r.sends.list, r.sends.errors).concat('') : []),
 		...list(
 			'By network',
 			r.networks,
@@ -1721,7 +1722,7 @@ function reportMail(r) {
 			PERIOD_NAME[r.period] +
 			' engagement report, ' +
 			window +
-			'. Likes, reposts and follows are planned within the daily caps and carried out on the networks that are connected and live; replies wait for you in Jarvis.',
+			'. Likes, reposts and follows are planned within the daily caps and carried out on the networks that are connected and live; replies and invites go out without a tap, within the daily caps, unless you pause them in Jarvis.',
 		rows,
 		body,
 	};
@@ -1730,10 +1731,14 @@ function reportMail(r) {
 /** The push for a report: the numbers that matter in one notification. */
 function reportPush(r) {
 	const t = r.totals;
+	const sent = r.sends ? r.sends.list : null;
 	return {
 		kind: 'engagement',
-		title: PERIOD_NAME[r.period] + ' engagement: ' + t.candidates + ' posts in our field',
+		title: sent
+			? 'Went out today: ' + sent.filter((x) => x.status === 'sent').length + ' sends'
+			: PERIOD_NAME[r.period] + ' engagement: ' + t.candidates + ' posts in our field',
 		body:
+			(sent ? require('./auto-send').summary(sent) + '. ' : '') +
 			t.like +
 			' likes, ' +
 			t.repost +
@@ -1753,13 +1758,18 @@ function reportPush(r) {
 			((r.invites || {}).drafted
 				? ' Report invites: ' + r.invites.drafted + ' drafted, ' + r.invites.posted + ' posted.'
 				: ''),
-		lines: r.topics
-			.slice(0, 3)
-			.map((x) => x.label + ': ' + x.value)
-			.concat(r.posts.slice(0, 2).map((p) => 'Top: ' + clip(p.title, 80))),
+		lines: (sent || [])
+			.slice(-5)
+			.map((x) => x.what + ' to ' + x.who + ' on ' + ((NETWORKS[x.network] || {}).name || x.network))
+			.concat(
+				r.topics
+					.slice(0, 3)
+					.map((x) => x.label + ': ' + x.value)
+					.concat(r.posts.slice(0, 2).map((p) => 'Top: ' + clip(p.title, 80)))
+			),
 		tab: 'products:engagement',
 		tag: 'jarvis-engagement-' + r.period,
-		quiet: r.period === 'daily',
+		quiet: r.period === 'daily' && !(sent && sent.length),
 	};
 }
 

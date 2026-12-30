@@ -14074,6 +14074,8 @@ exports.jarvisWeeklyStrategy = scheduled(
 );
 // Outreach notices waiting for Send or Drop: one push for whatever arrived since the last, at most hourly.
 async function jarvisNoticesRun() {
+	// They send on their own and the daily report lists each one (#5470), so there is nothing to ask.
+	if (process.env.OWNER_NOTICES_LIVE === '1') return 'sent on their own by sendOwnerNotices';
 	const db = getFirestore();
 	const phones = await jarvisPush.targets(db, 'outreach');
 	if (!(await jarvisPush.anyTargets(db, 'outreach'))) return 'no phones or browsers for outreach';
