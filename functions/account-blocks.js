@@ -5,8 +5,12 @@
  * no row; more addresses are blocked by a `blocked_senders/<address>` row (the same list the contact forms already read).
  * A row may also carry `users: [email, ...]`, the accounts that belong to that blocked address; each of those is blocked too.
  * The owner is never blocked.
+ *
+ * Blocked networks (#5468) live in `blocked_ips/<any id>` as `{ cidr: '203.0.113.7' | '2001:db8::/64' }`. They stay in
+ * Firestore because this repo is public. Functions are called on Google's domain, so Cloudflare rules do not cover them.
  */
 
+const net = require('node:net');
 const { canonicalEmail } = require('./url-review-email-canonical');
 
 const COLLECTION = 'blocked_senders';
@@ -156,6 +160,58 @@ async function requestBlocked(store, req, opts) {
 	return false;
 }
 
+const IP_COLLECTION = 'blocked_ips';
+const IP_CACHE_MS = 60 * 1000;
+let ipCache = { at: 0, list: null };
+
+/** A net.BlockList from `cidr` strings; entries that do not parse are skipped. */
+function ipList(cidrs) {
+	const list = new net.BlockList();
+	for (const cidr of cidrs || []) {
+		const [address, prefix] = String(cidr || '')
+			.trim()
+			.split('/');
+		const version = net.isIP(address);
+		if (!version) continue;
+		const type = version === 6 ? 'ipv6' : 'ipv4';
+		if (prefix === undefined) {
+			list.addAddress(address, type);
+			continue;
+		}
+		const bits = Number(prefix);
+		// A very wide range is a typo that would lock out whole countries.
+		if (!/^\d{1,3}$/.test(prefix) || bits > (version === 6 ? 128 : 32) || bits < (version === 6 ? 32 : 16)) continue;
+		list.addSubnet(address, bits, type);
+	}
+	return list;
+}
+
+/** Every address on the request. The caller can forge the first forwarded entry, so all of them are checked. */
+function requestIps(req) {
+	const forwarded = String((req && req.headers && req.headers['x-forwarded-for']) || '').split(',');
+	return forwarded
+		.concat((req && req.ip) || '')
+		.map((ip) => ip.trim().replace(/^::ffff:(?=\d+\.)/i, ''))
+		.filter((ip) => net.isIP(ip));
+}
+
+/** True when the request comes from a blocked network. A failed read keeps the last list and never blocks everyone. */
+async function ipBlocked(db, req, now) {
+	const ips = requestIps(req);
+	if (!ips.length) return false;
+	const at = now || Date.now();
+	if (!ipCache.list || at - ipCache.at > IP_CACHE_MS) {
+		try {
+			const snap = await db.collection(IP_COLLECTION).limit(500).get();
+			ipCache = { at, list: ipList(snap.docs.map((doc) => (doc.data() || {}).cidr)) };
+		} catch (error) {
+			console.error('Blocked-network list failed:', error && error.message);
+			ipCache = { at, list: ipCache.list || ipList([]) };
+		}
+	}
+	return ips.some((ip) => ipCache.list.check(ip, net.isIP(ip) === 6 ? 'ipv6' : 'ipv4'));
+}
+
 /** Recipients of a SendGrid message that are blocked by the seeded list. */
 function mailBlocked(to) {
 	return [].concat(to || []).some((t) => seeded(t && typeof t === 'object' ? t.email : t));
@@ -184,4 +240,7 @@ module.exports = {
 	sessionsIn,
 	requestBlocked,
 	mailBlocked,
+	ipList,
+	requestIps,
+	ipBlocked,
 };

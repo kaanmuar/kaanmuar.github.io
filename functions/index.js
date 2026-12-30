@@ -640,6 +640,8 @@ exports.submitGuardedForm = functions
 						: '';
 		if (!kind) throw new functions.https.HttpsError('invalid-argument', 'Unknown form.');
 		const ip = callerIp(context);
+		if (await accountBlocks.ipBlocked(getFirestore(), context && context.rawRequest))
+			throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
 		if (!(await formGuard.takeFormSlot(getFirestore(), ip))) {
 			throw new functions.https.HttpsError(
 				'resource-exhausted',
@@ -949,6 +951,7 @@ async function bookCall(body, req) {
 	const db = getFirestore();
 	const now = Date.now();
 	const ip = bookingIp(req);
+	if (await accountBlocks.ipBlocked(db, req)) return [403, { ok: false, error: 'Could not book.' }];
 	if (!(await formGuard.takeFormSlot(db, ip, now)))
 		return [
 			429,
@@ -4645,6 +4648,21 @@ async function pastRerunReviews() {
 			return Object.assign({ bare }, snap.data(), { bare });
 		});
 		if (!claimed) continue;
+		// A blocked account's old report is not run again (#5468).
+		const blockStore = accountBlocks.firestoreStore(db);
+		if (
+			(await accountBlocks.isBlocked(blockStore, claimed.email)) ||
+			(await accountBlocks.isBlocked(blockStore, claimed.contactedEmail))
+		) {
+			await hostDoc.set(
+				{ state: 'done', error: 'blocked-account', finishedAt: new Date().toISOString() },
+				{ merge: true }
+			);
+			Object.assign(progress, pastRerun.progressAfter(progress, 'skipped', Date.now()));
+			await campRef.set(progress, { merge: true });
+			notes.push(bare + ' skipped (blocked account)');
+			continue;
+		}
 
 		const contacted = new Set([claimed.contacted === true ? pastRerun.emailOf(claimed.email) : ''].filter(Boolean));
 		if (claimed.contactedEmail) contacted.add(pastRerun.emailOf(claimed.contactedEmail));
@@ -8159,9 +8177,9 @@ async function refuseBlockedReviewRequest(req, res, pathName) {
 	const store = accountBlocks.firestoreStore(db);
 	const body = req.body && typeof req.body === 'object' ? req.body : {};
 	const query = req.query && typeof req.query === 'object' ? req.query : {};
-	let blocked = false;
+	let blocked = await accountBlocks.ipBlocked(db, req);
 	try {
-		blocked = await accountBlocks.requestBlocked(store, { body, query }, {
+		if (!blocked) blocked = await accountBlocks.requestBlocked(store, { body, query }, {
 			sessionEmail: async (session) => {
 				const snap = await db.collection('url_review_sessions').doc(reviewAuth.sha256Hex(session)).get();
 				return snap.exists ? (snap.data() || {}).email || '' : '';
