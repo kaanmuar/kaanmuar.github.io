@@ -101,6 +101,8 @@ test('CI that failed and passes again is not reported as failing', () => {
 		'1 CI workflow failed and passes again: Deploy',
 	]);
 	assert.deepEqual(texts({ logs: [run(t, 1, 'success')] }), []);
+	const odd = log(t, 'actions', 'error', 'site: Build on push #7 (attempt 2) timed_out on fix/a-b (push)');
+	assert.deepEqual(texts({ logs: [odd] }), ['1 CI workflow failing on branches: Build on push']);
 });
 
 test('sign-in codes, the briefing, tests and earlier recaps never go in', () => {

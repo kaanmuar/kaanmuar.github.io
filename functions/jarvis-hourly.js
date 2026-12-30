@@ -68,22 +68,35 @@ function pushLines(pushes) {
 	});
 }
 
-// "repo: Workflow #12 (attempt 2) failure in 3 m on main (push)", as jarvis-log-poll.js writes it.
-const RUN =
-	/^(\S+): (.+) #\d+(?: \(attempt \d+\))? (success|failure|timed_out|startup_failure)(?: in .+?)? on (\S+) \([^)]*\)$/;
+const RUN_ENDS = ['success', 'failure', 'timed_out', 'startup_failure'];
+
+// "repo: Workflow #12 (attempt 2) failure in 3m on main (push)", as jarvis-log-poll.js writes it; null for other lines.
+function parseRun(text) {
+	const start = text.indexOf(': ');
+	const on = text.lastIndexOf(' on ');
+	const number = text.lastIndexOf(' #', on);
+	if (start < 0 || number < start + 2) return null;
+	const how = text
+		.slice(number, on)
+		.split(' ')
+		.find((word) => RUN_ENDS.includes(word));
+	return how
+		? { repo: text.slice(0, start), name: text.slice(start + 2, number), how, branch: text.slice(on + 4).split(' ')[0] }
+		: null;
+}
 
 /** Failed CI: what still fails, main first, and what failed and passes again. */
 function runLines(rows) {
 	const last = new Map();
 	rows
-		.map((r) => ({ at: ms(r.at), m: RUN.exec(r.text) }))
+		.map((r) => ({ at: ms(r.at), m: parseRun(r.text) }))
 		.filter((r) => r.m)
 		.sort((a, b) => a.at - b.at)
 		.forEach(({ at, m }) => {
-			const key = m[1] + ' ' + m[2] + ' ' + m[4];
-			const bad = m[3] !== 'success';
+			const key = m.repo + ' ' + m.name + ' ' + m.branch;
+			const bad = m.how !== 'success';
 			const was = last.get(key);
-			last.set(key, { name: m[2], branch: m[4], bad, failed: bad || !!(was && was.failed), at });
+			last.set(key, { name: m.name, branch: m.branch, bad, failed: bad || !!(was && was.failed), at });
 		});
 	const all = Array.from(last.values()).filter((r) => r.failed);
 	const names = (list) => clip(Array.from(new Set(list.map((r) => r.name))).join(', '), 70);
@@ -134,6 +147,12 @@ function errorLines(rows) {
 const ISSUE = /^(\S+): (?:new )?(PR )?#(\d+) /;
 const NEW = /^(\S+): new (PR|issue) #(\d+) /;
 
+// "repo: PR #12 merged: Title (login)" -> "Title".
+function titleOf(text) {
+	const t = text.slice(text.indexOf(' merged: ') + 9);
+	return t.endsWith(')') && t.includes(' (') ? t.slice(0, t.lastIndexOf(' (')) : t;
+}
+
 /** Merged PRs, then issues closed and opened. */
 function githubLines(rows) {
 	const merged = new Map();
@@ -153,7 +172,7 @@ function githubLines(rows) {
 		const r = Array.from(merged.values())[0];
 		out.push({
 			score: 55,
-			text: 'Merged #' + r.n + ': ' + r.text.replace(/^.*? merged: /, '').replace(/ \([^)]*\)$/, ''),
+			text: 'Merged #' + r.n + ': ' + titleOf(r.text),
 			at: at(merged),
 		});
 	} else if (merged.size)
