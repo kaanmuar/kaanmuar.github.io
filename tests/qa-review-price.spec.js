@@ -165,6 +165,8 @@ test.describe('Price tags on the review form', () => {
 	});
 
 	test('accepting terms re-enables scope selects for a first unpaid run (#5315)', async ({ page }) => {
+		// At a sixth of the CPU this takes about 35 s, 21 of them opening the page, so a busy runner passes the 45 s limit.
+		test.slow();
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await open(page, { standing: FIRST, skipTerms: true });
 		await expect.poll(async () => page.locator('#scope-pages').isDisabled()).toBe(true);

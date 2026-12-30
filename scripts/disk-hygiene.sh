@@ -279,7 +279,10 @@ rm_rf "$HOME/Library/Caches/com.todesktop.230313mzl4w4u92.ShipIt"
 rm_rf "$HOME/Library/Caches/Homebrew"
 rm_rf "$HOME/Library/Caches/node-gyp"
 rm_rf "$HOME/Library/Caches/review-voices"
-rm_rf "$HOME/Library/Application Support/QALab/fix-review-failures"
+# Only the clone: run.sh and the state beside it belong to the launchd job com.kaanmuar.fixreviewfailures (#5463).
+# A lock means a run is using the clone.
+[ -d "$HOME/Library/Application Support/QALab/fix-review-failures/lock" ] ||
+	rm_rf "$HOME/Library/Application Support/QALab/fix-review-failures/repo"
 rm_rf "$HOME/Library/Application Support/QALab/url-review-failures"
 # Cursor logs: keep newest day folder only
 if [ -d "$HOME/Library/Application Support/Cursor/logs" ]; then

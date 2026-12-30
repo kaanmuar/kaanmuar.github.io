@@ -224,6 +224,24 @@ function laneStart(lane, state) {
 	return out;
 }
 
+/* The outreach list as stored (#5459): one Firestore document holds every row and may not pass 1 MiB, so a row keeps
+   only what its readers use. Rows are never dropped or reordered: the lane's cursor is an index into the list. */
+const OUTREACH_FIELDS = ['host', 'cc', 'sector'];
+const OUTREACH_WARN_BYTES = 900000;
+function outreachRows(list) {
+	return (list || []).map((row) =>
+		Object.fromEntries(OUTREACH_FIELDS.filter((k) => row[k] !== undefined).map((k) => [k, row[k]]))
+	);
+}
+// Firestore's size of those rows: each field is its name and its UTF-8 text, one byte more each.
+function outreachBytes(list) {
+	return (list || []).reduce(
+		(sum, row) =>
+			sum + Object.keys(row).reduce((n, k) => n + k.length + 1 + Buffer.byteLength(String(row[k])) + 1, 0),
+		0
+	);
+}
+
 // One view of outreach progress over both documents: the lane's cursor (else the old shared one) and each day's
 // outreach reviews from both, for Jarvis, the Places prospects and scripts/sweep-outreach.js.
 function outreachView(state, lane) {
@@ -378,6 +396,9 @@ function totals(state, sinceDay) {
 module.exports = {
 	laneStart,
 	outreachView,
+	outreachRows,
+	outreachBytes,
+	OUTREACH_WARN_BYTES,
 	PER_DAY,
 	PER_TICK,
 	REVIEW_MS,

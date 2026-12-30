@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The daily PageSpeed routine (#1978), one step per command; .github/workflows/pagespeed-daily.yml runs them in order.
 
-   check    --out check.json [--limit n] [--only url,...] [--concurrency n]
+   check    --out check.json [--limit n] [--only url,...] [--concurrency n] [--minutes n]
                                                             PageSpeed on sitemap pages (PAGESPEED_KEY). Core pages: mobile +
                                                             desktop. Social: mobile, skipping healthy pages most days (#3684);
                                                             desktop only for the worst pages that get fixes.
@@ -74,9 +74,10 @@ function runInfo() {
 		: null;
 }
 
-async function runJobs(jobs, key, concurrency) {
+async function runJobs(jobs, key, concurrency, until = Infinity) {
 	let done = 0;
 	return psi.pool(jobs, concurrency, async ({ p, mode }) => {
+		if (Date.now() >= until) return null;
 		const r = await psi.run(fetch, p.url, mode, key, { tries: 2 });
 		done += 1;
 		if (done % 50 === 0 || !r.ok)
@@ -106,13 +107,19 @@ async function check(o) {
 			' healthy social pages, concurrency ' +
 			concurrency
 	);
-	const results = await runJobs(planned.jobs, key, concurrency);
+	// No call starts after --minutes (#5462), so the scores so far are kept instead of lost to the job's timeout.
+	const until = o.minutes ? Date.now() + Number(o.minutes) * 60000 : Infinity;
+	const results = await runJobs(planned.jobs, key, concurrency, until);
+	const unreached = results.filter((r) => !r).length;
+	if (unreached) log(unreached + ' calls not started within ' + o.minutes + ' minutes; those pages keep their last score.');
 	const pages = list.map((p) => Object.assign({}, p));
 	planned.reused.forEach((r) => {
 		pages[r.listIndex][r.mode] = Object.assign({ reused: true }, r.value);
 	});
 	planned.jobs.forEach((j, i) => {
-		pages[j.listIndex][j.mode] = results[i];
+		const old = (prevByUrl.get(j.p.url) || {})[j.mode];
+		if (results[i]) pages[j.listIndex][j.mode] = results[i];
+		else if (old) pages[j.listIndex][j.mode] = Object.assign({ reused: true }, old);
 	});
 	// Keep yesterday's desktop for social pages we only re-scored on mobile.
 	pages.forEach((p) => {
