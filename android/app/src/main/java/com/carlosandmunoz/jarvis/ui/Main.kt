@@ -20,6 +20,7 @@ import android.os.Build
 import com.carlosandmunoz.jarvis.data.agoAt
 import com.carlosandmunoz.jarvis.home.GoalsWidgetReceiver
 import com.carlosandmunoz.jarvis.home.Ongoing
+import com.carlosandmunoz.jarvis.home.StatusCharts
 import com.carlosandmunoz.jarvis.home.AlertsWidgetReceiver
 import com.carlosandmunoz.jarvis.home.AskWidgetReceiver
 import com.carlosandmunoz.jarvis.home.MoneyWidgetReceiver
@@ -704,9 +705,18 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
                     Spacer(Modifier.height(8.dp))
                     Muted("Rings and bars")
                     StatusSlotsEditor(s.ongoingSlots, vm::setOngoingSlots)
+                    Spacer(Modifier.height(8.dp))
+                    Muted("Sliding charts. They take turns under the rings every 5 seconds; with all of them off, the bars come back.")
+                    StatusCharts.Kind.entries.forEach { chart ->
+                        Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) { Text(chart.title, fontSize = 14.sp); Muted(chart.hint) }
+                            Switch(chart in s.ongoingCharts, { vm.setOngoingChart(chart, it) })
+                        }
+                    }
                     Spacer(Modifier.height(12.dp))
                 }
                 mapOf(
+                    Push.HOURLY to ("Hourly recap" to "The last hour's most relevant events in one notification. Silent from 22:00 to 07:00; an hour with nothing relevant sends nothing."),
                     Push.ALERTS to ("Alerts" to "A threshold crossing from the hourly watch, at any hour."),
                     Push.BRIEFING to ("Daily briefing" to "The 07:40 briefing, next to the email."),
                     Push.MONEY to ("Payments" to "Each live PayPal payment, with the amount and who paid."),

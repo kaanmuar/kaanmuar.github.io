@@ -245,6 +245,7 @@ const JOB_NAMES = {
 	engagementScout: 'Meta engagement scout',
 	ownerTags: 'Owner tags',
 	jarvisWatch: 'Jarvis watch',
+	jarvisHourly: 'Hourly recap',
 	jarvisGithub: 'Jarvis GitHub',
 	jarvisCountdowns: 'Jarvis countdowns',
 	jarvisDailyBriefing: 'Daily briefing',

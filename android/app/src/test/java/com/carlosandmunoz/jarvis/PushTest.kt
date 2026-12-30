@@ -42,9 +42,9 @@ class PushTest {
         assertEquals(
             listOf(
                 Push.ALERTS, Push.BRIEFING, Push.MONEY, Push.REVIEWS, Push.OUTREACH,
-                Push.INBOX, Push.DESK, Push.SOCIAL, Push.CODES, Push.ENGAGEMENT
+                Push.INBOX, Push.DESK, Push.SOCIAL, Push.CODES, Push.ENGAGEMENT, Push.HOURLY
             ),
-            listOf("alerts", "briefing", "money", "reviews", "outreach", "inbox", "desk", "social", "codes", "engagement")
+            listOf("alerts", "briefing", "money", "reviews", "outreach", "inbox", "desk", "social", "codes", "engagement", "hourly")
         )
     }
 }

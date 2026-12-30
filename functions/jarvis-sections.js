@@ -29,6 +29,7 @@ const SECTIONS = {
 	// Small and fast-changing (#2548): only jarvis_cache/processes, so a writer knows the version it pushes.
 	processes: { fields: ['processes'], from: ['processes'] },
 	ledger: { fields: ['ledger'], from: ['ledger'] },
+	activity: { fields: ['activity'], from: ['activity'] },
 	systems: {
 		external: ['health', 'uptime', 'speed', 'platform', 'safety', 'cloudflare', 'jobs', 'github', 'github-work'],
 		from: ['external'],

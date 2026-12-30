@@ -28,6 +28,8 @@ import com.carlosandmunoz.jarvis.data.num
 import com.carlosandmunoz.jarvis.data.obj
 import com.carlosandmunoz.jarvis.data.objs
 import com.carlosandmunoz.jarvis.data.str
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,6 +82,10 @@ object Ongoing {
 
     fun setSlots(app: JarvisApp, slots: List<StatusSlot>) = app.vault.put(StatusSlot.KEY, StatusSlot.encode(slots))
 
+    fun charts(app: JarvisApp) = StatusCharts.Kind.of(app.vault.get(StatusCharts.KEY))
+
+    fun setCharts(app: JarvisApp, charts: Set<StatusCharts.Kind>) = app.vault.put(StatusCharts.KEY, StatusCharts.Kind.encode(charts))
+
     fun channel(context: Context) {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, "Live status", NotificationManager.IMPORTANCE_LOW).apply {
@@ -95,6 +101,8 @@ object Ongoing {
         approvals: Int?,
         show: Set<Part> = Part.DEFAULT,
         slots: List<StatusSlot> = StatusSlot.DEFAULT,
+        charts: Set<StatusCharts.Kind> = StatusCharts.Kind.of(null),
+        day: LocalDate = LocalDate.now(ZoneId.of("America/Bogota")),
     ): Content {
         val w = Watch.summary(snap, today, at)
         val ready = w.readiness?.roundToInt()
@@ -124,11 +132,25 @@ object Ongoing {
         val (rings, bars) = cardMetrics(snap, slots, ready, color)
         val processes = snap.obj("processes")
         val note = Processes.summary(processes)?.takeIf { Part.PROCESSES in show && Processes.needsYou(processes) > 0 }
-        val card = StatusCard.Card(rings, bars, lines, note)
+        val state = when { w.alerts > 0 -> Home.plural(w.alerts, "alert"); w.warns > 0 -> Home.plural(w.warns, "warning"); else -> "All clear" }
+        val card = StatusCard.Card(rings, bars, lines, note, gauges(snap, slots, ready, color, state), StatusCharts.slides(snap, charts, day, ZoneId.systemDefault()))
         return Content(ready, title, lines.firstOrNull().orEmpty(), lines, urgent, at, chip,
             waiting = waiting, ring = hasReadinessSlot || Part.READINESS in show, bar = bars.isNotEmpty(),
             live = Part.CHIP in show, counts = counts, card = card)
     }
+
+    /** The rings above the charts (#5473): the first three slots with data, rings before bars, each with its value in words. */
+    fun gauges(snap: JsonObject, slots: List<StatusSlot>, ready: Int?, readinessColor: Int, state: String): List<StatusCharts.Gauge> =
+        slots.sortedBy { it.kind != StatusSlot.Kind.RING }.mapNotNull { slot ->
+            val ring = ringFor(slot, snap, ready, readinessColor) ?: return@mapNotNull null
+            val detail = when (slot.metric) {
+                StatusSlot.Metric.READINESS.key -> state
+                StatusSlot.Metric.UPTIME.key -> if (ring.pct == 100) "All up" else "Pages down"
+                else -> barsFor(slot, snap).firstOrNull()?.value.orEmpty().removeSuffix(" online")
+            }
+            val label = if (slot.metric == StatusSlot.Metric.CONNECTIONS.key && slot.label.isNullOrBlank()) "Online" else ring.label
+            StatusCharts.Gauge(ring.pct, label, detail, ring.color)
+        }.take(3)
 
     /** Builds rings then bars from the ordered slots, capped at the card's two rings and three bars. */
     fun cardMetrics(
@@ -244,7 +266,7 @@ object Ongoing {
         val allowed = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         if (saved == null || !enabled(app) || !allowed) { nm.cancel(ID); return }
         val (snap, at) = saved
-        val c = content(snap, today(), at, approvals(app, snap), parts(app), slots(app))
+        val c = content(snap, today(), at, approvals(app, snap), parts(app), slots(app), charts(app))
         val open = PendingIntent.getActivity(app, ID, Home.open(app, "overview"), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val again = PendingIntent.getBroadcast(app, ID, Intent(app, OngoingReceiver::class.java).setAction(ACTION_AGAIN), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val icon = if (c.ring) IconCompat.createWithBitmap(ring(c.readiness, (24 * app.resources.displayMetrics.density).roundToInt()))
@@ -272,8 +294,10 @@ object Ongoing {
                     setContentText(c.text)
                     setSubText(c.counts.ifEmpty { null })
                     setStyle(NotificationCompat.DecoratedCustomViewStyle())
-                    setCustomContentView(StatusCard.views(app, c.card, big = false))
-                    setCustomBigContentView(StatusCard.views(app, c.card, big = true))
+                    // Without chart data the card keeps its bars; collapsed, what needs Carlos comes before a chart.
+                    val charts = c.card.slides.isNotEmpty()
+                    setCustomContentView(if (charts && c.card.note == null) StatusCharts.views(app, c.card, big = false) else StatusCard.views(app, c.card, big = false))
+                    setCustomBigContentView(if (charts) StatusCharts.views(app, c.card, big = true) else StatusCard.views(app, c.card, big = true))
                 }
             }
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)

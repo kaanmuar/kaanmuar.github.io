@@ -165,6 +165,12 @@ const JOBS = [
 		what: 'Jarvis safe actions within daily caps (clean held re-runs, failed owner notices in Ley 2300 hours, a stale hub), then the watch: mail an alert-level threshold crossing (uptime, TLS, jobs, failed runs, mail bounced or refused, a lost mail canary), once a day per issue, and one push for new outreach notices',
 	},
 	{
+		job: 'jarvisHourly',
+		cron: '10 * * * *',
+		gap: 2,
+		what: "Jarvis hourly recap (#5472): the last hour's pushes and console lines, merged and ranked, as one phone notification of up to six lines (silent 22:00-07:00 Bogotá, nothing when the hour was quiet), and the hourly counts behind the live status's activity chart",
+	},
+	{
 		job: 'jarvisGithub',
 		cron: '20 * * * *',
 		gap: 2,
