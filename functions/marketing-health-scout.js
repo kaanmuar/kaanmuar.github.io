@@ -8,6 +8,7 @@
 const Learn = require('./scout-learn');
 
 const EMPTY_STREAK_ALERT = 3;
+const LOW_POOL = 30;
 const DOC = 'marketing_sync';
 
 function num(v, max) {
@@ -52,7 +53,7 @@ function diagnose(li, pipe, now) {
 				'LinkedIn pool exhausted' +
 					(lastNonEmpty ? ' since ' + lastNonEmpty : '') +
 					(emptyStreak ? ' · ' + emptyStreak + ' empty working-day files' : '') +
-					(companyUrls ? ' · ' + companyUrls + ' company LinkedIn URLs still need a personal /in/ scrape' : '') +
+					(companyUrls ? ' · ' + companyUrls + ' company LinkedIn URLs, which cannot be invited' : '') +
 					'.'
 			);
 		}
@@ -64,12 +65,23 @@ function diagnose(li, pipe, now) {
 		problems.push('Live reports coverage is 0% (' + withLive + ' of ' + queued + ' queued).');
 	}
 
+	// Two working days of lists left: say so while there is still a list, not after it runs dry (#3572).
+	if (level === 'ok' && items > 0 && linkedin.left != null && left < LOW_POOL) {
+		ok = false;
+		level = 'low';
+		problems.push(
+			'LinkedIn pool is running low: ' +
+				left +
+				' people left after ' +
+				date +
+				' (15 a day); the refill is not keeping up.'
+		);
+	}
+
 	const playbook =
-		left > 0
+		items === 0 && left > 0
 			? 'Wait for the next outreach sync once week*.csv mtimes settle (10 min under lock), or run linkedin-day.py once CSVs are quiet.'
-			: companyUrls > 0
-				? 'Scrape personal linkedin.com/in/ URLs for company-only rows (or tools/fill-contact-names.py then add /in/), then let the weekday sync rewrite the day file (#3572 / #5352).'
-				: 'Feed new contact_name + linkedin.com/in/ rows into prospects/week*.csv; company /company/ URLs do not refill the day list.';
+			: 'The refill (qa-lab-outreach tools/linkedin_people.py, every 3 hours when under 60 wait) found nobody: read its "LinkedIn people" step, then run the Outreach action with mode people (#3572).';
 
 	return {
 		ok,

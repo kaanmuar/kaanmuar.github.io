@@ -30,18 +30,62 @@ test('linkedinLine reads labelled list rows', () => {
 	assert.equal(L.linkedinLine(SYNC.linkedin.items[0], 'Check first'), 'role');
 });
 
-test('macQueue respects the daily cap and skips sent people', async () => {
+const CARLA = {
+	name: 'Carla Ruiz',
+	sent: false,
+	profile: 'https://www.linkedin.com/in/carla',
+	lines: ['Note: Hola Carla'],
+};
+
+test('macQueue auto takes unsent people, never sent ones or ones to check first (#3572)', async () => {
+	const db = await fakeDb();
+	await db
+		.collection('engagement_private')
+		.doc('mac')
+		.set({ tokenHash: M.hash(TOKEN) });
+	const linkedin = { ...SYNC.linkedin, items: [...SYNC.linkedin.items, CARLA] };
+	await db.collection('jarvis_settings').doc('marketing_sync').set({ linkedin });
+	const q = await M.handle(deps(db), { op: 'engagement-mac-linkedin-queue', auto: true }, TOKEN);
+	assert.equal(q.ok, true);
+	assert.deepEqual(
+		q.tasks.map((t) => [t.name, t.note]),
+		[['Carla Ruiz', 'Hola Carla']]
+	);
+});
+
+test('Send releases a person to check first, even one the Mac already put back (#3572)', async () => {
 	const db = await fakeDb();
 	await db
 		.collection('engagement_private')
 		.doc('mac')
 		.set({ tokenHash: M.hash(TOKEN) });
 	await db.collection('jarvis_settings').doc('marketing_sync').set(SYNC);
-	const q = await M.handle(deps(db), { op: 'engagement-mac-linkedin-queue', auto: true }, TOKEN);
-	assert.equal(q.ok, true);
-	assert.equal(q.tasks.length, 1);
-	assert.equal(q.tasks[0].name, 'Ana Pérez');
-	assert.equal(q.tasks[0].note, 'Hola Ana');
+	const key = L.keyOf('2026-11-02', 'Ana Pérez');
+	const held = {
+		key,
+		date: '2026-11-02',
+		name: 'Ana Pérez',
+		status: 'queued',
+		outcome: 'check-first',
+		checkFirst: 'role',
+	};
+	await db
+		.collection('jarvis_settings')
+		.doc('linkedin_connect')
+		.set({ tasks: [{ ...held, profile: 'https://www.linkedin.com/in/ana', at: '2026-11-02T14:00:00Z' }] });
+	const ask = () => M.handle(deps(db), { op: 'engagement-mac-linkedin-queue', auto: true }, TOKEN);
+	assert.equal((await ask()).tasks.length, 0);
+	const sent = await L.queueSend(
+		db,
+		{ date: '2026-11-02', name: 'Ana Pérez', profile: 'https://www.linkedin.com/in/ana', checkFirst: 'role' },
+		NOW
+	);
+	assert.equal(sent.queued, true);
+	const { tasks } = await ask();
+	assert.deepEqual(
+		tasks.map((t) => [t.name, t.checkFirst]),
+		[['Ana Pérez', '']]
+	);
 });
 
 test('linkedin-send queues from Jarvis and marks sent after the Mac reports', async () => {

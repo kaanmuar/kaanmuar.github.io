@@ -988,7 +988,7 @@ function analyze(scout, stats, prior, now) {
 			);
 			if (level === 'exhausted' || level === 'empty')
 				lessons.push(
-					'Day list stays empty until week*.csv gains new contact_name + linkedin.com/in/ rows; company /company/ URLs need a personal scrape (#5352 / #3572).'
+					'Day list stays empty until tools/linkedin_people.py finds people again: read the "LinkedIn people" step of the Outreach action, or run it with mode people (#3572).'
 				);
 			if (level === 'settle' && left)
 				lessons.push(
@@ -1068,11 +1068,13 @@ function analyze(scout, stats, prior, now) {
 		});
 		exceptions.push({
 			id: 'no-holiday-pause',
-			reason: 'Outreach does not pause campaigns on the holiday date (#5403). Sending hours and daily caps still apply.',
+			reason:
+				'Outreach does not pause campaigns on the holiday date (#5403). Sending hours and daily caps still apply.',
 		});
 		knowledge.push({
 			key: 'holidays:boost',
-			text: 'extra ' + extra + ' · streak ' + streak + ' · upcoming ' + upcoming + (s.next ? ' · ' + text(s.next, 40) : ''),
+			text:
+				'extra ' + extra + ' · streak ' + streak + ' · upcoming ' + upcoming + (s.next ? ' · ' + text(s.next, 40) : ''),
 			at,
 		});
 		if (upcoming)

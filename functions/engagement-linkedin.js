@@ -88,7 +88,8 @@ async function queueSend(db, args, now) {
 		throw new Error('Give the list date, name and profile URL.');
 	const sync = (await db.collection('jarvis_settings').doc('marketing_sync').get()).data() || {};
 	const person = personOf(sync, date, name);
-	const fields = itemFields(person, { profile, note: args.note, checkFirst: args.checkFirst });
+	// Pressing Send is the check: a "Check first" left on the task made the Mac refuse it every time (#3572).
+	const fields = itemFields(person, { profile, note: args.note, checkFirst: '' });
 	const key = keyOf(date, name);
 	const at = new Date(now).toISOString();
 	let queued = false;
@@ -96,7 +97,7 @@ async function queueSend(db, args, now) {
 		const snap = await tx.get(REF(db));
 		const tasks = snap.exists && Array.isArray(snap.data().tasks) ? snap.data().tasks.slice() : [];
 		const hit = tasks.find((t) => t && t.key === key);
-		if (hit && (hit.status === 'queued' || freshLease(hit, now))) return;
+		if (hit && ((hit.status === 'queued' && !hit.checkFirst) || freshLease(hit, now))) return;
 		if (hit) Object.assign(hit, Object.assign({ status: 'queued', leasedAt: '', error: '', at }, fields));
 		else tasks.push(Object.assign({ key, date, name, status: 'queued', leasedAt: '', error: '', at }, fields));
 		tx.set(REF(db), { tasks, updatedAt: at });
@@ -118,7 +119,7 @@ function buildTasks(sync, stored, now, auto) {
 	};
 
 	tasks
-		.filter((t) => t && t.date === date && t.status === 'queued')
+		.filter((t) => t && t.date === date && t.status === 'queued' && !t.checkFirst)
 		.sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
 		.forEach((t) => take(Object.assign({}, t)));
 
@@ -128,8 +129,14 @@ function buildTasks(sync, stored, now, auto) {
 			const key = keyOf(date, p.name);
 			if (seen.has(key)) return;
 			const live = tasks.find((t) => t && t.key === key);
-			if (live && (live.status === 'queued' || live.status === 'running' || live.status === 'done')) return;
+			if (
+				live &&
+				((live.status === 'queued' && !live.checkFirst) || live.status === 'running' || live.status === 'done')
+			)
+				return;
 			const fields = itemFields(p, {});
+			// People to check wait for Carlos's Send; leased here they only took the run's slots and pushed each time (#3572).
+			if (fields.checkFirst) return;
 			take(Object.assign({ key, date, name: p.name, status: 'queued', at: new Date(now).toISOString() }, fields));
 		});
 	}

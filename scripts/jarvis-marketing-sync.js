@@ -269,6 +269,9 @@ function linkedinListed(dir) {
 	return listed;
 }
 
+// The files tools/linkedin-day.py picks people from; linkedin-people.csv is the automatic refill (#3572).
+const LINKEDIN_POOL = /^(week.*|linkedin-people)\.csv$/;
+
 /** Named prospects with a personal /in/ URL still not listed (#3564 / #3572). */
 function linkedinLeft(dir) {
 	const listed = linkedinListed(dir);
@@ -276,7 +279,7 @@ function linkedinLeft(dir) {
 	if (!fs.existsSync(folder)) return 0;
 	let left = 0;
 	fs.readdirSync(folder)
-		.filter((f) => /^week.*\.csv$/.test(f))
+		.filter((f) => LINKEDIN_POOL.test(f))
 		.forEach((f) => {
 			parseCsv(read(path.join(folder, f), '')).rows.forEach((r) => {
 				const url = String(r.linkedin_url || '').trim();
@@ -351,9 +354,11 @@ function linkedinDay(dir, now, run, locked) {
 	const at = new Date(now);
 	if (at.getDay() === 0 || at.getDay() === 6 || at.getHours() < 7) return '';
 	const date = at.toLocaleDateString('en-CA');
-	if (fs.existsSync(path.join(dir, 'linkedin', date + '.md'))) return '';
+	// A list written empty is written again once the pool has people, not left empty until tomorrow (#3572).
+	const file = path.join(dir, 'linkedin', date + '.md');
+	if (fs.existsSync(file) && (linkedinPeople(read(file, '')).length || !linkedinLeft(dir))) return '';
 	const folder = path.join(dir, 'prospects');
-	const csvs = locked && fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => /^week.*\.csv$/.test(f)) : [];
+	const csvs = locked && fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => LINKEDIN_POOL.test(f)) : [];
 	if (csvs.some((f) => now - fs.statSync(path.join(folder, f)).mtimeMs < SETTLE)) return '';
 	run(['tools/linkedin-day.py', date]);
 	return 'LinkedIn list for ' + date + ' written';

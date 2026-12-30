@@ -27,7 +27,7 @@ test('marketing health scout diagnoses pool exhaustion (#5352)', () => {
 	assert.equal(v.ok, false);
 	assert.equal(v.level, 'exhausted');
 	assert.match(v.why, /104 company/);
-	assert.match(v.playbook, /personal/);
+	assert.match(v.playbook, /linkedin_people/);
 	assert.equal(v.facts.emptyStreak, 21);
 });
 
@@ -53,6 +53,16 @@ test('marketing health scout flags live-report 0% coverage', () => {
 	assert.equal(v.facts.livePct, 0);
 });
 
+test('a list with under two days of people behind it warns before it runs dry (#3572)', () => {
+	const li = (left) => ({ date: '2026-12-30', items: [{ name: 'A' }], emptyStreak: 0, left, companyUrls: 0 });
+	const low = scout.diagnose(li(12), null, Date.now());
+	assert.equal(low.ok, false);
+	assert.equal(low.level, 'low');
+	assert.match(low.why, /12 people left/);
+	assert.match(low.playbook, /linkedin_people\.py/);
+	assert.equal(scout.diagnose(li(45), null, Date.now()).ok, true);
+});
+
 test('marketing health scout is ok when the day has people and reports exist', () => {
 	const v = scout.diagnose(
 		{
@@ -62,7 +72,7 @@ test('marketing health scout is ok when the day has people and reports exist', (
 				{ name: 'B', sent: false },
 			],
 			emptyStreak: 0,
-			left: 3,
+			left: 45,
 			companyUrls: 10,
 		},
 		{ queued: 10, withLiveReport: 4 },
@@ -77,14 +87,14 @@ test('marketing health scout is ok when the day has people and reports exist', (
 
 test('REPORTS 0% only when the queue has prospects (#5352)', () => {
 	const idle = scout.diagnose(
-		{ date: '2026-12-16', items: [{ name: 'A' }], emptyStreak: 0, left: 0, companyUrls: 0 },
+		{ date: '2026-12-16', items: [{ name: 'A' }], emptyStreak: 0, left: 45, companyUrls: 0 },
 		{ queued: 0, withLiveReport: 0 },
 		Date.now()
 	);
 	assert.equal(idle.ok, true);
 	assert.equal(idle.facts.livePct, null);
 	const held = scout.diagnose(
-		{ date: '2026-12-16', items: [{ name: 'A' }], emptyStreak: 0, left: 0, companyUrls: 0 },
+		{ date: '2026-12-16', items: [{ name: 'A' }], emptyStreak: 0, left: 45, companyUrls: 0 },
 		{ queued: 12, withLiveReport: 0 },
 		Date.now()
 	);
