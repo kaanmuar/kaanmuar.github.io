@@ -10,15 +10,17 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const E = require('../functions/engagement.js');
 const Tags = require('./social-tags.js');
 const Hub = require('../functions/social-hub-admin.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const QUEUE_FILE = path.join(ROOT, 'assets/social/posts-scout.json');
-const TOSHIBA = process.env.POSTS_SCOUT_VOLUME || '/Volumes/ToshibaSSD';
-const MEDIA_ROOT = process.env.POSTS_SCOUT_MEDIA || path.join(TOSHIBA, 'Media/posts-scout');
+// Carlos's personal Google Drive, through the rclone remote `gdrive` (#5466).
+const MEDIA_ROOT = process.env.POSTS_SCOUT_MEDIA || 'gdrive:QA Lab Media/posts-scout';
 const TRENDING_FILE = Tags.TRENDING_FILE;
 const MAX_AGE_DAYS = 3;
 const MAX_QUEUE = 240;
@@ -331,22 +333,30 @@ function slimDraft(row) {
 	return Object.assign({}, row, card ? { card } : {});
 }
 
-function offloadCards(drafts, date) {
-	const list = Array.isArray(drafts) ? drafts : [];
-	if (!fs.existsSync(TOSHIBA))
-		return { wrote: 0, dir: '', skipped: 'ToshibaSSD not mounted; bulky cards were not written to the internal disk.' };
-	const dir = path.join(MEDIA_ROOT, date || 'undated');
-	fs.mkdirSync(dir, { recursive: true });
-	let wrote = 0;
-	list.forEach((row) => {
-		const svg = row && row.card && row.card.svg;
-		if (!svg) return;
-		const file = path.join(dir, String(row.id || 'card').replace(/[^\w.-]+/g, '-') + '.svg');
-		fs.writeFileSync(file, svg);
-		row.card.file = file;
-		wrote += 1;
-	});
-	return { wrote, dir, skipped: '' };
+function rcloneCopy(from, to) {
+	const r = spawnSync('rclone', ['copy', from, to, '-q'], { encoding: 'utf8', timeout: 5 * 60000 });
+	if (r.error) return r.error.code === 'ENOENT' ? 'rclone is not installed' : r.error.message;
+	return r.status === 0 ? '' : String(r.stderr || '').trim().split('\n').pop() || 'rclone exit ' + r.status;
+}
+
+/* Cards are rendered to a temp folder, copied to Drive, then removed, so nothing bulky stays on the Mac. */
+function offloadCards(drafts, date, copy) {
+	const rows = (Array.isArray(drafts) ? drafts : []).filter((row) => row && row.card && row.card.svg);
+	const dir = MEDIA_ROOT + '/' + (date || 'undated');
+	if (!rows.length) return { wrote: 0, dir, skipped: '' };
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-scout-'));
+	try {
+		const names = rows.map((row) => String(row.id || 'card').replace(/[^\w.-]+/g, '-') + '.svg');
+		rows.forEach((row, i) => fs.writeFileSync(path.join(tmp, names[i]), row.card.svg));
+		const error = (copy || rcloneCopy)(tmp, dir);
+		if (error) return { wrote: 0, dir: '', skipped: 'cards were not saved to Google Drive: ' + error };
+		rows.forEach((row, i) => {
+			row.card.file = dir + '/' + names[i];
+		});
+		return { wrote: rows.length, dir, skipped: '' };
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
 }
 
 function mergeQueue(prior, next, keepDate) {
@@ -491,7 +501,6 @@ module.exports = {
 	buildReport,
 	cardSvg,
 	MEDIA_ROOT,
-	TOSHIBA,
 	caption,
 	tagsFor,
 };
