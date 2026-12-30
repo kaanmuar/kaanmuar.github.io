@@ -453,7 +453,8 @@ function graph(base, token, label) {
 // Instagram and Threads fetch the image themselves: a slot whose image the site does not serve yet fails and is retried.
 async function served(url) {
 	const res = await fetch(url, { method: 'HEAD' }).catch(() => null);
-	if (!res || !res.ok) throw new Error('the site does not serve ' + url + ' yet');
+	if (!res || !res.ok)
+		throw Object.assign(new Error('the site does not serve ' + url + ' yet'), { missing: !!res && res.status === 404 });
 }
 
 /* GitHub's robots.txt disallows release downloads and Meta refuses a video_url its robots.txt blocks (#2728), so
@@ -1388,8 +1389,12 @@ async function run(network, client, list, book, { live, now, gate, face = faceRo
 				);
 			}
 		} catch (error) {
-			counts.failed += 1;
-			console.log('failed', network, name, '-', error.message);
+			// A batch Release without this story image (#5460): held with a warning and tried again while in reach.
+			const noStory = storyRemote && error.missing;
+			counts[noStory ? 'held' : 'failed'] += 1;
+			if (noStory && process.env.GITHUB_ACTIONS)
+				console.log('::warning title=No story image::' + escapeData(name + ': ' + error.message));
+			console.log(noStory ? 'held' : 'failed', network, name, '-', error.message);
 			record(post, { at, result: 'failed', error: error.message.split('\n')[0] });
 		}
 	}

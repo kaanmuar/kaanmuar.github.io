@@ -102,7 +102,7 @@ async function main() {
 			const known = new Set(hosts.map((h) => h.host));
 			const fresh = read.filter((p) => !p.skip && !known.has(p.host) && known.add(p.host));
 			if (!process.argv.includes('--dry'))
-				tx.set(ref, { hosts: hosts.concat(fresh), updated: new Date().toISOString() });
+				tx.set(ref, { hosts: sweep.outreachRows(hosts.concat(fresh)), updated: new Date().toISOString() });
 			return fresh;
 		});
 		console.log(

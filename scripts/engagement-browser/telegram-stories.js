@@ -20,6 +20,7 @@ const path = require('path');
 const os = require('os');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
+const pool = require('./pool');
 
 const STATE = path.join(os.homedir(), 'Library/Application Support/QALab/engagement-browser');
 const PROFILE = path.join(STATE, 'profiles', 'telegram');
@@ -35,15 +36,9 @@ const TARGETS = [
 	{ key: 'chat', linkedOf: CHANNEL, title: 'QA-lab Live Reports Chat' },
 ];
 
-function lock() {
-	try {
-		fs.mkdirSync(LOCK);
-		fs.writeFileSync(path.join(LOCK, 'pid'), String(process.pid));
-		return true;
-	} catch (error) {
-		return false;
-	}
-}
+// The agent's own lock (#5464): one whose process is gone is taken over.
+const LOCK_STALE_MS = 30 * 60000;
+const lock = () => pool.lock(LOCK, LOCK_STALE_MS);
 
 function unlock() {
 	try {

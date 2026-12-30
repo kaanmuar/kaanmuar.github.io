@@ -585,6 +585,10 @@ async function main() {
 	if (failed) process.exit(1);
 }
 
+/* Facebook answers a post naming a site it blocks with that site's bare address as the whole error (#5460). No retry
+   changes that, so it is recorded and does not fail the run; every other Graph 400 still does. */
+const blockedSite = (error) => /^Graph 400: (?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(String(error.message).split('\n')[0]);
+
 async function queue(p, { batch, all, live, connected }) {
 	const { face, page, profile } = p;
 	const every = (all ? allBatches() : [batch]).flatMap(posts);
@@ -705,8 +709,9 @@ async function queue(p, { batch, all, live, connected }) {
 			console.log('scheduled', name, at, r.id, r.uses.join('+'));
 			record(name, { id: r.id, at, result: 'queued' });
 		} catch (error) {
-			failed += 1;
-			console.log('failed', name, '-', error.message);
+			const blocked = blockedSite(error);
+			if (!blocked) failed += 1;
+			console.log(blocked ? 'Facebook blocks the site of' : 'failed', name, '-', error.message);
 			record(name, { at, result: 'failed', error: error.message.split('\n')[0] });
 		}
 	}
@@ -736,4 +741,4 @@ function usePageToken(token) {
 	TOKEN = token;
 }
 
-module.exports = { posts, compose, publish, lookup, isReel, fromReel, usePageToken, staleQueued };
+module.exports = { blockedSite, posts, compose, publish, lookup, isReel, fromReel, usePageToken, staleQueued };
