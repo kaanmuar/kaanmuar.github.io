@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T17:16:51.295Z",
+ "updatedAt": "2026-12-30T22:43:49.018Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2841,6 +2841,14 @@
   "auto-2026-11-22/44-u-buale-cl": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-11-22/50-u-bruehwiler-sanitaer-ch": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -6022,6 +6030,14 @@
     "views": 1
    }
   },
+  "auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-27/01-u-soytufarmacia-net": {
    "telegram": {
     "views": 1
@@ -6073,6 +6089,14 @@
     "views": 1
    }
   },
+  "auto-2026-12-27/08-u-sparkyelectricalservices-ca": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-27/09-u-sparkynearby-com-au": {
    "telegram": {
     "views": 1
@@ -6103,12 +6127,25 @@
     "views": 1
    }
   },
+  "auto-2026-12-28/06-u-sud-kz": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-28/08-u-sugarspunrun-com": {
    "telegram": {
     "views": 1
    }
   },
   "auto-2026-12-29/02-u-tchatche-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-29/03-u-tdsb-on-ca": {
    "telegram": {
     "views": 1
    }
@@ -9710,17 +9747,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 826,
-   "answered": 798,
-   "insights": 798,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A8241l-dQe_i2hku_-zYNCj\"}"
+   "asked": 834,
+   "answered": 806,
+   "insights": 806,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ANH02T0v5UtURFdNadtS-Bc\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-30T17:16:51.295Z",
+   "at": "2026-12-30T22:43:49.018Z",
    "history": [
     {
      "date": "2026-11-05",

@@ -9670,6 +9670,39 @@
    "image": "assets/share/qa-review-social.jpg",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-160616-papercut-ng-mf-papercut-ng-mf-insufficient-g",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-160616: PaperCut NG/MF — PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+   "text": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.\n\nVia CISA KEV, by PaperCut, 2026-12-30.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-160616",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-94182-papercut-ng-mf-papercut-ng-mf-weak-authentica",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-94182: PaperCut NG/MF — PaperCut NG/MF Weak Authentication Vulnerability",
+   "text": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.\n\nVia CISA KEV, by PaperCut, 2026-12-30.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-94182",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-107101-trellix-hx-console-trellix-hx-console-authen",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-107101: Trellix HX Console — Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+   "text": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.\n\nVia CISA KEV, by Trellix, 2026-12-30.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -9690,6 +9723,7 @@
   "045cbe78f89a": "approved",
   "04b2de7710b1": "approved",
   "04d4cd316e30": "approved",
+  "0551d4357590": "approved",
   "056fcb293417": "approved",
   "0576321fdc03": "approved",
   "058c4191a586": "approved",
@@ -9703,6 +9737,7 @@
   "07140aa9dd1c": "approved",
   "08e73ac4ee3c": "approved",
   "098612819f0d": "approved",
+  "09a111d6e27c": "approved",
   "09a4d253fca0": "approved",
   "09b66576abb7": "approved",
   "09ba38738899": "approved",
@@ -9830,6 +9865,7 @@
   "299855918902": "approved",
   "2a2042fa761d": "approved",
   "2a34064c0ddd": "approved",
+  "2a5a756f120f": "approved",
   "2a70ad404457": "approved",
   "2ab3ab131754": "approved",
   "2abc781c61c0": "approved",

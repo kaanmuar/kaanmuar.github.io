@@ -1273,6 +1273,19 @@
    ],
    "at": "2026-11-29"
   },
+  "alvergnas.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
+  },
   "amablesbus.com": {
    "country": "PE",
    "scope": "country",
@@ -1838,6 +1851,19 @@
    ],
    "at": "2026-11-09"
   },
+  "artisanduregard-opticien.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33148780637"
+   ],
+   "at": "2026-12-30"
+  },
   "asegurus.com": {
    "country": "AR",
    "scope": "country",
@@ -1932,6 +1958,19 @@
     "prices in ₱"
    ],
    "at": "2026-11-09"
+  },
+  "asntransport-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33147437678",
+    "phone +33147437678 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "asplomberie.be": {
    "country": "BE",
@@ -2198,6 +2237,19 @@
    ],
    "at": "2026-11-09"
   },
+  "autocaristes-de-france.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)",
+    "Google Maps link in FR",
+    "address names FR"
+   ],
+   "at": "2026-12-30"
+  },
   "autocars44.com": {
    "country": "VE",
    "scope": "country",
@@ -2210,6 +2262,19 @@
     "address names VE"
    ],
    "at": "2026-11-20"
+  },
+  "autocarstessier.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33659523959",
+    "address names FR (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
   },
   "autocentromas.com": {
    "country": "PR",
@@ -2321,6 +2386,19 @@
     "written in en, spoken in CA"
    ],
    "at": "2026-11-09"
+  },
+  "avocatgoudard.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33(0)144710373",
+    "phone +33(0)144710373 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "axelspringer.com": {
    "country": "DE",
@@ -2699,6 +2777,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "beaugrenelle-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 53 95 24 (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "beaumont.ie": {
    "country": "IE",
@@ -3559,6 +3650,18 @@
    ],
    "at": "2026-11-16"
   },
+  "cab-paris-safely.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "cabinet-dentaire-madeleine.com": {
    "country": "FR",
    "scope": "country",
@@ -3926,6 +4029,18 @@
     "hosted in IE (Maxer Host Ltd AS30900 Sternfo)"
    ],
    "at": "2026-11-09"
+  },
+  "carre-opera.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "RDAP registrant in FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "carsearchdirect.com": {
    "country": "GW",
@@ -4531,6 +4646,19 @@
     "written in en, spoken in ZA"
    ],
    "at": "2026-11-09"
+  },
+  "chateauform.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33179350828",
+    "phone +33179350828 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "chathamdental.ie": {
    "country": "IE",
@@ -5770,6 +5898,19 @@
     "address names PA (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "corrotte-avocats.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33658938688",
+    "phone +33658938688 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "cossunex.com": {
    "country": "BR",
@@ -8149,6 +8290,19 @@
     "locale de-AT"
    ],
    "at": "2026-12-26"
+  },
+  "eklaparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "RDAP registrant in FR",
+    "written in fr, spoken in FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "eldominico.edu.do": {
    "country": "DO",
@@ -10759,6 +10913,19 @@
    ],
    "at": "2026-11-09"
   },
+  "futurlog.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "futuryn.com": {
    "country": "BR",
    "scope": "country",
@@ -10768,6 +10935,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "gaignard-millon.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33743633959",
+    "written in fr, spoken in FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "gamatec.com": {
    "country": "CR",
@@ -10954,6 +11134,19 @@
     "RDAP registrant in UY"
    ],
    "at": "2026-11-09"
+  },
+  "generalstoreparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "german-course-vienna.com": {
    "country": "AT",
@@ -11392,6 +11585,19 @@
    ],
    "at": "2026-11-13"
   },
+  "gotham.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "phone +33 6 46 19 42 (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
+  },
   "gov.fm": {
    "country": "FM",
    "scope": "country",
@@ -11425,6 +11631,18 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-11"
+  },
+  "grandoptical.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "RDAP registrant in FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "greenspasv.com": {
    "country": "SV",
@@ -11758,6 +11976,19 @@
     "prices in PEN"
    ],
    "at": "2026-11-17"
+  },
+  "h2logistique.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33184802002"
+   ],
+   "at": "2026-12-30"
   },
   "haardrian.com": {
    "country": "AT",
@@ -13289,6 +13520,17 @@
    ],
    "at": "2026-11-10"
   },
+  "interieurscandinave.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
+  },
   "interyellow.com": {
    "country": "PA",
    "scope": "country",
@@ -14104,6 +14346,19 @@
    ],
    "at": "2026-11-09"
   },
+  "keeze.co": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "kellogg.northwestern.edu": {
    "country": "US",
    "scope": "country",
@@ -14310,6 +14565,19 @@
     "phone +353 1 634 2466"
    ],
    "at": "2026-11-09"
+  },
+  "kohenavocats.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33 6 89 11 34 45",
+    "phone +33 6 89 11 34 45 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "komfort.berlin": {
    "country": "DE",
@@ -14946,6 +15214,19 @@
    ],
    "at": "2026-12-22"
   },
+  "le-975.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33954957158",
+    "phone +33954957158 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "leaders.jo": {
    "country": "JO",
    "scope": "country",
@@ -15446,6 +15727,19 @@
    ],
    "at": "2026-12-22"
   },
+  "locarson.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33140091010",
+    "Google Maps link in FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
+  },
   "lodgy.app": {
    "country": "AR",
    "scope": "country",
@@ -15721,6 +16015,19 @@
    ],
    "at": "2026-11-10"
   },
+  "luxuryracingdriver.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33603334655"
+   ],
+   "at": "2026-12-30"
+  },
   "luxuzuri.com": {
    "country": "CR",
    "scope": "country",
@@ -15783,6 +16090,19 @@
     "RDAP registrant in BO"
    ],
    "at": "2026-11-29"
+  },
+  "maisonnoelparis12.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "makeupstore.co.il": {
    "country": "IL",
@@ -16552,6 +16872,19 @@
    ],
    "at": "2026-11-13"
   },
+  "meublesdeparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed",
+    "VAT number printed (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "mexodigital.com": {
    "country": "MX",
    "scope": "country",
@@ -16768,6 +17101,19 @@
    ],
    "at": "2026-11-09"
   },
+  "minibusfrance.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33172682391"
+   ],
+   "at": "2026-12-30"
+  },
   "minijuegos.com": {
    "country": "ES",
    "scope": "country",
@@ -16888,6 +17234,19 @@
     "Google Maps link in AT (legal/contact page)"
    ],
    "at": "2026-12-27"
+  },
+  "ml-esthetics.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33 1 40 13 05 05",
+    "phone +33 1 40 13 05 05 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "mlgeletrica.com": {
    "country": "BR",
@@ -18170,6 +18529,19 @@
    ],
    "at": "2026-12-16"
   },
+  "numero.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33-1-56-88-98-00",
+    "phone +33-1-56-88-98-00 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "nuovaautoac.com": {
    "country": "EC",
    "scope": "country",
@@ -19168,6 +19540,19 @@
    ],
    "at": "2026-12-29"
   },
+  "pariscapitale.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33(0)144200890 (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "parkviewdentaltoronto.com": {
    "country": "CA",
    "scope": "country",
@@ -19559,6 +19944,19 @@
    ],
    "at": "2026-12-23"
   },
+  "pharmacie-forum-halles-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33140419080",
+    "phone +33140419080 (legal/contact page)",
+    "address names FR"
+   ],
+   "at": "2026-12-30"
+  },
   "philenews.com": {
    "country": "CY",
    "scope": "country",
@@ -19571,6 +19969,19 @@
     "address names CY (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "phone-accessoires-chargeur.localo.site": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33 7 53 33 95 66",
+    "phone +33 7 53 33 95 66 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "php.net": {
    "country": "",
@@ -19741,6 +20152,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "ple-france.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +33146860107",
+    "phone +33146860107 (legal/contact page)",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "plombier-lucas.be": {
    "country": "BE",
@@ -21440,6 +21864,19 @@
    ],
    "at": "2026-11-09"
   },
+  "reparationiphoneparis-depannageiphone.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33669633696",
+    "phone +33669633696 (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
+  },
   "reporterlive.com": {
    "country": "IN",
    "scope": "country",
@@ -22692,6 +23129,19 @@
    ],
    "at": "2026-12-15"
   },
+  "septconstruction.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33970355258"
+   ],
+   "at": "2026-12-30"
+  },
   "seriouseats.com": {
    "country": "US",
    "scope": "country",
@@ -23289,6 +23739,17 @@
     "address names SV (legal/contact page)"
    ],
    "at": "2026-12-15"
+  },
+  "slama-avocats.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "sliwn.com": {
    "country": "CF",
@@ -24940,6 +25401,18 @@
    ],
    "at": "2026-11-13"
   },
+  "teboulavocat.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33688150261",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
+  },
   "tech-now.io": {
    "country": "DE",
    "scope": "country",
@@ -25285,6 +25758,19 @@
     "written in es, spoken in ES"
    ],
    "at": "2026-11-17"
+  },
+  "thecapsuleclub.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "locale fr-FR",
+    "locale fr-FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "theconversation.com": {
    "country": "",
@@ -26648,6 +27134,19 @@
     "written in es, spoken in DO"
    ],
    "at": "2026-11-09"
+  },
+  "unesalleaparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 7 81 29 45 72"
+   ],
+   "at": "2026-12-30"
   },
   "uniclimapanama.com": {
    "country": "PA",
@@ -28040,6 +28539,17 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "williamson-automobiles.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "wimpolestreetdental.clinic": {
    "country": "GB",
