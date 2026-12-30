@@ -3316,6 +3316,19 @@
    ],
    "at": "2026-12-25"
   },
+  "brillenladen-berlin.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed",
+    "Handelsregister printed (legal/contact page)",
+    "phone +49303125963",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-30"
+  },
   "brooklynelectricianny.com": {
    "country": "US",
    "scope": "country",
@@ -11755,6 +11768,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "hamilton.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    ".edu is a US-only ending",
+    "phone +1-315-859-4011",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-30"
   },
   "handyplumbingman.com": {
    "country": "US",
@@ -26299,6 +26325,18 @@
     "in the CrUX top sites of IE only"
    ],
    "at": "2026-11-09"
+  },
+  "uchicago.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    ".edu is a US-only ending",
+    "phone +1 773-702-1234 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-30"
   },
   "uclouvain.be": {
    "country": "BE",
