@@ -1220,9 +1220,5 @@
   "seo-schema-parse",
   "pf-field"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-30",
-  "count": 12,
-  "at": "2026-12-30T00:22:22.974Z"
- }
+ "socialPending": null
 }

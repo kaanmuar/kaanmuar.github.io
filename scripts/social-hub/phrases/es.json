@@ -3928,6 +3928,10 @@
   "text": "Elimine la escala máxima y escalable por el usuario = no de la etiqueta de la ventana gráfica.",
   "machine": true
  },
+ "Remove maximum-scale and user-scalable=no from the viewport tag…": {
+  "text": "Elimine la escala máxima y escalable por el usuario = no de la etiqueta de la ventana gráfica...",
+  "machine": true
+ },
  "Remove positive tabindex values and order the HTML the way people should move through it.": "Quita los tabindex positivos y ordena el HTML como la gente debería recorrerlo.",
  "Remove retired UA- tags and keep the GA4 one.": "Quita las etiquetas UA- retiradas y deja la de GA4.",
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Quita las etiquetas ⟦1⟧ antiguas: una petición y cookies para datos que nadie recibe.",
@@ -4023,6 +4027,10 @@
  },
  "Run an automated accessibility check on every release, then test the main paths with a keyboard and a…": {
   "text": "Ejecute una verificación de accesibilidad automatizada en cada versión, luego pruebe las rutas principales con un teclado y...",
+  "machine": true
+ },
+ "Run an automated accessibility check on every release, then…": {
+  "text": "Ejecute una verificación de accesibilidad automática en cada versión y luego...",
   "machine": true
  },
  "Run curl -sI on your domain and look for strict-transport-security.": "Ejecuta curl -sI sobre tu dominio y busca strict-transport-security.",
@@ -4572,6 +4580,10 @@
  },
  "Start here: noindex.": {
   "text": "Comience aquí: noindex.",
+  "machine": true
+ },
+ "Start here: page titles.": {
+  "text": "Comience aquí: títulos de páginas.",
   "machine": true
  },
  "Start here: pinch-zoom.": {

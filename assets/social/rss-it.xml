@@ -269,40 +269,84 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/07-u-tecnico-electricista-caracas-org.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Educación Bogotá non ha robots.txt.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota-it.html</link>
-      <guid isPermaLink="false">runs-100/79-educacionbogota-it</guid>
+      <title>tictuk.com: 50. Prima soluzione: il consenso.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-30/02-u-tictuk-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-30/02-u-tictuk-com-it</guid>
       <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
       <category>Revisione di sito</category>
-      <category>Local</category>
-      <description>HSTS di un anno, nosniff, framing limitato alla propria origine, un canonical e un /sitemap.xml funzionante. Ma /robots.txt restituisce 404, quindi ai crawler non viene mai detto dove si trova quella sitemap.
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
 
-La lezione per ogni team: Servi un robots.txt con una riga Sitemap:. Due righe di testo indicano a ogni crawler la tua mappa.
+La lezione per ogni team: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
 
-Un’analisi automatica di pagine pubbliche: 19 ott. 2026. Un punto di partenza, non un verdetto.
-Come funziona la review, passo dopo passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+Un'analisi automatizzata delle pagine pubbliche il 30 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-tictuk-com
 
-#SEO #RobotsTxt #Education #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #DevOps #Automation #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-tictuk-com.jpg" length="182940" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-tictuk-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>La sitemap di Movilidad Bogotá dice default.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota-it.html</link>
-      <guid isPermaLink="false">runs-100/80-movilidadbogota-it</guid>
+      <title>tiekoetter.com: 73. Prima soluzione: ricerca.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-30/03-u-tiekoetter-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-30/03-u-tiekoetter-com-it</guid>
       <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
       <category>Revisione di sito</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, framing limitato alla propria origine, un canonical e GA4. Ma la sua sitemap elenca URL come http://default/ e http://default/en-gb, perché il CMS non ha mai saputo il proprio indirizzo pubblico.
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i controlli dell'estratto di ricerca 6 sono aperti.
 
-La lezione per ogni team: Imposta l’URL base del CMS sul tuo indirizzo https pubblico, poi rigenera la sitemap.
+Applica questo: Esegui i controlli elencati: titoli e descrizioni, canonici, collegamenti, mappa del sito, dati strutturati e schede di condivisione.
 
-Un’analisi automatica di pagine pubbliche: 19 ott. 2026. Un punto di partenza, non un verdetto.
-Come funziona la review, passo dopo passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
+Un'analisi automatizzata delle pagine pubbliche il 30 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-tiekoetter-com
 
-#SEO #Sitemap #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #WebAssembly #WebDev #QA #TechCommunity #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-tiekoetter-com.jpg" length="240732" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-tiekoetter-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>tienda.metissage.cl: 62. La mancanza: misurazione.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-30/06-u-tienda-metissage-cl-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-30/06-u-tienda-metissage-cl-it</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma il monitoraggio inizia al caricamento e nessun banner lo chiede prima.
+
+La lezione per ogni team: Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima del caricamento di qualsiasi tag. Blocca gli incorporamenti di terze parti finché il visitatore non acconsente.
+
+Un'analisi automatizzata delle pagine pubbliche il 30 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-tienda-metissage-cl
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Programming #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tienda-metissage-cl.jpg" length="210716" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tienda-metissage-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>timecenter.jo: 34. Inizia qui: titoli delle pagine.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-30/12-u-timecenter-jo-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-30/12-u-timecenter-jo-it</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 1 pagina non ha un titolo.
+
+La lezione per ogni team: Dai a ogni pagina un titolo unico di circa 60 caratteri: prima la pagina, poi il sito.
+
+Un'analisi automatizzata delle pagine pubbliche il 30 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-timecenter-jo
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #DevOps #QA #Titles #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-timecenter-jo.jpg" length="212803" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-timecenter-jo.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>aktionis.ch: 65. La lacuna: le label dei form.</title>
@@ -959,46 +1003,6 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
 #Accessibility #SoftwareTesting #DevOps #QA #Forms #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sp-senai-br.jpg" length="189180" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sp-senai-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>spabelgrano.com: 69. Cosa è sfuggito: il consenso.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/03-u-spabelgrano-com-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/03-u-spabelgrano-com-it</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
-
-Applica questo: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
-
-Un'analisi automatizzata delle pagine pubbliche il 27 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-spabelgrano-com
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #Automation #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/03-u-spabelgrano-com.jpg" length="201976" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/03-u-spabelgrano-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>spabuenosaires.com: 49. Cosa è sfuggito: tag duplicati.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/04-u-spabuenosaires-com-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/04-u-spabuenosaires-com-it</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma l'analisi potrebbe conteggiare alcune visite due volte.
-
-Applica questo: Carica ogni tag di misurazione una volta, da un unico posto, così ogni visita conta una volta.
-
-Un'analisi automatizzata delle pagine pubbliche il 27 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
-Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-spabuenosaires-com
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #Automation #QA #GA4 #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-spabuenosaires-com.jpg" length="226589" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-spabuenosaires-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

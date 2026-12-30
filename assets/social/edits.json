@@ -9648,6 +9648,28 @@
    "image": "assets/social/sweep-roundup/2026-12-28.jpg",
    "youtube": "",
    "cat": "Field sweep"
+  },
+  {
+   "id": "pick/cve-2026-155261-rocket-terminal-emulator-rocket-software-roc",
+   "date": "2026-12-29",
+   "lang": "en",
+   "title": "CVE-2026-155261: Rocket Terminal Emulator — Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+   "text": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.\n\nVia CISA KEV, by Rocket Software, 2026-12-28.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2020-15175-glpi-teclib-glpi-files-or-directories-accessi",
+   "date": "2026-12-29",
+   "lang": "en",
+   "title": "CVE-2020-15175: GLPI — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+   "text": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.\n\nVia CISA KEV, by GLPI Project / Teclib, 2026-12-29.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2020-15175",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -9959,6 +9981,7 @@
   "590e62198b50": "approved",
   "592bbdb162f2": "approved",
   "5a79fd6153f2": "approved",
+  "5ae81cbf20c9": "approved",
   "5b2f6c02dea8": "approved",
   "5b9e0377d3d5": "approved",
   "5bb6a4d5300c": "approved",
@@ -10263,6 +10286,7 @@
   "b2b402054f2b": "approved",
   "b36047563e64": "approved",
   "b3ee8009869a": "approved",
+  "b3f5fe0ec2ef": "approved",
   "b4769013b0bd": "approved",
   "b47a4a7e8112": "approved",
   "b54661e00843": "approved",
