@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-29",
- "generatedAt": "2026-12-29T21:13:12.725Z",
+ "day": "2026-12-30",
+ "generatedAt": "2026-12-30T20:47:08.401Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-29T21:13:12.725Z",
+  "at": "2026-12-30T20:47:08.401Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 129,
+  "eligibleInWindow": 126,
   "sampleKeys": [
-   "auto-2026-11-18/41-u-aktionis-ch",
-   "auto-2026-11-19/40-u-ancanaliving-com",
-   "auto-2026-11-22/37-u-bowlanedental-com",
-   "auto-2026-11-22/44-u-buale-cl",
-   "auto-2026-11-22/50-u-bruehwiler-sanitaer-ch"
+   "auto-2026-11-22/56-u-bruxellesplombiers-be",
+   "auto-2026-11-22/62-u-buenosairesinmob-com-ar",
+   "auto-2026-12-25/12-u-servsafe-com",
+   "auto-2026-12-26/09-u-smartsheet-com",
+   "auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-29T21:13:12.725Z",
+  "at": "2026-12-30T20:47:08.401Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-29T21:13:12.725Z",
+  "at": "2026-12-30T20:47:08.401Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,11 +554,11 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-29T21:13:12.725Z",
+  "at": "2026-12-30T20:47:08.401Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 32,
+    "sent": 34,
     "failed": 0,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-29) — 4 agents\nScout: 129 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-30) — 4 agents\nScout: 126 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
