@@ -50,7 +50,8 @@ const TTL = {
 	'marketing-sync': MINUTE,
 	calls: 5 * MINUTE,
 	people: 5 * MINUTE,
-	engagement: 2 * MINUTE,
+	// Decisions and scout runs drop it (jarvis-engagement.js clearCache), so this only bounds idle refreshes (#5499).
+	engagement: 10 * MINUTE,
 	local: 10 * MINUTE,
 	rescue: 10 * MINUTE,
 	fixes: 5 * MINUTE,

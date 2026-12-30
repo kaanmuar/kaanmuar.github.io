@@ -27,7 +27,7 @@ async function passStatus(deps, run) {
 	const [macSnap, redditSnap, ownerTags, communities] = await Promise.all([
 		db.collection('engagement_private').doc('mac').get(),
 		db.collection('engagement_private').doc('reddit').get(),
-		OwnerTags.status(db, now).catch(() => null),
+		OwnerTags.sharedStatus(db, now).catch(() => null),
 		Communities.summary(db).catch(() => null),
 	]);
 	const macDoc = macSnap.exists ? macSnap.data() : null;
