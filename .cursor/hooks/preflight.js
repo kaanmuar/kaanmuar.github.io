@@ -279,12 +279,25 @@ function onTool(input) {
   out(context ? { additional_context: context } : {});
 }
 
+// The main checkout is never pulled by a chat, so its rules and scripts can fall weeks behind (#5478).
+function staleCheckout(git = (args) => sh("git", args), maxDays = 7) {
+  try {
+    const at = (ref) => Number(git(["log", "-1", "--format=%ct", ref]));
+    const days = Math.floor((at("origin/main") - at("HEAD")) / 86400);
+    if (!(days >= maxDays)) return "";
+    return `This checkout is ${days} days behind origin/main, so its rules and scripts are old. Read them with \`git show origin/main:<path>\` and tell Carlos.`;
+  } catch {
+    return "";
+  }
+}
+
 function onSession(input) {
   const parts = [budgetLine()];
   try {
     const wt = sh("git", ["worktree", "list"]).split("\n").filter((l) => l.includes(".worktrees")).length;
     if (wt) parts.push(`${wt} ticket worktrees are open; \`git worktree list\` names them.`);
   } catch {}
+  parts.push(staleCheckout());
   parts.push("Short requests like `quota`, `status #123`, `ci #123`, `move #123 to qa` are answered by the pre-flight hook without a model.");
   out({ additional_context: parts.filter(Boolean).join(" ") });
 }
