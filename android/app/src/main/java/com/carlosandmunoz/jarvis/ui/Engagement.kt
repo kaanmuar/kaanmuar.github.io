@@ -51,6 +51,19 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /** Jarvis > Engagement (#1988): the scout's posts in our field, its plan, and the replies waiting for Carlos. */
 object Engagement {
+    /** One send of the daily report (#5470, functions/auto-send.js). */
+    fun sendTitle(m: JsonObject): String =
+        listOfNotNull(m.str("what"), m.str("who"), m.str("network")).filter { it.isNotEmpty() }.joinToString(" · ")
+
+    fun sendBody(m: JsonObject, at: String): String = listOfNotNull(
+        listOfNotNull(at, m.str("how"), m.str("by")).filter { it.isNotEmpty() }.joinToString(", "),
+        m.str("where")?.ifEmpty { null },
+        m.str("text")?.ifEmpty { null },
+        m.str("error")?.ifEmpty { null }?.let { "Failed: $it" },
+    ).joinToString("\n")
+
+    fun sendUrl(m: JsonObject): String? = listOf(m.str("url"), m.str("where")).firstOrNull { it?.startsWith("https://") == true }
+
     val LIMIT = mapOf("bluesky" to 300, "mastodon" to 500, "youtube" to 500, "x" to 280, "x_es" to 280, "linkedin" to 1200, "facebook" to 1000, "instagram" to 1000, "threads" to 500, "tiktok" to 150, "telegram" to 1000, "reddit" to 1500)
     val ACTIONS = listOf("like", "repost", "follow", "reply")
     /** The daily caps in Settings: the four actions, and joins on Telegram and Reddit (#2614). */
@@ -437,6 +450,20 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
             KeyRow("${x.str("period")} · ${x.str("to")}", "${fmt(tot.num("candidates"))} posts · ${fmt(tot.num("drafted"))} drafts · ${x.num("approvalRate")?.let { "${fmt(it)}%" } ?: "—"}")
         }
         if (g.objs("reports").isEmpty()) Muted("No report sent yet. The daily one goes out at 20:30.")
+        // What went out, one row per send (#5470): who, where, when, how and the result.
+        g.objs("reports").filter { it.objs("sends").isNotEmpty() }.take(7).forEach { x ->
+            val sends = x.objs("sends")
+            var open by rememberSaveable("sends-" + x.str("id")) { mutableStateOf(false) }
+            TextButton({ open = !open }) { Text((if (open) "Hide" else "Show") + " what went out, ${x.str("to")} (${sends.size})", color = J.cyan, fontSize = 13.sp) }
+            if (open) sends.forEach { m ->
+                StatusRow(
+                    if (m.str("status") == "failed") "alert" else "good",
+                    Engagement.sendTitle(m),
+                    Engagement.sendBody(m, Calls.whenText(m.str("at"))),
+                    url = Engagement.sendUrl(m),
+                )
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("daily" to "Today", "weekly" to "Week", "monthly" to "Month").forEach { (period, label) ->
                 ActionButton(label, "eg:report:$period" in s.running) {

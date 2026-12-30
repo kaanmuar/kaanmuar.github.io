@@ -25,6 +25,7 @@ const Snapshot = require('./jarvis-snapshot');
 const jarvisLog = require('./jarvis-log');
 const Trials = require('./chain-trials');
 const Send = require('./outreach-send');
+const AutoSend = require('./auto-send');
 const FieldSweep = require('./engagement-field-sweep');
 
 const Gemini = require('./gemini');
@@ -104,6 +105,13 @@ async function geminiJsonCall(fetchImpl, env, prompt) {
 	return { text: Gemini.text(data), via };
 }
 
+/** deps.push for "approve this?" cards, or null when sends go out without a tap (#5470, auto-send.js). */
+async function asker(deps, conf) {
+	if (!deps.push) return null;
+	if (!conf || !conf.live || conf.autoReplies === false) return deps.push;
+	return AutoSend.active(conf, await Send.readSend(deps.db, deps.now), deps.now) ? null : deps.push;
+}
+
 /** Waiting replies past their 6 hours, and waiting DMs past theirs (#3137), become expired. */
 async function expire(deps) {
 	const { db, now, inc } = deps;
@@ -135,8 +143,9 @@ async function expire(deps) {
  * CST windows via E.expiryWarnAt: overnight (1–8am Chicago) → previous night 20:00; otherwise ≥1h before.
  * One summary push per kind per scout run; marks actions.<kind>.expiryWarnedAt so each fires once.
  */
-async function warnExpiring(deps) {
-	const { db, now, push } = deps;
+async function warnExpiring(deps, conf) {
+	const { db, now } = deps;
+	const push = await asker(deps, conf);
 	if (!push) return { warned: 0, replies: 0, dms: 0 };
 	const at = new Date(now).toISOString();
 	let warned = 0;
@@ -353,9 +362,10 @@ async function takeIn(deps, conf, posts, read, errors) {
 		.filter((d) => d.actions.reply && d.actions.reply.status === 'waiting')
 		.sort((a, b) => b.score - a.score);
 	let pushed = 0;
-	if (!conf.paused && deps.push)
+	const askCarlos = await asker(deps, conf);
+	if (!conf.paused && askCarlos)
 		for (const d of waiting.slice(0, PUSH_PER_RUN)) {
-			await deps.push(E.replyPush(d)).catch(() => null);
+			await askCarlos(E.replyPush(d)).catch(() => null);
 			pushed += 1;
 		}
 	const soft = require('./telegram-monitor').tallySoftPull(decided);
@@ -525,13 +535,14 @@ async function takeChains(deps, conf, found, into) {
 		.collection('engagement_daily')
 		.doc(E.bogotaDay(now))
 		.set(Object.assign({ day: E.bogotaDay(now) }, increments({ n }, inc)), { merge: true });
-	if (deps.push) {
+	const askCarlos = await asker(deps, conf);
+	if (askCarlos) {
 		for (const d of docs.filter((x) => (x.actions.reply || {}).status === 'waiting').slice(0, PUSH_PER_RUN)) {
-			await deps.push(E.replyPush(d)).catch(() => null);
+			await askCarlos(E.replyPush(d)).catch(() => null);
 			out.pushed += 1;
 		}
 		for (const d of docs.filter((x) => (x.actions.dm || {}).status === 'waiting')) {
-			await deps.push(Trials.dmPush(d, (E.NETWORKS[d.network] || {}).name)).catch(() => null);
+			await askCarlos(Trials.dmPush(d, (E.NETWORKS[d.network] || {}).name)).catch(() => null);
 			out.pushed += 1;
 		}
 	}
@@ -790,9 +801,10 @@ async function takeReports(deps, conf, look, found) {
 	);
 	const waiting = docs.filter((d) => (d.actions.reply || {}).status === 'waiting');
 	Object.assign(out, { matched: docs.length, drafted: waiting.length });
-	if (deps.push)
+	const askCarlos = await asker(deps, conf);
+	if (askCarlos)
 		for (const d of waiting.slice(0, PUSH_PER_RUN)) {
-			await deps.push(E.replyPush(d)).catch(() => null);
+			await askCarlos(E.replyPush(d)).catch(() => null);
 			out.pushed += 1;
 		}
 	return out;
@@ -870,9 +882,10 @@ async function rerunPass(deps, conf) {
 			{ merge: true }
 		);
 	}
-	if (deps.push)
+	const askCarlos = await asker(deps, conf);
+	if (askCarlos)
 		for (const d of docs.slice(0, PUSH_PER_RUN)) {
-			await deps.push(E.replyPush(d)).catch(() => null);
+			await askCarlos(E.replyPush(d)).catch(() => null);
 			out.pushed += 1;
 		}
 	return out;
@@ -1042,9 +1055,10 @@ async function profilePass(deps, conf) {
 			.collection('engagement_daily')
 			.doc(E.bogotaDay(now))
 			.set(increments({ report: { profiles: docs.length, drafted: docs.length } }, inc), { merge: true });
-	if (deps.push)
+	const askCarlos = await asker(deps, conf);
+	if (askCarlos)
 		for (const d of docs.slice(0, PUSH_PER_RUN)) {
-			await deps.push(E.replyPush(d)).catch(() => null);
+			await askCarlos(E.replyPush(d)).catch(() => null);
 			out.pushed += 1;
 		}
 	return out;
@@ -1056,7 +1070,7 @@ async function scout(deps) {
 	const started = Date.now();
 	const conf = await readSettings(db);
 	const expired = await expire(deps).catch(() => 0);
-	const expiryWarn = await warnExpiring(deps).catch(() => ({ warned: 0 }));
+	const expiryWarn = await warnExpiring(deps, conf).catch(() => ({ warned: 0 }));
 	const creds = await Act.readCreds(db).catch(() => ({}));
 	const site = (deps.site || env.SITE || 'https://carlosandmunoz.com/').replace(/\/?$/, '/');
 	const [read, sweep] = await Promise.all([
@@ -1123,6 +1137,12 @@ async function scout(deps) {
 	} catch (error) {
 		/* next scout retries */
 	}
+	let released;
+	try {
+		released = await AutoSend.release(deps, conf, decide);
+	} catch (error) {
+		released = { released: 0, capped: 0, failed: 0, errors: [String(error.message || error).slice(0, 200)] };
+	}
 	try {
 		acted = await Act.carryOut(deps, conf);
 	} catch (error) {
@@ -1162,6 +1182,7 @@ async function scout(deps) {
 		pushed: took.pushed,
 		expired,
 		expiryWarned: (expiryWarn && expiryWarn.warned) || 0,
+		released,
 		done: sum('done'),
 		dry: sum('dry'),
 		missed: sum('missed'),
@@ -1234,6 +1255,9 @@ const actNote = (r) => {
 		.map(([k, x]) => k + ': ' + x.error);
 	return (
 		(r.done || r.posted ? '; done ' + (r.done || 0) + ', replies posted ' + (r.posted || 0) : '') +
+		(r.released && r.released.released ? '; ' + r.released.released + ' sent without a tap' : '') +
+		(r.released && r.released.capped ? '; ' + r.released.capped + " over today's cap" : '') +
+		(r.released && r.released.errors.length ? '; auto-send: ' + r.released.errors.join('; ') : '') +
 		(r.dry ? '; dry run ' + r.dry : '') +
 		(r.actFailed ? '; ' + r.actFailed + ' actions failed' : '') +
 		(errs.length ? '; poster: ' + errs.join('; ') : '') +
@@ -1377,10 +1401,24 @@ async function buildReport(db, period, now) {
 	return r;
 }
 
+/** What went out since the last daily report (#5470), so nothing sent after 20:30 is missed; 24 hours without one. */
+async function dailySends(deps, day) {
+	const { db, now } = deps;
+	const before = E.bogotaDay(Date.parse(day + 'T12:00:00Z') - DAY);
+	const last = await db
+		.collection('engagement_reports')
+		.doc('daily-' + before)
+		.get();
+	const at = last.exists ? Date.parse(last.data().at) : NaN;
+	const from = Number.isFinite(at) && now - at < 2 * DAY ? at : now - DAY;
+	return AutoSend.sends(deps, new Date(from).toISOString(), new Date(now).toISOString());
+}
+
 /** Builds, stores, mails and pushes one report. */
 async function sendReport(deps, period) {
 	const { db, now } = deps;
 	const r = await buildReport(db, period, now);
+	if (period === 'daily') r.sends = await dailySends(deps, r.to);
 	await db
 		.collection('engagement_reports')
 		.doc(period + '-' + r.to)
@@ -2156,6 +2194,7 @@ async function source(ctx) {
 				at: x.at,
 				totals: r.totals || {},
 				approvalRate: r.approvalRate === undefined ? null : r.approvalRate,
+				sends: ((r.sends || {}).list || []).slice(0, 200),
 			};
 		}),
 		caps: conf.caps,
