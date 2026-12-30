@@ -349,6 +349,42 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-timecenter-jo.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Educación Bogotá n’a pas de robots.txt.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota-fr.html</link>
+      <guid isPermaLink="false">runs-100/79-educacionbogota-fr</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Local</category>
+      <description>HSTS d’un an, nosniff, l’intégration en iframe limitée à son origine, un canonical et un /sitemap.xml fonctionnel. Mais /robots.txt renvoie 404 : les crawlers n’apprennent jamais où se trouve ce sitemap.
+
+La leçon pour chaque équipe : Servez un robots.txt avec une ligne « Sitemap: ». Deux lignes de texte orientent chaque crawler vers votre plan.
+
+Une analyse automatisée des pages publiques, le 19 oct. 2026. Un point de départ, pas un verdict.
+Comment fonctionne la revue, étape par étape : https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+
+#SEO #RobotsTxt #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Le sitemap de Movilidad Bogotá indique « default ».</title>
+      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota-fr.html</link>
+      <guid isPermaLink="false">runs-100/80-movilidadbogota-fr</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Local</category>
+      <description>HSTS, nosniff, l’intégration en iframe limitée à son origine, un canonical et GA4. Mais son sitemap liste des URL comme http://default/ et http://default/en-gb,, car le CMS n’a jamais appris son adresse publique.
+
+La leçon pour chaque équipe : Réglez l’URL de base du CMS sur votre adresse https publique, puis régénérez le sitemap.
+
+Une analyse automatisée des pages publiques, le 19 oct. 2026. Un point de départ, pas un verdict.
+Comment fonctionne la revue, étape par étape : https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
+
+#SEO #Sitemap #Mobility #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>aktionis.ch: 65. Le point faible : les libellés de formulaire.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/41-u-aktionis-ch-fr.html</link>
       <guid isPermaLink="false">auto-2026-11-18/41-u-aktionis-ch-fr</guid>
@@ -963,46 +999,6 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
 #Accessibility #Programming #WebDev #QA #Zoom #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/06-u-smartfit-cl.jpg" length="181930" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/06-u-smartfit-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>soytufarmacia.net: 23. La miss : Accès des robots IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/01-u-soytufarmacia-net-fr.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/01-u-soytufarmacia-net-fr</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 1 La réponse de l'IA ou le robot de recherche est bloqué.
-
-Appliquez ceci : Décidez robot par robot dans robots.txt : autorisez les moteurs de réponse qui doivent vous citer, et ne bloquez que les robots d’entraînement.
-
-Une analyse automatisée des pages publiques le 27 décembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-soytufarmacia-net
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#GEO #SRE #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/01-u-soytufarmacia-net.jpg" length="193880" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/01-u-soytufarmacia-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sp.senai.br: 40. Le raté : les étiquettes de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/02-u-sp-senai-br-fr.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/02-u-sp-senai-br-fr</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 20 champs de formulaire n’ont pas de libellé.
-
-La leçon : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 27 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-sp-senai-br
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sp-senai-br.jpg" length="189180" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sp-senai-br.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
