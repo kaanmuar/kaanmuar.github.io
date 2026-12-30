@@ -1,5 +1,5 @@
 {
- "since": "2026-12-30T00:20:50.733Z",
+ "since": "2026-12-30T11:00:53.660Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -82,7 +82,7 @@
   "treinta.co": "2026-11-04",
   "tributi.com": "2026-11-04",
   "movinglake.com": "2026-12-16",
-  "todoscomemos.com": "2026-11-04",
+  "todoscomemos.com": "2026-12-30",
   "agendapro.com": "2026-11-04",
   "vobi.com.br": "2026-11-04",
   "itsrever.com": "2026-12-10",
@@ -1211,14 +1211,29 @@
   "tiffanyproduction.ba": "2026-12-30",
   "tiksexo.com": "2026-12-30",
   "tiktokshopglobalselling.com": "2026-12-30",
-  "timecenter.jo": "2026-12-30"
+  "timecenter.jo": "2026-12-30",
+  "todoobra.com.ar": "2026-12-30",
+  "toedolio5.gr": "2026-12-30",
+  "tomanifesto.gr": "2026-12-30",
+  "top-services.be": "2026-12-30",
+  "tophaandbold.dk": "2026-12-30",
+  "topplumbernyc.com": "2026-12-30",
+  "topsante.com": "2026-12-30",
+  "toptransitalia.it": "2026-12-30",
+  "torontowiring.com": "2026-12-30",
+  "totalav.com": "2026-12-30",
+  "koora36.com": "2026-12-30"
  },
  "recent": [
-  "seo-title-missing",
-  "ax-aria-required-parent--css-arco-tabs-0-tab-0",
-  "geo-crawlers",
-  "seo-schema-parse",
-  "pf-field"
+  "an-consent",
+  "seo-hreflang",
+  "seo-extract",
+  "a11y-labels",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-30",
+  "count": 12,
+  "at": "2026-12-30T11:04:41.823Z"
+ }
 }

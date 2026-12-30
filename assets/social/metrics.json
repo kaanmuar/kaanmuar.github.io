@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T00:31:25.727Z",
+ "updatedAt": "2026-12-30T11:16:35.090Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2826,6 +2826,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-11-22/32-u-boom-com-ec": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-22/38-u-bozogul-at": {
@@ -5786,6 +5791,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-24/11-u-sanitariayaamontevideo-com-uy": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
    "telegram": {
     "views": 1
@@ -5896,6 +5906,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-25/09-u-servidestapes-amawebs-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-25/10-u-servifriohn-com": {
    "telegram": {
     "views": 1
@@ -5977,6 +5992,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-26/07-u-smartfit-com-ar": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-26/08-u-smartfit-com-co": {
    "telegram": {
     "views": 1
@@ -6023,6 +6043,11 @@
     "likes": 1
    }
   },
+  "auto-2026-12-27/05-u-spadentalsydneycbd-com-au": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-27/06-u-spar-ch": {
    "telegram": {
     "views": 1
@@ -6034,6 +6059,16 @@
    }
   },
   "auto-2026-12-28/01-u-sundoviz-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-28/02-u-studiodentisticominasi-it": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-28/03-u-studiodentisticoortuso-it": {
    "telegram": {
     "views": 1
    }
@@ -7441,6 +7476,11 @@
     "views": 1
    }
   },
+  "live/2026-12-30": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -8722,6 +8762,11 @@
     "views": 1
    }
   },
+  "runs-100/68-uniandes": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-100/69-sura": {
    "telegram": {
     "views": 1
@@ -9625,17 +9670,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 822,
-   "answered": 794,
-   "insights": 794,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A0HoZWEytAu2Yj7x7DvcWlR\"}"
+   "asked": 825,
+   "answered": 795,
+   "insights": 795,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aro9_cJsBq2R8EYtZ2ydbCZ\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-30T00:31:25.727Z",
+   "at": "2026-12-30T11:16:35.090Z",
    "history": [
     {
      "date": "2026-11-05",

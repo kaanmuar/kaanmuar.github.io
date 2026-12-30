@@ -1,0 +1,409 @@
+{
+ "batch": "auto-2026-12-30",
+ "at": "2026-12-30T11:04:41.822Z",
+ "posts": [
+  {
+   "id": "u-todoobra-com-ar",
+   "host": "todoobra.com.ar",
+   "title": [
+    "todoobra.com.ar: {overall}.",
+    "*Start here: the privacy notice.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no privacy notice is linked.",
+   "action": "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.",
+   "tags": [
+    "Privacy",
+    "GDPR",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:23:20.228Z",
+   "pages": 10,
+   "overall": 79,
+   "areas": {
+    "SEO": 69,
+    "GEO": 85,
+    "Analytics": 89,
+    "Security": 53,
+    "Accessibility": 100,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-01: A privacy notice is linked from…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "PR-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-todoscomemos-com",
+   "host": "todoscomemos.com",
+   "title": [
+    "todoscomemos.com: {overall}.",
+    "*The gap: accessibility.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Darken the text or lighten the background until normal text reaches 4.5:1 and large text 3:1.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:23:43.656Z",
+   "pages": 13,
+   "overall": 67,
+   "areas": {
+    "SEO": 64,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 39,
+    "Accessibility": 32,
+    "Performance": 97
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-toedolio5-gr",
+   "host": "toedolio5.gr",
+   "title": [
+    "toedolio5.gr: {overall}.",
+    "*Start here: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:24:19.357Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 38,
+    "Accessibility": 7,
+    "Performance": 0
+   },
+   "fixLines": [
+    "// FM-01: Fields on toedolio5.gr have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-tomanifesto-gr",
+   "host": "tomanifesto.gr",
+   "title": [
+    "tomanifesto.gr: {overall}.",
+    "*What slipped: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:30:34.151Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 75,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 69,
+    "Accessibility": 3,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.tomanifesto.gr have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-top-services-be",
+   "host": "top-services.be",
+   "title": [
+    "top-services.be: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:30:57.307Z",
+   "pages": 7,
+   "overall": 34,
+   "areas": {
+    "SEO": 2,
+    "GEO": 85,
+    "Analytics": 74,
+    "Security": 0,
+    "Accessibility": 6,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on top-services.be…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-tophaandbold-dk",
+   "host": "tophaandbold.dk",
+   "title": [
+    "tophaandbold.dk: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:31:40.503Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 48,
+    "GEO": 85,
+    "Analytics": 81,
+    "Security": 9,
+    "Accessibility": 48,
+    "Performance": 47
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-topplumbernyc-com",
+   "host": "topplumbernyc.com",
+   "title": [
+    "topplumbernyc.com: {overall}.",
+    "*Start here: form labels.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:32:09.634Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 48,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 38,
+    "Accessibility": 31,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.topplumbernyc.com have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-topsante-com",
+   "host": "topsante.com",
+   "title": [
+    "topsante.com: {overall}.",
+    "*The miss: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 59 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:32:39.666Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 54,
+    "Security": 15,
+    "Accessibility": 54,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.topsante.com have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-toptransitalia-it",
+   "host": "toptransitalia.it",
+   "title": [
+    "toptransitalia.it: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 31 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:33:30.908Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 72,
+    "GEO": 85,
+    "Analytics": 44,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.toptransitalia.it have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-torontowiring-com",
+   "host": "torontowiring.com",
+   "title": [
+    "torontowiring.com: {overall}.",
+    "*What slipped: search.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 6 search extract checks are open.",
+   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+   "tags": [
+    "SEO",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:34:11.547Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 30,
+    "Performance": 91
+   },
+   "fixLines": [
+    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-totalav-com",
+   "host": "totalav.com",
+   "title": [
+    "totalav.com: {overall}.",
+    "*The gap: hreflang.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 language alternate problems.",
+   "action": "Make every language version list all the others, itself included, with matching hreflang links.",
+   "tags": [
+    "SEO",
+    "Hreflang",
+    "i18n"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:34:39.566Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 45,
+    "GEO": 85,
+    "Analytics": 70,
+    "Security": 77,
+    "Accessibility": 18,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEO-02: Language alternates on www.totalav.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "SEO-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-koora36-com",
+   "host": "koora36.com",
+   "title": [
+    "koora36.com: {overall}.",
+    "*Start here: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-30T00:35:05.336Z",
+   "pages": 6,
+   "overall": 60,
+   "areas": {
+    "SEO": 51,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 89,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on koora36.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  }
+ ]
+}

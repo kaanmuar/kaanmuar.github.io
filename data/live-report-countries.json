@@ -1,6 +1,19 @@
 {
  "about": "Live Report countries found by scripts/live-report-countries.js (#2980). scope country | worldwide; by signals | gemini | carlos | curated.",
  "hosts": {
+  "1001salles.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "10fastfingers.com": {
    "country": "DE",
    "scope": "country",
@@ -3656,6 +3669,19 @@
    ],
    "at": "2026-11-16"
   },
+  "campuslangues.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-30"
+  },
   "campustimes.org": {
    "country": "US",
    "scope": "country",
@@ -4276,6 +4302,17 @@
     "schema.org addressCountry PA"
    ],
    "at": "2026-12-04"
+  },
+  "centre-du-champ-de-mars.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "RDAP registrant in FR"
+   ],
+   "at": "2026-12-30"
   },
   "centrocarvajal.com": {
    "country": "PA",
@@ -6023,6 +6060,19 @@
     "locale en-US"
    ],
    "at": "2026-12-20"
+  },
+  "crpce.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 23 45 67 89",
+    "phone +33153772588 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "crqelectric.net": {
    "country": "PR",
@@ -9117,6 +9167,17 @@
    ],
    "at": "2026-11-09"
   },
+  "ernst-welti.swiss": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    ".swiss is a city or region ending",
+    "RDAP registrant in CH"
+   ],
+   "at": "2026-12-30"
+  },
   "escolaportuguesastp.com": {
    "country": "ST",
    "scope": "country",
@@ -9224,6 +9285,19 @@
     "phone +593999661493 (legal/contact page)"
    ],
    "at": "2026-11-19"
+  },
+  "esthetique-tremoille.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33140060796"
+   ],
+   "at": "2026-12-30"
   },
   "estoydeshopping.com": {
    "country": "EC",
@@ -13481,6 +13555,19 @@
    ],
    "at": "2026-11-13"
   },
+  "ixair.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33 1 30 08 80 (legal/contact page)",
+    "RDAP registrant in FR",
+    "locale fr-FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
+  },
   "izvrsnasekstuba.com": {
    "country": "HR",
    "scope": "country",
@@ -14425,6 +14512,19 @@
    ],
    "at": "2026-11-13"
   },
+  "la-scene.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "locale fr-FR",
+    "locale fr-FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
+  },
   "labodegaiberica.com": {
    "country": "PE",
    "scope": "country",
@@ -14659,6 +14759,19 @@
    ],
    "at": "2026-11-13"
   },
+  "lapalmeraie.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    ".paris is a city or region ending",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 44 26 01 00"
+   ],
+   "at": "2026-12-30"
+  },
   "laprovence.com": {
    "country": "FR",
    "scope": "country",
@@ -14807,6 +14920,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "lazesthic.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33142941897",
+    "phone +33142941897 (legal/contact page)"
+   ],
+   "at": "2026-12-30"
   },
   "lcpark.com": {
    "country": "PT",
@@ -15099,6 +15225,19 @@
     "phone +4314862404 (legal/contact page)"
    ],
    "at": "2026-12-27"
+  },
+  "lingueo.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33184804310",
+    "phone +33184804310 (legal/contact page)",
+    "address names FR"
+   ],
+   "at": "2026-12-30"
   },
   "linkana.com": {
    "country": "BR",
@@ -21363,6 +21502,19 @@
    ],
    "at": "2026-12-05"
   },
+  "restaurantonyx.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33171252694",
+    "phone +33171252694 (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-30"
+  },
   "reverselookup.com": {
    "country": "MT",
    "scope": "country",
@@ -21984,6 +22136,18 @@
     "written in es, spoken in HN"
    ],
    "at": "2026-12-14"
+  },
+  "salmonparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-30"
   },
   "salnarsydiaz.com": {
    "country": "GT",
