@@ -108,6 +108,19 @@
    ],
    "at": "2026-11-09"
   },
+  "2htransports.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33952390506",
+    "phone +33952390506 (legal/contact page)",
+    "Google Maps link in FR (legal/contact page)"
+   ],
+   "at": "2026-12-31"
+  },
   "3dental.ie": {
    "country": "IE",
    "scope": "country",
@@ -2449,6 +2462,19 @@
    ],
    "at": "2026-11-20"
   },
+  "babe.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-31"
+  },
   "babulahotel.com": {
    "country": "AT",
    "scope": "country",
@@ -3360,6 +3386,17 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "brasserielabaleine.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-31"
   },
   "brazzerssurvey.com": {
    "country": "",
@@ -4407,6 +4444,19 @@
     "phone +5072636450 (legal/contact page)"
    ],
    "at": "2026-12-05"
+  },
+  "centrale-autocar.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33187211476",
+    "phone +33187211476 (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-31"
   },
   "centralhotelpanama.com": {
    "country": "PA",
@@ -8821,6 +8871,19 @@
    ],
    "at": "2026-12-29"
   },
+  "elfe-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "address names FR",
+    "address names FR (legal/contact page)",
+    "RDAP registrant in FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-31"
+  },
   "elfontanero-cr.com": {
    "country": "CR",
    "scope": "country",
@@ -9201,6 +9264,19 @@
     "written in fr, spoken in BE"
    ],
    "at": "2026-11-09"
+  },
+  "entreprise-france-batiment.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33665296760",
+    "phone +33665296760 (legal/contact page)"
+   ],
+   "at": "2026-12-31"
   },
   "eoloair.com": {
    "country": "CO",
@@ -12301,6 +12377,19 @@
    ],
    "at": "2026-11-10"
   },
+  "helenapinet.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33 1 45 67 05 32",
+    "phone +33 1 45 67 05 32 (legal/contact page)",
+    "RDAP registrant in FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-31"
+  },
   "here.com": {
    "country": "NL",
    "scope": "country",
@@ -14793,6 +14882,19 @@
    ],
    "at": "2026-12-30"
   },
+  "labeerfabrique.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33171277102",
+    "address names FR (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-31"
+  },
   "labodegaiberica.com": {
    "country": "PE",
    "scope": "country",
@@ -15297,6 +15399,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "lendroit.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    ".paris is a city or region ending"
+   ],
+   "at": "2026-12-31"
   },
   "lenovo.com": {
    "country": "",
@@ -16386,6 +16501,19 @@
     "written in es, spoken in HN"
    ],
    "at": "2026-12-13"
+  },
+  "martha.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    ".paris is a city or region ending",
+    "phone +33687629312",
+    "phone +33687629312 (legal/contact page)"
+   ],
+   "at": "2026-12-31"
   },
   "martindepannage.be": {
    "country": "BE",
@@ -23040,6 +23168,19 @@
    ],
    "at": "2026-12-20"
   },
+  "selectour.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33178427843",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-31"
+  },
   "selectric.com.pa": {
    "country": "PA",
    "scope": "country",
@@ -26650,6 +26791,19 @@
     "written in sv"
    ],
    "at": "2026-11-09"
+  },
+  "ttcar.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33-1-40-71-72-65",
+    "address names FR (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-31"
   },
   "tti.to": {
    "country": "TO",

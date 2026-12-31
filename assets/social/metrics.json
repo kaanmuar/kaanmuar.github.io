@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T22:43:49.018Z",
+ "updatedAt": "2026-12-31T00:31:56.596Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -6140,6 +6140,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-29/01-u-tcd-ie": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/02-u-tchatche-com": {
    "telegram": {
     "views": 1
@@ -8849,6 +8854,11 @@
     "views": 1
    }
   },
+  "runs-100/71-ecopetrol": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9369,7 +9379,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 450
+    "views": 451
    },
    "reddit": {
     "likes": 1
@@ -9750,14 +9760,14 @@
    "asked": 834,
    "answered": 806,
    "insights": 806,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ANH02T0v5UtURFdNadtS-Bc\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AJUz9WdnDc2MKdwRHkBSnpA\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-30T22:43:49.018Z",
+   "at": "2026-12-31T00:31:56.596Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -9957,6 +9967,10 @@
     },
     {
      "date": "2026-12-30",
+     "members": 3
+    },
+    {
+     "date": "2026-12-31",
      "members": 3
     }
    ]

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-30T22:17:00.463Z",
+ "since": "2026-12-31T00:20:53.514Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1222,14 +1222,30 @@
   "toptransitalia.it": "2026-12-30",
   "torontowiring.com": "2026-12-30",
   "totalav.com": "2026-12-30",
-  "koora36.com": "2026-12-30"
+  "koora36.com": "2026-12-30",
+  "turf-fr.com": "2026-12-31",
+  "truper.com": "2026-12-31",
+  "ttcar.com": "2026-12-31",
+  "tti.to": "2026-12-31",
+  "tubesoft.cl": "2026-12-31",
+  "tudublin.ie": "2026-12-31",
+  "tuelectrico.com": "2026-12-31",
+  "tuenlinea.com": "2026-12-31",
+  "tuexperto.pe": "2026-12-31",
+  "tuko.co.ke": "2026-12-31",
+  "tupperware.com": "2026-12-31",
+  "tusabogadosycontadores.co": "2026-12-31"
  },
  "recent": [
   "an-consent",
-  "seo-hreflang",
-  "seo-extract",
   "a11y-labels",
-  "a11y-labels"
+  "a11y-labels",
+  "an-consent",
+  "an-firing"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-31",
+  "count": 12,
+  "at": "2026-12-31T00:22:26.816Z"
+ }
 }
