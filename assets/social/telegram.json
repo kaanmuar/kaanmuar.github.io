@@ -1475,6 +1475,28 @@
     "checked": "2026-12-30T18:52:57.391Z"
    }
   ],
+  "auto-2026-11-22/56-u-bruxellesplombiers-be": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "683",
+    "at": "2026-12-31T21:12:08.995Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/683",
+    "checked": "2026-12-31T21:12:12.194Z"
+   }
+  ],
+  "auto-2026-11-22/62-u-buenosairesinmob-com-ar": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "691",
+    "at": "2026-12-31T21:12:34.874Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/691",
+    "checked": "2026-12-31T21:12:39.161Z"
+   }
+  ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
    {
     "channel": "telegram",
@@ -4131,6 +4153,17 @@
     "checked": "2026-12-30T18:53:02.486Z"
    }
   ],
+  "auto-2026-12-26/12-u-smile-jurassic-be": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "684",
+    "at": "2026-12-31T21:12:12.194Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/684",
+    "checked": "2026-12-31T21:12:14.838Z"
+   }
+  ],
   "auto-2026-12-27/01-u-soytufarmacia-net": [
    {
     "channel": "telegram",
@@ -4230,6 +4263,28 @@
     "checked": "2026-12-29T13:11:33.886Z"
    }
   ],
+  "auto-2026-12-27/10-u-spartoo-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "685",
+    "at": "2026-12-31T21:12:14.838Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/685",
+    "checked": "2026-12-31T21:12:17.252Z"
+   }
+  ],
+  "auto-2026-12-27/11-u-sparx-learning-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "692",
+    "at": "2026-12-31T21:12:39.161Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/692",
+    "checked": "2026-12-31T21:12:42.444Z"
+   }
+  ],
   "auto-2026-12-28/01-u-sundoviz-com": [
    {
     "channel": "telegram",
@@ -4296,6 +4351,17 @@
     "checked": "2026-12-30T18:53:11.639Z"
    }
   ],
+  "auto-2026-12-28/07-u-sudentista-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "686",
+    "at": "2026-12-31T21:12:17.252Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/686",
+    "checked": "2026-12-31T21:12:20.213Z"
+   }
+  ],
   "auto-2026-12-28/08-u-sugarspunrun-com": [
    {
     "channel": "telegram",
@@ -4305,6 +4371,16 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/655",
     "checked": "2026-12-29T16:19:36.468Z"
+   }
+  ],
+  "auto-2026-12-28/09-u-summertimesaga-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-31T21:12:42.444Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 26",
+    "checked": "2026-12-31T21:12:43.670Z"
    }
   ],
   "auto-2026-12-29/01-u-tcd-ie": [
@@ -4340,6 +4416,27 @@
     "checked": "2026-12-30T18:53:16.243Z"
    }
   ],
+  "auto-2026-12-29/04-u-team-planning-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "687",
+    "at": "2026-12-31T21:12:20.213Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/687",
+    "checked": "2026-12-31T21:12:23.014Z"
+   }
+  ],
+  "auto-2026-12-29/05-u-tecfriosp-com-br": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-31T21:12:43.670Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 25",
+    "checked": "2026-12-31T21:12:45.006Z"
+   }
+  ],
   "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": [
    {
     "channel": "telegram",
@@ -4349,6 +4446,48 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/673",
     "checked": "2026-12-30T16:24:52.782Z"
+   }
+  ],
+  "auto-2026-12-30/02-u-todoscomemos-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "688",
+    "at": "2026-12-31T21:12:23.014Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/688",
+    "checked": "2026-12-31T21:12:26.969Z"
+   }
+  ],
+  "auto-2026-12-30/03-u-toedolio5-gr": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-31T21:12:45.006Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 23",
+    "checked": "2026-12-31T21:12:46.343Z"
+   }
+  ],
+  "auto-2026-12-30/06-u-tophaandbold-dk": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "689",
+    "at": "2026-12-31T21:12:26.969Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/689",
+    "checked": "2026-12-31T21:12:30.600Z"
+   }
+  ],
+  "auto-2026-12-30/12-u-koora36-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-31T21:12:46.343Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 22",
+    "checked": "2026-12-31T21:12:47.834Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -6498,6 +6637,27 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/680",
     "checked": "2026-12-30T18:53:20.869Z"
+   }
+  ],
+  "runs-100/72-rappi": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "690",
+    "at": "2026-12-31T21:12:30.600Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/690",
+    "checked": "2026-12-31T21:12:34.874Z"
+   }
+  ],
+  "runs-100/73-rtvc": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-31T21:12:47.834Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 20",
+    "checked": "2026-12-31T21:12:49.571Z"
    }
   ],
   "runs-2026-10/01-govuk": [
