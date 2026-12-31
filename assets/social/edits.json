@@ -9846,6 +9846,28 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-162109-html-minifier-xss-through-content-of-noscrip",
+   "date": "2026-12-31",
+   "lang": "en",
+   "title": "CVE-2026-162109: HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
+   "text": "### Summary Browsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such end tags. Harmless input could therefore become output that runs scripts. ### Details There are two…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-161196-cube-sql-injection-in-the-athena-driver-via-",
+   "date": "2026-12-31",
+   "lang": "en",
+   "title": "CVE-2026-161196: Cube: SQL Injection in the Athena driver via a specially crafted request",
+   "text": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-2292-gf72-4xc6",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -10220,6 +10242,7 @@
   "692c0579c0f3": "approved",
   "6a8b9624b236": "approved",
   "6ab54f86f7ff": "approved",
+  "6ae51953cfc4": "approved",
   "6aef8cf993b0": "approved",
   "6af6498825bf": "approved",
   "6afa8eeb4bd7": "approved",
@@ -10252,6 +10275,7 @@
   "71fe2af98ecf": "approved",
   "72b01f93d709": "approved",
   "72ce035c8dd7": "approved",
+  "72d8a5fd363d": "approved",
   "732ea3f6896f": "approved",
   "73404383dced": "approved",
   "742a3725381a": "approved",

@@ -349,6 +349,34 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2026-161196: Cube: SQL Injection in the Athena driver via a specially crafted request</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-161196-cube-sql-injection-in-the-athena-driver-via-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-161196-cube-sql-injection-in-the-athena-driver-via-</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-2292-gf72-4xc6</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-162109: HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162109-html-minifier-xss-through-content-of-noscrip.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162109-html-minifier-xss-through-content-of-noscrip</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Browsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such end tags. Harmless input could therefore become output that runs scripts. ### Details There are two…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-rhj3-8v7v-9x9v</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>Salud Capital's home has three canonicals.</title>
       <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
       <guid isPermaLink="false">runs-100/81-saludcapital</guid>
@@ -874,42 +902,6 @@ https://www.cve.org/CVERecord?id=CVE-2026-94182</description>
 https://dailyfix.lol/blog/2026-12-26/we-made-our-sites-analytics-public-including-the-embarrassing-numbers</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Educación Bogotá has no robots.txt.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota.html</link>
-      <guid isPermaLink="false">runs-100/79-educacionbogota</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>One-year HSTS, nosniff, framing limited to its origin, a canonical, and a working /sitemap.xml. But /robots.txt returns 404, so crawlers are never told where that sitemap lives.
-
-The lesson for every team: Serve a robots.txt with a Sitemap: line. Two lines of text point every crawler to your map.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
-
-#SEO #RobotsTxt #Education #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Movilidad Bogotá's sitemap says default.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota.html</link>
-      <guid isPermaLink="false">runs-100/80-movilidadbogota</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, framing limited to its origin, a canonical, and GA4. But its sitemap lists URLs like http://default/ and http://default/en-gb, because the CMS never learned its public address.
-
-The lesson for every team: Set the CMS base URL to your public https address, then regenerate the sitemap.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
-
-#SEO #Sitemap #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

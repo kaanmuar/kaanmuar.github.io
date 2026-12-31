@@ -9963,6 +9963,19 @@
    ],
    "at": "2026-11-15"
   },
+  "expertissimmo.eu": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "KBO/BCE printed",
+    "KBO/BCE printed (legal/contact page)"
+   ],
+   "at": "2026-12-31"
+  },
   "exporcarga.com": {
    "country": "CO",
    "scope": "country",
@@ -14508,6 +14521,18 @@
    ],
    "at": "2026-12-19"
   },
+  "joze-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-31"
+  },
   "jpbtoursperu.com": {
    "country": "PE",
    "scope": "country",
@@ -16506,6 +16531,18 @@
    ],
    "at": "2026-12-03"
   },
+  "maastery.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2026-12-31"
+  },
   "maca.wien": {
    "country": "AT",
    "scope": "country",
@@ -18136,6 +18173,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "mozzeno.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "KBO/BCE printed",
+    "KBO/BCE printed (legal/contact page)",
+    "phone +32 (0)2 588 03 40"
+   ],
+   "at": "2026-12-31"
   },
   "mrfrio.com.pa": {
    "country": "PA",
@@ -20659,6 +20709,19 @@
    ],
    "at": "2026-11-09"
   },
+  "plasm-agency.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "address names BE",
+    "address names BE (legal/contact page)"
+   ],
+   "at": "2026-12-31"
+  },
   "platzi.com": {
    "country": "US",
    "scope": "country",
@@ -21182,6 +21245,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "pons-realty.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "KBO/BCE printed",
+    "phone +32 471 68 03 78",
+    "locale fr-BE"
+   ],
+   "at": "2026-12-31"
   },
   "popp-kretschmer.com": {
    "country": "AT",

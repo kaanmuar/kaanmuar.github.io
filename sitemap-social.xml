@@ -535,6 +535,16 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-161196-cube-sql-injection-in-the-athena-driver-via-.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162109-html-minifier-xss-through-content-of-noscrip.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg</image:loc></image:image>
