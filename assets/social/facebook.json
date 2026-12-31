@@ -9379,14 +9379,135 @@
     "checked": "2026-12-30T12:12:55.287Z"
    }
   ],
+  "auto-2026-12-31/01-u-turf-fr-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1182900017687243",
+    "at": "2027-01-01T17:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:01:36.865Z"
+   }
+  ],
+  "auto-2026-12-31/02-u-truper-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1199677989624616",
+    "at": "2026-12-31T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:01:45.651Z"
+   }
+  ],
+  "auto-2026-12-31/03-u-ttcar-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2071605266854069",
+    "at": "2026-12-31T20:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:01:55.211Z"
+   }
+  ],
+  "auto-2026-12-31/04-u-tti-to": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1541053361277052",
+    "at": "2027-01-01T20:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:05.427Z"
+   }
+  ],
+  "auto-2026-12-31/05-u-tubesoft-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1187314430784696",
+    "at": "2027-01-01T21:36:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:14.081Z"
+   }
+  ],
+  "auto-2026-12-31/06-u-tudublin-ie": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1156452007204210",
+    "at": "2027-01-02T22:22:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:23.119Z"
+   }
+  ],
+  "auto-2026-12-31/07-u-tuelectrico-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1150986681262450",
+    "at": "2027-01-02T23:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:32.837Z"
+   }
+  ],
+  "auto-2026-12-31/08-u-tuenlinea-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1694753698818384",
+    "at": "2027-01-03T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:42.939Z"
+   }
+  ],
+  "auto-2026-12-31/09-u-tuexperto-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1213664514932880",
+    "at": "2027-01-03T17:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:02:52.567Z"
+   }
+  ],
+  "auto-2026-12-31/10-u-tuko-co-ke": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1544407990894718",
+    "at": "2027-01-04T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:03:00.695Z"
+   }
+  ],
+  "auto-2026-12-31/11-u-tupperware-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1743231920743418",
+    "at": "2027-01-04T19:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:03:09.241Z"
+   }
+  ],
+  "auto-2026-12-31/12-u-tusabogadosycontadores-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1207798071589156",
+    "at": "2027-01-05T19:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-31T02:03:17.868Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
     "id": "2330248280876699",
     "at": "2026-12-31T00:24:18.890Z",
-    "result": "queued",
-    "checked": "2026-12-30T23:34:26.901Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2330248280876699",
+    "checked": "2026-12-31T02:01:25.203Z"
    }
   ],
   "battle-vs-2026-11/02-us-vs-them-seo": [
@@ -9395,8 +9516,9 @@
     "profile": "Facebook Page",
     "id": "1873686497233329",
     "at": "2026-12-31T00:54:27.219Z",
-    "result": "queued",
-    "checked": "2026-12-30T23:34:34.578Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1873686497233329",
+    "checked": "2026-12-31T02:01:25.203Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -10544,8 +10666,9 @@
     "profile": "Facebook Page",
     "id": "1706066977692027",
     "at": "2026-12-31T01:24:34.886Z",
-    "result": "queued",
-    "checked": "2026-12-30T23:34:42.984Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1706066977692027",
+    "checked": "2026-12-31T02:01:25.203Z"
    }
   ],
   "runs-100/22-apache": [
