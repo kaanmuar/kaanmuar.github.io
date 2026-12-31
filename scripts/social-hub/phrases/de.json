@@ -3427,6 +3427,10 @@
   "text": "Der Fehler: defekte Links.",
   "machine": true
  },
+ "The miss: campaign tags.": {
+  "text": "Der Fehler: Kampagnen-Tags.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "Der Fehler: Zustimmung.",
   "machine": true

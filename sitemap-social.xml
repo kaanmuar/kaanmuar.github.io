@@ -535,6 +535,66 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com-de.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com-es.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com-fr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com-it.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com-pt.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com-de.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com-es.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com-fr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com-it.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com-pt.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg</image:loc></image:image>
@@ -1015,6 +1075,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-159085-forge-pem-decode-reads-a-different-pem-messa.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-160616-papercut-ng-mf-papercut-ng-mf-insufficient-g.html</loc>
     <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
@@ -1028,6 +1093,11 @@
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-160619-mf-papercut-mf-deserialization-of-untrusted-.html</loc>
     <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-161966-node-tar-on-windows-extract-writes-a-file-th.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-162112-html-minifier-minifyurls-origin-confusion-sa.html</loc>

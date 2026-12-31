@@ -3267,6 +3267,10 @@
   "text": "La mancanza: collegamenti interrotti.",
   "machine": true
  },
+ "The miss: campaign tags.": {
+  "text": "La mancanza: tag della campagna.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "La signorina: consenso.",
   "machine": true

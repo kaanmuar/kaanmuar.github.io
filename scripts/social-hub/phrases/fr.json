@@ -3319,6 +3319,10 @@
   "text": "Le raté : les liens brisés.",
   "machine": true
  },
+ "The miss: campaign tags.": {
+  "text": "Le raté : les tags de campagne.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "Le raté : le consentement.",
   "machine": true

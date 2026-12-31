@@ -1,0 +1,64 @@
+Text,Image URL,Tags,Posting Time
+"turf-fr.com: 54. The miss: campaign tags.
+
+Keep the query string on every redirect, so campaign tags reach the landing page.
+
+carlosandmunoz.com/qa-review?live=u-turf-fr-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-turf-fr-com
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/01-u-turf-fr-com.jpg","","2027-01-01 08:35"
+"truper.com: 51. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-truper-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-truper-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg","","2027-01-02 13:25"
+"ttcar.com: 62. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-ttcar-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ttcar-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg","","2027-01-03 11:35"
+"tti.to: 58. What slipped: meta descriptions.
+
+Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
+
+carlosandmunoz.com/qa-review?live=u-tti-to&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tti-to","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/04-u-tti-to.jpg","","2027-01-04 09:50"
+"tubesoft.cl: 48. The miss: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
+
+carlosandmunoz.com/qa-review?live=u-tubesoft-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tubesoft-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/05-u-tubesoft-cl.jpg","","2027-01-05 16:55"
+"tudublin.ie: 70. Start here: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
+
+carlosandmunoz.com/qa-review?live=u-tudublin-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tudublin-ie","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/06-u-tudublin-ie.jpg","","2027-01-06 16:05"
+"tuelectrico.com: 74. What slipped: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-tuelectrico-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tuelectrico-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/07-u-tuelectrico-com.jpg","","2027-01-07 15:30"
+"tuenlinea.com: 47. The gap: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
+
+carlosandmunoz.com/qa-review?live=u-tuenlinea-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tuenlinea-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/08-u-tuenlinea-com.jpg","","2027-01-08 11:15"
+"tuexperto.pe: 71. Start here: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-tuexperto-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tuexperto-pe
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/09-u-tuexperto-pe.jpg","","2027-01-09 14:10"
+"tuko.co.ke: 51. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-tuko-co-ke&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tuko-co-ke","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/10-u-tuko-co-ke.jpg","","2027-01-10 14:25"
+"tupperware.com: 50. What slipped: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce…
+
+carlosandmunoz.com/qa-review?live=u-tupperware-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tupperware-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/11-u-tupperware-com.jpg","","2027-01-11 16:10"
+"Scored 65 of 100. The miss: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags…
+
+carlosandmunoz.com/qa-review?live=u-tusabogadosycontadores-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-tusabogadosycontadores-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/12-u-tusabogadosycontadores-co.jpg","","2027-01-12 13:00"

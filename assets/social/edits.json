@@ -9802,6 +9802,28 @@
    "image": "assets/share/qa-review-social.jpg",
    "youtube": "",
    "cat": "Analytics"
+  },
+  {
+   "id": "pick/cve-2026-161966-node-tar-on-windows-extract-writes-a-file-th",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-161966: node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
+   "text": "### Summary Since 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the link stays. No warning is given. 8.1.12 removes the link and writes a regular file at the path of the…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-h4px-73qx-fmc4",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-159085-forge-pem-decode-reads-a-different-pem-messa",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-159085: Forge: pem.decode() reads a different PEM message than other parsers",
+   "text": "### Summary For some PEM strings with more than one message or body, `pem.decode()` skipped the first message and returned a later one with the same label, while OpenSSL and Node.js read the first one. An application that checks a certificate or CSR with node-forge and then passes the same PEM string to another parser can use one that was not checked. Fixed in node-forge 1.5.0. ### Details There…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -9812,6 +9834,7 @@
   "015d6471c573": "approved",
   "01d30067bf29": "approved",
   "027ce5eb2db1": "approved",
+  "02c2d661a667": "approved",
   "02ed39d2bf02": "approved",
   "034b7440f099": "approved",
   "03898d1b29cf": "approved",
@@ -9983,6 +10006,7 @@
   "2e71068713ec": "approved",
   "2f81e1e1537c": "approved",
   "2fef56966aaf": "approved",
+  "3025e5b6ad62": "approved",
   "3026a13b79ff": "approved",
   "302967c3bc3b": "approved",
   "307cbe7862bd": "approved",
