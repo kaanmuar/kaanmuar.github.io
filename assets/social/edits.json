@@ -9824,6 +9824,28 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-161970-node-tar-windows-drive-root-bypasses-preserv",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-161970: node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+   "text": "### Summary When packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-162111-html-minifier-xss-through-processscripts-tem",
+   "date": "2026-12-30",
+   "lang": "en",
+   "title": "CVE-2026-162111: HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled",
+   "text": "## Summary `processScripts` (documented for client-side template types such as `text/ng-template` and `text/x-handlebars-template`) minifies the body of a matching ` ` as HTML and writes the result back between ` ` and ` `. That body is HTML raw text: the browser ends it at the first ` `: 1. **Attribute values with `decodeEntities`**. `title=\" …\"` becomes `title=\" …\"`. Attribute quoting escapes…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -10072,6 +10094,7 @@
   "44d0a886cbbd": "approved",
   "45adadb7a922": "approved",
   "45c26a3388a5": "approved",
+  "460e70211b06": "approved",
   "4623f75aee88": "approved",
   "46c21df7f4a8": "approved",
   "4755a8d1b0a1": "approved",
@@ -10192,6 +10215,7 @@
   "676eef4d0c15": "approved",
   "67757ee11122": "approved",
   "681d797a4e4f": "approved",
+  "68682f7514e5": "approved",
   "68c97b34fec3": "approved",
   "692c0579c0f3": "approved",
   "6a8b9624b236": "approved",

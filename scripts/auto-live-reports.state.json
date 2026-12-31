@@ -1,5 +1,5 @@
 {
- "since": "2026-12-31T00:20:53.514Z",
+ "since": "2026-12-31T11:01:04.184Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -101,11 +101,11 @@
   "lexter.ai": "2026-11-05",
   "okteto.com": "2026-11-05",
   "usbmed.edu.co": "2026-11-05",
-  "uacm.edu.mx": "2026-11-05",
+  "uacm.edu.mx": "2026-12-31",
   "cetys.mx": "2026-11-05",
   "ufrj.br": "2026-11-05",
   "usal.es": "2026-11-05",
-  "uah.edu": "2026-11-05",
+  "uah.edu": "2026-12-31",
   "newsandstar.co.uk": "2026-12-17",
   "get-moment.com": "2026-11-05",
   "ugto.mx": "2026-11-05",
@@ -1234,14 +1234,28 @@
   "tuexperto.pe": "2026-12-31",
   "tuko.co.ke": "2026-12-31",
   "tupperware.com": "2026-12-31",
-  "tusabogadosycontadores.co": "2026-12-31"
+  "tusabogadosycontadores.co": "2026-12-31",
+  "twinsfun.com": "2026-12-31",
+  "typedeal.com": "2026-12-31",
+  "uader.edu.ar": "2026-12-31",
+  "uaem.mx": "2026-12-31",
+  "uamulet.com": "2026-12-31",
+  "uanl.mx": "2026-12-31",
+  "ubs.com": "2026-12-31",
+  "uc.cl": "2026-12-31",
+  "uca.edu.sv": "2026-12-31",
+  "uca.es": "2026-12-31"
  },
  "recent": [
+  "ax-aria-required-children--css-valoresuca-carousel-inner-role-listbox",
+  "a11y-alt",
+  "ax-aria-required-children",
   "an-consent",
-  "a11y-labels",
-  "a11y-labels",
-  "an-consent",
-  "an-firing"
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-31",
+  "count": 12,
+  "at": "2026-12-31T11:05:49.644Z"
+ }
 }

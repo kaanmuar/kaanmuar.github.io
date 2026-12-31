@@ -846,6 +846,34 @@ https://github.com/advisories/GHSA-h4px-73qx-fmc4</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-161970: node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-161970-node-tar-windows-drive-root-bypasses-preserv.html</link>
+      <guid isPermaLink="false">pick/cve-2026-161970-node-tar-windows-drive-root-bypasses-preserv</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary When packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-q375-c72j-q2hj</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-162111: HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162111-html-minifier-xss-through-processscripts-tem.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162111-html-minifier-xss-through-processscripts-tem</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary `processScripts` (documented for client-side template types such as `text/ng-template` and `text/x-handlebars-template`) minifies the body of a matching ` ` as HTML and writes the result back between ` ` and ` `. That body is HTML raw text: the browser ends it at the first ` `: 1. **Attribute values with `decodeEntities`**. `title=&quot; …&quot;` becomes `title=&quot; …&quot;`. Attribute quoting escapes…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-w94h-pxwq-2r67</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162112: HTML Minifier: `minifyURLs` origin confusion: same-origin URLs rewritten to `javascript:` (XSS) or cross-origin hosts</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162112-html-minifier-minifyurls-origin-confusion-sa.html</link>
       <guid isPermaLink="false">pick/cve-2026-162112-html-minifier-minifyurls-origin-confusion-sa</guid>
@@ -886,42 +914,6 @@ https://www.cve.org/CVERecord?id=CVE-2026-94182</description>
 https://dailyfix.lol/blog/2026-12-26/we-made-our-sites-analytics-public-including-the-embarrassing-numbers</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Educación Bogotá has no robots.txt.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota.html</link>
-      <guid isPermaLink="false">runs-100/79-educacionbogota</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>One-year HSTS, nosniff, framing limited to its origin, a canonical, and a working /sitemap.xml. But /robots.txt returns 404, so crawlers are never told where that sitemap lives.
-
-The lesson for every team: Serve a robots.txt with a Sitemap: line. Two lines of text point every crawler to your map.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
-
-#SEO #RobotsTxt #Education #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Movilidad Bogotá's sitemap says default.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota.html</link>
-      <guid isPermaLink="false">runs-100/80-movilidadbogota</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, framing limited to its origin, a canonical, and GA4. But its sitemap lists URLs like http://default/ and http://default/en-gb, because the CMS never learned its public address.
-
-The lesson for every team: Set the CMS base URL to your public https address, then regenerate the sitemap.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
-
-#SEO #Sitemap #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
