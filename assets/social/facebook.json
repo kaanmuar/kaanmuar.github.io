@@ -9385,8 +9385,19 @@
     "profile": "Facebook Page",
     "id": "1182900017687243",
     "at": "2027-01-01T17:25:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:14.009Z"
+   }
+  ],
+  "auto-2026-12-31/01-u-twinsfun-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1902963061829325",
+    "at": "2027-01-01T17:25:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:01:36.865Z"
+    "checked": "2026-12-31T12:06:15.705Z"
    }
   ],
   "auto-2026-12-31/02-u-truper-com": [
@@ -9395,8 +9406,19 @@
     "profile": "Facebook Page",
     "id": "1199677989624616",
     "at": "2026-12-31T18:56:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:18.117Z"
+   }
+  ],
+  "auto-2026-12-31/02-u-typedeal-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1782740630048367",
+    "at": "2027-01-01T20:13:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:01:45.651Z"
+    "checked": "2026-12-31T12:06:27.629Z"
    }
   ],
   "auto-2026-12-31/03-u-ttcar-com": [
@@ -9405,8 +9427,19 @@
     "profile": "Facebook Page",
     "id": "2071605266854069",
     "at": "2026-12-31T20:20:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:22.236Z"
+   }
+  ],
+  "auto-2026-12-31/03-u-uacm-edu-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2719785578541486",
+    "at": "2027-01-01T21:36:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:01:55.211Z"
+    "checked": "2026-12-31T12:06:41.210Z"
    }
   ],
   "auto-2026-12-31/04-u-tti-to": [
@@ -9415,8 +9448,19 @@
     "profile": "Facebook Page",
     "id": "1541053361277052",
     "at": "2027-01-01T20:13:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:26.283Z"
+   }
+  ],
+  "auto-2026-12-31/04-u-uader-edu-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2288398618773832",
+    "at": "2027-01-02T22:22:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:05.427Z"
+    "checked": "2026-12-31T12:06:52.476Z"
    }
   ],
   "auto-2026-12-31/05-u-tubesoft-cl": [
@@ -9425,8 +9469,19 @@
     "profile": "Facebook Page",
     "id": "1187314430784696",
     "at": "2027-01-01T21:36:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:31.785Z"
+   }
+  ],
+  "auto-2026-12-31/05-u-uaem-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1184891627857394",
+    "at": "2027-01-02T23:44:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:14.081Z"
+    "checked": "2026-12-31T12:07:05.531Z"
    }
   ],
   "auto-2026-12-31/06-u-tudublin-ie": [
@@ -9435,8 +9490,19 @@
     "profile": "Facebook Page",
     "id": "1156452007204210",
     "at": "2027-01-02T22:22:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:35.473Z"
+   }
+  ],
+  "auto-2026-12-31/06-u-uah-edu": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29304745272559049",
+    "at": "2027-01-03T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:23.119Z"
+    "checked": "2026-12-31T12:07:18.466Z"
    }
   ],
   "auto-2026-12-31/07-u-tuelectrico-com": [
@@ -9445,8 +9511,19 @@
     "profile": "Facebook Page",
     "id": "1150986681262450",
     "at": "2027-01-02T23:44:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:39.284Z"
+   }
+  ],
+  "auto-2026-12-31/07-u-uamulet-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3018676495183495",
+    "at": "2027-01-03T17:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:32.837Z"
+    "checked": "2026-12-31T12:07:30.641Z"
    }
   ],
   "auto-2026-12-31/08-u-tuenlinea-com": [
@@ -9455,8 +9532,19 @@
     "profile": "Facebook Page",
     "id": "1694753698818384",
     "at": "2027-01-03T23:23:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:43.131Z"
+   }
+  ],
+  "auto-2026-12-31/08-u-uanl-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2417059139037779",
+    "at": "2027-01-04T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:42.939Z"
+    "checked": "2026-12-31T12:07:43.850Z"
    }
   ],
   "auto-2026-12-31/09-u-tuexperto-pe": [
@@ -9465,8 +9553,19 @@
     "profile": "Facebook Page",
     "id": "1213664514932880",
     "at": "2027-01-03T17:49:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:48.276Z"
+   }
+  ],
+  "auto-2026-12-31/09-u-ubs-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2612360419239237",
+    "at": "2027-01-04T19:12:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:02:52.567Z"
+    "checked": "2026-12-31T12:07:56.091Z"
    }
   ],
   "auto-2026-12-31/10-u-tuko-co-ke": [
@@ -9475,8 +9574,19 @@
     "profile": "Facebook Page",
     "id": "1544407990894718",
     "at": "2027-01-04T17:46:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:53.816Z"
+   }
+  ],
+  "auto-2026-12-31/10-u-uc-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1660212325795009",
+    "at": "2027-01-05T19:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:03:00.695Z"
+    "checked": "2026-12-31T12:08:06.911Z"
    }
   ],
   "auto-2026-12-31/11-u-tupperware-com": [
@@ -9485,8 +9595,19 @@
     "profile": "Facebook Page",
     "id": "1743231920743418",
     "at": "2027-01-04T19:12:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:05:57.793Z"
+   }
+  ],
+  "auto-2026-12-31/11-u-uca-edu-sv": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1166000196335750",
+    "at": "2027-01-05T20:48:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:03:09.241Z"
+    "checked": "2026-12-31T12:08:17.732Z"
    }
   ],
   "auto-2026-12-31/12-u-tusabogadosycontadores-co": [
@@ -9495,8 +9616,19 @@
     "profile": "Facebook Page",
     "id": "1207798071589156",
     "at": "2027-01-05T19:24:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-31T12:06:03.117Z"
+   }
+  ],
+  "auto-2026-12-31/12-u-uca-es": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1246179471406406",
+    "at": "2027-01-06T20:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-31T02:03:17.868Z"
+    "checked": "2026-12-31T12:08:29.322Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
