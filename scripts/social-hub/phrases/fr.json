@@ -1573,6 +1573,10 @@
   "text": "Premier correctif : l'hébergeur du plan du site.",
   "machine": true
  },
+ "First fix: the viewport.": {
+  "text": "Premier correctif : la fenêtre d'affichage.",
+  "machine": true
+ },
  "First Public Working Draft:": "Premier projet de travail public :",
  "Fiscalía's pages share one title.": "Les pages de la Fiscalía partagent un seul titre.",
  "Five checks anyone can run with no special tools.": "Cinq vérifications que tout le monde peut faire sans outil particulier.",

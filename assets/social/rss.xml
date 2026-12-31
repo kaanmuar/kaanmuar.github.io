@@ -349,46 +349,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>truper.com: 51. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-31/02-u-truper-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-31/02-u-truper-com</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 3 form controls have no label.
-
-Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 31 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-truper-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg" length="200316" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/02-u-truper-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ttcar.com: 62. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-31/03-u-ttcar-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-31/03-u-ttcar-com</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 114 images have no alt attribute.
-
-The lesson for every team: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 31 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-ttcar-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg" length="199064" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-ttcar-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Salud Capital's home has three canonicals.</title>
       <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
       <guid isPermaLink="false">runs-100/81-saludcapital</guid>
@@ -914,6 +874,42 @@ https://www.cve.org/CVERecord?id=CVE-2026-94182</description>
 https://dailyfix.lol/blog/2026-12-26/we-made-our-sites-analytics-public-including-the-embarrassing-numbers</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Educación Bogotá has no robots.txt.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota.html</link>
+      <guid isPermaLink="false">runs-100/79-educacionbogota</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Local</category>
+      <description>One-year HSTS, nosniff, framing limited to its origin, a canonical, and a working /sitemap.xml. But /robots.txt returns 404, so crawlers are never told where that sitemap lives.
+
+The lesson for every team: Serve a robots.txt with a Sitemap: line. Two lines of text point every crawler to your map.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+
+#SEO #RobotsTxt #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Movilidad Bogotá's sitemap says default.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/80-movilidadbogota.html</link>
+      <guid isPermaLink="false">runs-100/80-movilidadbogota</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Local</category>
+      <description>HSTS, nosniff, framing limited to its origin, a canonical, and GA4. But its sitemap lists URLs like http://default/ and http://default/en-gb, because the CMS never learned its public address.
+
+The lesson for every team: Set the CMS base URL to your public https address, then regenerate the sitemap.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movilidadbogota
+
+#SEO #Sitemap #Mobility #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" length="245769" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/80-movilidadbogota.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -2116,6 +2116,10 @@
   "text": "Primera solución: el host del mapa del sitio.",
   "machine": true
  },
+ "First fix: the viewport.": {
+  "text": "Primera solución: la ventana gráfica.",
+  "machine": true
+ },
  "First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.": {
   "text": "Primer informe completo gratuito sobre este impulso: prueba descargable para su archivo README, no una captura de pantalla de PageSpeed.",
   "machine": true

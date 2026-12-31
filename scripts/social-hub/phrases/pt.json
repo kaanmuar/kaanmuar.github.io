@@ -1637,6 +1637,10 @@
   "text": "Primeira correção: o host do mapa do site.",
   "machine": true
  },
+ "First fix: the viewport.": {
+  "text": "Primeira correção: a janela de visualização.",
+  "machine": true
+ },
  "First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.": {
   "text": "Primeiro relatório completo gratuito sobre este push - prova para download para seu README, não uma captura de tela do PageSpeed.",
   "machine": true
