@@ -396,6 +396,28 @@
     "url": "https://qiita.com/qaurlreview/private/be5aa57d55300eb199e4",
     "checked": "2026-12-27T20:00:42.131Z"
    }
+  ],
+  "auto-2026-12-27/10-u-spartoo-com": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "14a00b9ac7b25a98b08c",
+    "at": "2026-12-31T21:31:31.900Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/14a00b9ac7b25a98b08c",
+    "checked": "2026-12-31T21:31:31.900Z"
+   }
+  ],
+  "auto-2026-12-30/06-u-tophaandbold-dk": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "dfd3522201582e3f9e28",
+    "at": "2026-12-31T21:31:31.900Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/dfd3522201582e3f9e28",
+    "checked": "2026-12-31T21:31:31.900Z"
+   }
   ]
  }
 }
