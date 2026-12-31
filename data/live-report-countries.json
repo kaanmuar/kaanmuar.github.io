@@ -15845,6 +15845,19 @@
    ],
    "at": "2026-11-13"
   },
+  "lesthetico.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "KBO/BCE printed (legal/contact page)",
+    "phone +32472787133"
+   ],
+   "at": "2026-12-31"
+  },
   "letrot.com": {
    "country": "FR",
    "scope": "country",

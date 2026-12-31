@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T19:13:39.192Z",
+ "updatedAt": "2026-12-31T22:21:37.258Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2849,6 +2849,16 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-11-22/56-u-bruxellesplombiers-be": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-22/62-u-buenosairesinmob-com-ar": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -6038,6 +6048,11 @@
     "likes": 1
    }
   },
+  "auto-2026-12-26/12-u-smile-jurassic-be": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-27/01-u-soytufarmacia-net": {
    "telegram": {
     "views": 1
@@ -6102,6 +6117,16 @@
     "views": 1
    }
   },
+  "auto-2026-12-27/10-u-spartoo-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-27/11-u-sparx-learning-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-28/01-u-sundoviz-com": {
    "telegram": {
     "views": 1
@@ -6135,6 +6160,11 @@
     "likes": 1
    }
   },
+  "auto-2026-12-28/07-u-sudentista-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-28/08-u-sugarspunrun-com": {
    "telegram": {
     "views": 1
@@ -6155,7 +6185,22 @@
     "views": 1
    }
   },
+  "auto-2026-12-29/04-u-team-planning-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-30/02-u-todoscomemos-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-30/06-u-tophaandbold-dk": {
    "telegram": {
     "views": 1
    }
@@ -8864,6 +8909,11 @@
     "views": 1
    }
   },
+  "runs-100/72-rappi": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9762,17 +9812,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 837,
-   "answered": 809,
-   "insights": 809,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aso1oNNltPiWNTWvi_SAQcj\"}"
+   "asked": 844,
+   "answered": 816,
+   "insights": 816,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Af-sP_2zwbGSfhmzU2ysoNc\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-31T19:13:39.192Z",
+   "at": "2026-12-31T22:21:37.258Z",
    "history": [
     {
      "date": "2026-11-05",
