@@ -377,6 +377,34 @@ https://github.com/advisories/GHSA-rhj3-8v7v-9x9v</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-162142: Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162142-vite-repository-npmrc-can-plant-a-shared-pnp.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162142-vite-repository-npmrc-can-plant-a-shared-pnp</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-ff83-cvp9-h5h3</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-162207: minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162207-minimatch-superlinear-compile-time-cpu-dos-i.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162207-minimatch-superlinear-compile-time-cpu-dos-i</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Under default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k () for (const g of groups.values()) { if (g.length this.globParts[i]![k]!) const glob = `@(${alts.join('|')})` if (glob.length &gt; MAX_PATTERN_LENGTH || extglobCount(glob) &gt;…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-p9q2-3w37-w9wr</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>Salud Capital's home has three canonicals.</title>
       <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
       <guid isPermaLink="false">runs-100/81-saludcapital</guid>
@@ -874,34 +902,6 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-64vc-xmc6-68xc</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-94182: PaperCut NG/MF — PaperCut NG/MF Weak Authentication Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-94182-papercut-ng-mf-papercut-ng-mf-weak-authentica.html</link>
-      <guid isPermaLink="false">pick/cve-2026-94182-papercut-ng-mf-papercut-ng-mf-weak-authentica</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.
-
-Via CISA KEV, by PaperCut, 2026-12-30.
-
-https://www.cve.org/CVERecord?id=CVE-2026-94182</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>We made our site's analytics public, including the embarrassing numbers</title>
-      <link>https://carlosandmunoz.com/social/pick/we-made-our-site-s-analytics-public-including-the-embarrassi.html</link>
-      <guid isPermaLink="false">pick/we-made-our-site-s-analytics-public-including-the-embarrassi</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Analytics</category>
-      <description>Via Hacker News, by xerratus, 2026-12-30.
-
-https://dailyfix.lol/blog/2026-12-26/we-made-our-sites-analytics-public-including-the-embarrassing-numbers</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
