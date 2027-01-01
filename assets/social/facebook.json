@@ -1040,8 +1040,9 @@
     "profile": "Facebook Page",
     "id": "2647906122375276",
     "at": "2027-01-01T00:06:46.945Z",
-    "result": "queued",
-    "checked": "2026-12-31T23:46:54.022Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2647906122375276",
+    "checked": "2027-01-01T01:28:12.663Z"
    }
   ],
   "auto-2026-11-15/03-vs-mccabespharmacy-com": [
@@ -9644,6 +9645,126 @@
     "checked": "2026-12-31T23:47:08.098Z"
    }
   ],
+  "auto-2027-01-01/01-u-unblockrvpn-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2684831665275114",
+    "at": "2027-01-02T19:33:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:28:21.669Z"
+   }
+  ],
+  "auto-2027-01-01/02-u-underwatertour-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1211119561382160",
+    "at": "2027-01-01T20:13:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:28:29.667Z"
+   }
+  ],
+  "auto-2027-01-01/03-u-unefa-edu-do": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4669350760005909",
+    "at": "2027-01-01T21:36:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:28:37.403Z"
+   }
+  ],
+  "auto-2027-01-01/04-u-unica-edu-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4645392215777392",
+    "at": "2027-01-02T22:22:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:28:45.752Z"
+   }
+  ],
+  "auto-2027-01-01/05-u-uniclimapanama-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "5004628333156906",
+    "at": "2027-01-02T23:44:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:28:54.631Z"
+   }
+  ],
+  "auto-2027-01-01/06-u-datospaz-unidadvictimas-gov-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1417975843603235",
+    "at": "2027-01-03T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:01.948Z"
+   }
+  ],
+  "auto-2027-01-01/07-u-unifap-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1855244739091299",
+    "at": "2027-01-03T17:49:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:09.640Z"
+   }
+  ],
+  "auto-2027-01-01/08-u-uniport-edu-ng": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1153676637485555",
+    "at": "2027-01-04T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:17.409Z"
+   }
+  ],
+  "auto-2027-01-01/09-u-unilibre-edu-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "30606594908943003",
+    "at": "2027-01-04T19:12:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:26.186Z"
+   }
+  ],
+  "auto-2027-01-01/10-u-unillanos-edu-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1202339752497191",
+    "at": "2027-01-05T19:24:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:33.695Z"
+   }
+  ],
+  "auto-2027-01-01/11-u-unima-ac-mw": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "954551470985872",
+    "at": "2027-01-05T20:48:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:40.507Z"
+   }
+  ],
+  "auto-2027-01-01/12-u-unipe-edu-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1701121854899968",
+    "at": "2027-01-06T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-01T01:29:48.028Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -10822,8 +10943,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122123220963532027",
     "at": "2027-01-01T00:02:10.000Z",
-    "result": "queued",
-    "checked": "2026-12-31T23:47:08.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4559826094270968/",
+    "checked": "2027-01-01T01:28:12.663Z"
    }
   ],
   "runs-100/23-linuxfoundation": [
@@ -10832,8 +10954,9 @@
     "profile": "Facebook Page",
     "id": "1547998633875282",
     "at": "2027-01-01T01:07:08.251Z",
-    "result": "queued",
-    "checked": "2026-12-31T23:47:19.239Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1547998633875282",
+    "checked": "2027-01-01T01:28:12.663Z"
    }
   ],
   "runs-100/24-react": [
@@ -10853,8 +10976,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122123221029532027",
     "at": "2027-01-01T00:32:21.000Z",
-    "result": "queued",
-    "checked": "2026-12-31T23:47:19.239Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1229292369611833/",
+    "checked": "2027-01-01T01:28:12.663Z"
    }
   ],
   "runs-100/26-stripedocs": [
@@ -10863,8 +10987,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122123221083532027",
     "at": "2027-01-01T01:02:30.000Z",
-    "result": "queued",
-    "checked": "2026-12-31T23:47:19.239Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4652049215042302/",
+    "checked": "2027-01-01T01:28:12.663Z"
    }
   ],
   "runs-100/27-cloudflare": [
