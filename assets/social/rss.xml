@@ -365,6 +365,20 @@ https://github.com/advisories/GHSA-cpqq-22v3-2wfm</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>What's New in the Cloudinary Product Gallery v2, and a First Look at the 2.1 Accessibility Beta</title>
+      <link>https://carlosandmunoz.com/social/pick/what-s-new-in-the-cloudinary-product-gallery-v2-and-a-first-.html</link>
+      <guid isPermaLink="false">pick/what-s-new-in-the-cloudinary-product-gallery-v2-and-a-first-</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Product Gallery v2 adds container-based sizing, native responsive images, plain-CSS styling, and React/Next.js SSR. The 2.1 beta adds keyboard, screen reader, captions, and translated-label support.
+
+Via DEV, by Caroline Levison, 2026-12-29.
+
+https://cloudinary.com/blog/product-gallery-v2-2-1-accessibility-beta</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fres.cloudinary.com%2Fcloudinary-marketing%2Fimages%2Fc_fill%2Cw_1208%2Ff_auto%2Cq_auto%2Fv1797445634%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta.png" medium="image"/>
+    </item>
+    <item>
       <title>IDRD's Referrer-Policy is unsafe-url.</title>
       <link>https://carlosandmunoz.com/social/runs-100/83-idrd.html</link>
       <guid isPermaLink="false">runs-100/83-idrd</guid>
@@ -892,20 +906,6 @@ https://github.com/advisories/GHSA-25qv-j4h4-x525</description>
 Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-w4g8-mp59-hhc3</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-162783: Puma: Memory exhaustion with SSL connections</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-162783-puma-memory-exhaustion-with-ssl-connections.html</link>
-      <guid isPermaLink="false">pick/cve-2026-162783-puma-memory-exhaustion-with-ssl-connections</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact An unauthenticated client can cause excessive memory use in a Puma process with an SSL binding, with no limit, until `first_data_timeout` closes the connection. When OpenSSL hits a fatal error while reading a TLS record, Puma's `MiniSSL` C extension checks `SSL_want_read()` before `SSL_get_error()`, so it treats the fatal error as &quot;need more data&quot;. Puma then keeps passing everything…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-4v6q-hvv7-49h9</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>

@@ -10044,6 +10044,17 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/what-s-new-in-the-cloudinary-product-gallery-v2-and-a-first-",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "What's New in the Cloudinary Product Gallery v2, and a First Look at the 2.1 Accessibility Beta",
+   "text": "Product Gallery v2 adds container-based sizing, native responsive images, plain-CSS styling, and React/Next.js SSR. The 2.1 beta adds keyboard, screen reader, captions, and translated-label support.\n\nVia DEV, by Caroline Levison, 2026-12-29.",
+   "url": "https://cloudinary.com/blog/product-gallery-v2-2-1-accessibility-beta",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fres.cloudinary.com%2Fcloudinary-marketing%2Fimages%2Fc_fill%2Cw_1208%2Ff_auto%2Cq_auto%2Fv1797445634%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta.png",
+   "youtube": "",
+   "cat": "Accessibility"
   }
  ],
  "decisions": {
@@ -10588,6 +10599,7 @@
   "92225b3ff1de": "approved",
   "9295ea493dcf": "approved",
   "9314e128c405": "approved",
+  "9360c4b97d7f": "approved",
   "938293bb33fd": "approved",
   "93d374412652": "approved",
   "9416cef38355": "approved",

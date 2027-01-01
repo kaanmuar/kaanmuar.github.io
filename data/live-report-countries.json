@@ -12011,6 +12011,19 @@
    ],
    "at": "2026-11-28"
   },
+  "goods.brussels": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    ".brussels is a city or region ending",
+    "locale fr-BE",
+    "locale fr-BE (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
+  },
   "gorenje.com": {
    "country": "SI",
    "scope": "country",
