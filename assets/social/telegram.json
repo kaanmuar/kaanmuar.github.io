@@ -4575,10 +4575,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2027-01-01T23:03:31.449Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 33",
-    "checked": "2027-01-01T23:03:32.434Z"
+    "id": "711",
+    "at": "2027-01-01T23:44:49.747Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/711",
+    "checked": "2027-01-01T23:44:51.818Z"
    }
   ],
   "auto-2026-12-30/06-u-tophaandbold-dk": [
@@ -4629,10 +4630,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2027-01-01T23:03:32.434Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 32",
-    "checked": "2027-01-01T23:03:33.470Z"
+    "id": "712",
+    "at": "2027-01-01T23:44:51.818Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/712",
+    "checked": "2027-01-01T23:44:54.318Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -6833,10 +6835,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2027-01-01T23:03:33.470Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 31",
-    "checked": "2027-01-01T23:03:34.705Z"
+    "id": "713",
+    "at": "2027-01-01T23:44:54.318Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/713",
+    "checked": "2027-01-01T23:44:56.909Z"
    }
   ],
   "runs-2026-10/01-govuk": [
