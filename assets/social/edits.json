@@ -10011,6 +10011,17 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "CVE-2026-162249: minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+   "text": "## Summary 11.0.10 fixed GHSA-3924-r96c-gp9w by giving the matcher a null-prototype copy of the options. That closes the path where an object holding an own `__proto__` key goes to `minimatch()` directly. A function returned by `minimatch.defaults()` can still poison the module-global matcher cache. The attacker's options, from `JSON.parse`, pass through `ext()` first, and `ext()` turns their…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -10244,6 +10255,7 @@
   "3cd2940ea778": "approved",
   "3ceaeb348856": "approved",
   "3d34d7f1f226": "approved",
+  "3dfaa88740af": "approved",
   "3ea7391c053c": "approved",
   "3ed5a9cadc6a": "approved",
   "3fdc3177c27e": "approved",

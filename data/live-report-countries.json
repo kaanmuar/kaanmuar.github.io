@@ -145,6 +145,19 @@
    ],
    "at": "2026-11-09"
   },
+  "3king.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "phone +32 2 526 11 11",
+    "phone +32 2 526 11 11 (legal/contact page)"
+   ],
+   "at": "2027-01-01"
+  },
   "44sex.com": {
    "country": "GM",
    "scope": "country",
@@ -3491,6 +3504,17 @@
    ],
    "at": "2026-11-13"
   },
+  "brasseriedeletre.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "RDAP registrant in FR"
+   ],
+   "at": "2027-01-01"
+  },
   "brasserielabaleine.com": {
    "country": "FR",
    "scope": "country",
@@ -4869,6 +4893,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "champ.brussels": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    ".brussels is a city or region ending",
+    "phone +32 (2) 511 74 98",
+    "phone +32 2 511 74 98 (legal/contact page)",
+    "locale fr-BE"
+   ],
+   "at": "2027-01-01"
   },
   "chariow.com": {
    "country": "BF",
@@ -24935,6 +24972,19 @@
    ],
    "at": "2026-11-10"
   },
+  "sodibel-food.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "phone +32 2 331 31 40 (legal/contact page)",
+    "address names BE (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
+  },
   "sofitasa.com": {
    "country": "VE",
    "scope": "country",
@@ -28191,6 +28241,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "univhairxl.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "phone +32468090108",
+    "phone +32 468 09 01 08 (legal/contact page)",
+    "address names BE (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "unn.edu.ng": {
    "country": "NG",

@@ -470,6 +470,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin.html</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>

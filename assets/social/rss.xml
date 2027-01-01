@@ -309,6 +309,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2026-162249: minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary 11.0.10 fixed GHSA-3924-r96c-gp9w by giving the matcher a null-prototype copy of the options. That closes the path where an object holding an own `__proto__` key goes to `minimatch()` directly. A function returned by `minimatch.defaults()` can still poison the module-global matcher cache. The attacker's options, from `JSON.parse`, pass through `ext()` first, and `ext()` turns their…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-2mvf-44v5-7m6v</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162253: ws: Memory exhaustion DoS via retained backing buffers</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin.html</link>
       <guid isPermaLink="false">pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin</guid>
@@ -893,24 +907,6 @@ Via Web Performance Calendar, by Tsvetan Stoychev, 2026-12-31.
 
 https://calendar.perfplanet.com/2026/rum-a-basicrum-review-of-the-web-performance-calendar/</description>
       <media:content url="https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png" medium="image"/>
-    </item>
-    <item>
-      <title>Salud Capital's home has three canonicals.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
-      <guid isPermaLink="false">runs-100/81-saludcapital</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, a strict Referrer-Policy, a content security policy, and a clear description. But the home page carries three canonical tags naming two different URLs, so search engines may ignore them all.
-
-The lesson for every team: Emit exactly one canonical per page. Check the template, CMS, and SEO plugins for copies.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=saludcapital
-
-#SEO #Canonical #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" length="249796" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
