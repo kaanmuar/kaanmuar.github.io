@@ -1965,5 +1965,271 @@
 		"lang": "ar",
 		"status": "reachable",
 		"at": "2026-12-24"
+	},
+	"saaslist.com": {
+		"first": "2027-01-01",
+		"kind": "community",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"acceleratorcentre.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"fi.co": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"latamlist.com": {
+		"first": "2027-01-01",
+		"kind": "directory",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"atreveteaemprender.com": {
+		"first": "2027-01-01",
+		"kind": "podcast",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"aberje.com.br": {
+		"first": "2027-01-01",
+		"kind": "awards",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"infomoney.com.br": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "pt",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"startuplisboa.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "pt",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"faber.vc": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"indicocapital.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"business-angels.de": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"gruenderfreunde.de": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"lemondeinformatique.fr": {
+		"first": "2027-01-01",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"01net.com": {
+		"first": "2027-01-01",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"latribune.fr": {
+		"first": "2027-01-01",
+		"kind": "community",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"startupgenome.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"factorialventures.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"italianangels.net": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"mindthebridge.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"nlawards.nl": {
+		"first": "2027-01-01",
+		"kind": "awards",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"websitevanhetjaar.nl": {
+		"first": "2027-01-01",
+		"kind": "awards",
+		"lang": "nl",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"startupbase.io": {
+		"first": "2027-01-01",
+		"kind": "directory",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"deondernemer.nl": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"saas.market": {
+		"first": "2027-01-01",
+		"kind": "review",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"dedigitalewerkplaats.nl": {
+		"first": "2027-01-01",
+		"kind": "podcast",
+		"lang": "nl",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"leidenbiosciencepark.nl": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"mobiletrendsawards.pl": {
+		"first": "2027-01-01",
+		"kind": "awards",
+		"lang": "pl",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"wizaz.pl": {
+		"first": "2027-01-01",
+		"kind": "review",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"japantimes.co.jp": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"cctvnews.co.kr": {
+		"first": "2027-01-01",
+		"kind": "newsletter",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"kipco.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"sbnxt.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2027-01-01"
+	},
+	"sparklabsglobal.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"hkictawards.hk": {
+		"first": "2027-01-01",
+		"kind": "awards",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"techorange.com": {
+		"first": "2027-01-01",
+		"kind": "roundup",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"turn8.co": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"astrolabs.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2027-01-01"
+	},
+	"dubaifutureaccelerators.com": {
+		"first": "2027-01-01",
+		"kind": "accelerator",
+		"lang": "ar",
+		"status": "no_contact",
+		"at": "2027-01-01"
 	}
 }
