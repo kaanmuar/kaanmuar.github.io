@@ -349,6 +349,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2026-162253: ws: Memory exhaustion DoS via retained backing buffers</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact A peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted. ### Proof of concept ```js import http from 'node:http'; import { WebSocketServer } from 'ws'; const maxFragments = 16 *…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-rx28-c24h-x234</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>IDRD's Referrer-Policy is unsafe-url.</title>
       <link>https://carlosandmunoz.com/social/runs-100/83-idrd.html</link>
       <guid isPermaLink="false">runs-100/83-idrd</guid>
@@ -823,6 +837,20 @@ https://github.com/advisories/GHSA-69rp-mmxg-f33g</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-162209: minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162209-minimatch-cache-weight-ignores-optimizationl.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162209-minimatch-cache-weight-ignores-optimizationl</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary The top-level `minimatch()` function stores every compiled `Minimatch` object in a module-global cache. Release 11.0.8 added `cacheWeight()` to stop the cache retaining large brace expansions (GHSA-hqmv-qgp3-jx75 / CVE-2026-140007). `cacheWeight()` sums the pattern length and the lengths of the rows in `mm.globSet`; it ignores the rows produced later by the `optimizationLevel: 2`…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-x3pc-7mcg-p4r2</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162250: ws: DoS via unaborted decompression after payload limit exceeded</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162250-ws-dos-via-unaborted-decompression-after-pay.html</link>
       <guid isPermaLink="false">pick/cve-2026-162250-ws-dos-via-unaborted-decompression-after-pay</guid>
@@ -851,6 +879,34 @@ https://github.com/advisories/GHSA-25qv-j4h4-x525</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-162268: Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162268-glob-bypass-of-childrenignored-in-globwalker.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162268-glob-bypass-of-childrenignored-in-globwalker</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary `GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When an application configures a custom `IgnoreLike` enforcing subtree exclusions via `childrenIgnored()`…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-w4g8-mp59-hhc3</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-162783: Puma: Memory exhaustion with SSL connections</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162783-puma-memory-exhaustion-with-ssl-connections.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162783-puma-memory-exhaustion-with-ssl-connections</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact An unauthenticated client can cause excessive memory use in a Puma process with an SSL binding, with no limit, until `first_data_timeout` closes the connection. When OpenSSL hits a fatal error while reading a TLS record, Puma's `MiniSSL` C extension checks `SSL_want_read()` before `SSL_get_error()`, so it treats the fatal error as &quot;need more data&quot;. Puma then keeps passing everything…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-4v6q-hvv7-49h9</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162796: Puma: pumactl does not verify the TLS identity of SSL control servers</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162796-puma-pumactl-does-not-verify-the-tls-identit.html</link>
       <guid isPermaLink="false">pick/cve-2026-162796-puma-pumactl-does-not-verify-the-tls-identit</guid>
@@ -863,82 +919,6 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-86xc-wrr9-xmmq</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Salud Capital's home has three canonicals.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
-      <guid isPermaLink="false">runs-100/81-saludcapital</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, a strict Referrer-Policy, a content security policy, and a clear description. But the home page carries three canonical tags naming two different URLs, so search engines may ignore them all.
-
-The lesson for every team: Emit exactly one canonical per page. Check the template, CMS, and SEO plugins for copies.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=saludcapital
-
-#SEO #Canonical #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" length="249796" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Metro de Bogotá's HSTS lasts 17 minutes.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/82-metrobogota.html</link>
-      <guid isPermaLink="false">runs-100/82-metrobogota</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>nosniff, GA4, a declared language, and a working sitemap. But Strict-Transport-Security sets max-age=1000, about 17 minutes, so browsers forget the https-only rule almost as soon as they learn it.
-
-The lesson for every team: Set HSTS max-age to at least one year (31536000) once https works everywhere.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=metrobogota
-
-#WebSecurity #HSTS #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" length="245209" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bruxellesplombiers.be: 59. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/56-u-bruxellesplombiers-be.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/56-u-bruxellesplombiers-be</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
-
-Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-bruxellesplombiers-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/56-u-bruxellesplombiers-be.jpg" length="242346" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/56-u-bruxellesplombiers-be.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 56 of 100. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/62-u-buenosairesinmob-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/62-u-buenosairesinmob-com-ar</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 form controls have no label.
-
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-buenosairesinmob-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Outage #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/62-u-buenosairesinmob-com-ar.jpg" length="239939" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/62-u-buenosairesinmob-com-ar.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

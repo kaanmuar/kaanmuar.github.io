@@ -530,6 +530,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/83-idrd.html</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg</image:loc></image:image>
@@ -1135,6 +1140,11 @@
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162209-minimatch-cache-weight-ignores-optimizationl.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-162250-ws-dos-via-unaborted-decompression-after-pay.html</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -1145,9 +1155,24 @@
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162268-glob-bypass-of-childrenignored-in-globwalker.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-162783-puma-memory-exhaustion-with-ssl-connections.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-162796-puma-pumactl-does-not-verify-the-tls-identit.html</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/rum-a-basicrum-review-of-the-web-performance-calendar.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</loc>

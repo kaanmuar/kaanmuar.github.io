@@ -25,6 +25,19 @@
    ],
    "at": "2026-11-21"
   },
+  "10pearls.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "phone +1-703-935-1919",
+    "phone +17039351919 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2027-01-01"
+  },
   "111m9.com": {
    "country": "MM",
    "scope": "country",
@@ -2439,6 +2452,19 @@
    ],
    "at": "2026-12-30"
   },
+  "avocats-bruxelles.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +32499333332",
+    "phone +32-499-33-33-32 (legal/contact page)",
+    "address names BE (legal/contact page)",
+    "locale fr-BE"
+   ],
+   "at": "2027-01-01"
+  },
   "axelspringer.com": {
    "country": "DE",
    "scope": "country",
@@ -2904,6 +2930,19 @@
     "address names DE (legal/contact page)"
    ],
    "at": "2026-12-24"
+  },
+  "belexairfreight.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "phone +3222422180",
+    "phone +3222422180 (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
   },
   "benettiyachts.com": {
    "country": "IT",
@@ -3839,6 +3878,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-19"
+  },
+  "cadeauretro.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +32 2 511 43 89",
+    "address names BE",
+    "RDAP registrant in BE",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
   },
   "cafedauteur.com": {
    "country": "FR",
@@ -5973,6 +6025,18 @@
     "written in es, spoken in CO"
    ],
    "at": "2026-11-10"
+  },
+  "contalink.com": {
+   "country": "MX",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry MX",
+    "schema.org addressCountry MX (legal/contact page)",
+    "written in es, spoken in MX"
+   ],
+   "at": "2027-01-01"
   },
   "coolfy.net": {
    "country": "ES",
@@ -9324,6 +9388,19 @@
    ],
    "at": "2026-11-15"
   },
+  "encuadrado.com": {
+   "country": "CL",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CL",
+    "schema.org addressCountry CL (legal/contact page)",
+    "address names CL",
+    "address names CL (legal/contact page)"
+   ],
+   "at": "2027-01-01"
+  },
   "endodentalcare.com": {
    "country": "ES",
    "scope": "country",
@@ -9759,6 +9836,19 @@
     "written in ar, spoken in EG"
    ],
    "at": "2026-11-09"
+  },
+  "etcar.eu": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "VAT number printed",
+    "VAT number printed (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "etenis.sk": {
    "country": "SK",
@@ -11927,6 +12017,18 @@
    ],
    "at": "2026-12-30"
   },
+  "grcinternational.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "KBO/BCE printed (legal/contact page)",
+    "phone +32 2 523 51 27 (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
+  },
   "greenspasv.com": {
    "country": "SV",
    "scope": "country",
@@ -11949,6 +12051,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "growthdigital.marketing": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CO",
+    "phone +573207328366",
+    "address names CO",
+    "locale es-CO"
+   ],
+   "at": "2027-01-01"
   },
   "gruaselsalvador.com": {
    "country": "SV",
@@ -15097,6 +15212,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "kpm-group.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "KBO/BCE printed (legal/contact page)",
+    "phone +32 (0)2 646 04 99",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
   },
   "kra.co.kr": {
    "country": "KR",
@@ -20184,6 +20312,19 @@
    ],
    "at": "2026-11-27"
   },
+  "passeportpoursoi.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +32 475 81 04 16",
+    "phone +32 475 81 04 16 (legal/contact page)",
+    "RDAP registrant in BE",
+    "locale fr-BE"
+   ],
+   "at": "2027-01-01"
+  },
   "pastelariacamoes.eatbu.com": {
    "country": "PT",
    "scope": "country",
@@ -21800,6 +21941,19 @@
    ],
    "at": "2026-11-13"
   },
+  "pylones.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 56 83 85 99",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2027-01-01"
+  },
   "python.org": {
    "country": "",
    "scope": "worldwide",
@@ -22832,6 +22986,19 @@
     "phone +1-888-702-4826 (legal/contact page)"
    ],
    "at": "2026-12-20"
+  },
+  "rodanet.com": {
+   "country": "ES",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry ES",
+    "schema.org addressCountry ES (legal/contact page)",
+    "phone +34933284634",
+    "phone +34933284634 (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "rodriguezyachts.com": {
    "country": "FR",
@@ -24255,6 +24422,19 @@
    ],
    "at": "2026-12-07"
   },
+  "simbionte.co": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CO",
+    "schema.org addressCountry CO (legal/contact page)",
+    "phone +573243232129",
+    "phone +573243232129 (legal/contact page)"
+   ],
+   "at": "2027-01-01"
+  },
   "simplon.co": {
    "country": "FR",
    "scope": "country",
@@ -25366,6 +25546,19 @@
    ],
    "at": "2026-11-09"
   },
+  "stormbrain.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "written in en, spoken in US",
+    "locale en-US"
+   ],
+   "at": "2027-01-01"
+  },
   "stp-press.st": {
    "country": "ST",
    "scope": "country",
@@ -26140,6 +26333,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "tech9.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "phone +1-801-692-3252",
+    "phone +1-801-692-3252 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2027-01-01"
   },
   "tecnico.electricista-caracas.org": {
    "country": "VE",

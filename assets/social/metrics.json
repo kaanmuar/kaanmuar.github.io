@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T00:32:30.431Z",
+ "updatedAt": "2027-01-01T11:17:12.695Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -6205,6 +6205,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-30/01-u-todoobra-com-ar": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-30/02-u-todoscomemos-com": {
    "telegram": {
     "views": 1
@@ -7624,6 +7629,11 @@
    }
   },
   "live/2026-12-31": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2027-01-01": {
    "telegram": {
     "views": 1
    }
@@ -9459,7 +9469,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 457
+    "views": 458
    },
    "reddit": {
     "likes": 1
@@ -9837,17 +9847,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 846,
-   "answered": 818,
-   "insights": 818,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A-mSYWwF2QV3rVv8AwmvoGr\"}"
+   "asked": 851,
+   "answered": 823,
+   "insights": 823,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AdADQvcTIlEjfFj2wdFHCEn\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2027-01-01T00:32:30.431Z",
+   "at": "2027-01-01T11:17:12.695Z",
    "history": [
     {
      "date": "2026-11-05",
