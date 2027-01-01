@@ -12653,6 +12653,19 @@
    ],
    "at": "2026-11-27"
   },
+  "heru.app": {
+   "country": "MX",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +525620054743",
+    "locale es-MX",
+    "prices in MXN",
+    "written in es, spoken in MX"
+   ],
+   "at": "2027-01-01"
+  },
   "herzaabogadoscr.com": {
    "country": "CR",
    "scope": "country",
@@ -27131,6 +27144,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "tpaga.co": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CO",
+    "phone +57-1-378-9066",
+    "address names CO",
+    "locale es-CO"
+   ],
+   "at": "2027-01-01"
   },
   "tplinkcloud.com": {
    "country": "",

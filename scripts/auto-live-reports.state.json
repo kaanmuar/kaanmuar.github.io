@@ -1,5 +1,5 @@
 {
- "since": "2026-12-31T22:00:52.379Z",
+ "since": "2027-01-01T00:20:17.564Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -90,7 +90,7 @@
   "ucentral.edu.co": "2026-11-04",
   "setec.mk": "2026-11-04",
   "y-jesus.org": "2026-11-04",
-  "unillanos.edu.co": "2026-11-04",
+  "unillanos.edu.co": "2027-01-01",
   "ciqa.edu.mx": "2026-11-04",
   "ebc.mx": "2026-11-04",
   "ispgaya.pt": "2026-12-10",
@@ -1244,14 +1244,29 @@
   "ubs.com": "2026-12-31",
   "uc.cl": "2026-12-31",
   "uca.edu.sv": "2026-12-31",
-  "uca.es": "2026-12-31"
+  "uca.es": "2026-12-31",
+  "unblockrvpn.com": "2027-01-01",
+  "underwatertour.net": "2027-01-01",
+  "unefa.edu.do": "2027-01-01",
+  "unica.edu.mx": "2027-01-01",
+  "uniclimapanama.com": "2027-01-01",
+  "datospaz.unidadvictimas.gov.co": "2027-01-01",
+  "unifap.br": "2027-01-01",
+  "uniport.edu.ng": "2027-01-01",
+  "unilibre.edu.co": "2027-01-01",
+  "unima.ac.mw": "2027-01-01",
+  "unipe.edu.ar": "2027-01-01"
  },
  "recent": [
-  "ax-aria-required-children--css-valoresuca-carousel-inner-role-listbox",
+  "a11y-labels",
+  "a11y-zoom",
+  "pf-field",
   "a11y-alt",
-  "ax-aria-required-children",
-  "an-consent",
-  "a11y-labels"
+  "ax-button-name"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2027-01-01",
+  "count": 12,
+  "at": "2027-01-01T00:22:01.723Z"
+ }
 }

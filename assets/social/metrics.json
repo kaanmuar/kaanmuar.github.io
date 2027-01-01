@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T22:21:37.258Z",
+ "updatedAt": "2027-01-01T00:32:30.431Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -6170,6 +6170,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-28/09-u-summertimesaga-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/01-u-tcd-ie": {
    "telegram": {
     "views": 1
@@ -6190,6 +6195,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-29/05-u-tecfriosp-com-br": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": {
    "telegram": {
     "views": 1
@@ -6200,7 +6210,17 @@
     "views": 1
    }
   },
+  "auto-2026-12-30/03-u-toedolio5-gr": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-30/06-u-tophaandbold-dk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-30/12-u-koora36-com": {
    "telegram": {
     "views": 1
    }
@@ -8914,6 +8934,11 @@
     "views": 1
    }
   },
+  "runs-100/73-rtvc": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9812,17 +9837,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 844,
-   "answered": 816,
-   "insights": 816,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Af-sP_2zwbGSfhmzU2ysoNc\"}"
+   "asked": 846,
+   "answered": 818,
+   "insights": 818,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A-mSYWwF2QV3rVv8AwmvoGr\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-31T22:21:37.258Z",
+   "at": "2027-01-01T00:32:30.431Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -10026,6 +10051,10 @@
     },
     {
      "date": "2026-12-31",
+     "members": 3
+    },
+    {
+     "date": "2027-01-01",
      "members": 3
     }
    ]
