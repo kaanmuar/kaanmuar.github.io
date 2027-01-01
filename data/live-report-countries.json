@@ -7075,6 +7075,19 @@
    ],
    "at": "2026-11-09"
   },
+  "delgiudiceroma.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "phone +39 06 47542982",
+    "phone +39 06 47542982 (legal/contact page)"
+   ],
+   "at": "2027-01-01"
+  },
   "delica.com.py": {
    "country": "PY",
    "scope": "country",
@@ -9428,6 +9441,19 @@
    ],
    "at": "2026-11-09"
   },
+  "emporiocentrale.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "phone +39 06 9970 4179",
+    "phone +390699704179 (legal/contact page)",
+    "address names IT"
+   ],
+   "at": "2027-01-01"
+  },
   "emrelec.be": {
    "country": "BE",
    "scope": "country",
@@ -10066,6 +10092,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "excellencesuite.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +39 331 8167410",
+    "phone +39 331 8167410 (legal/contact page)",
+    "address names IT",
+    "address names IT (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "expecuador.com": {
    "country": "EC",
@@ -13206,6 +13245,19 @@
     "phone +33 1 46 34 05 70"
    ],
    "at": "2026-12-29"
+  },
+  "hotelfontana-trevi.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +39066786113",
+    "phone +39066786113 (legal/contact page)",
+    "Google Maps link in IT",
+    "Google Maps link in IT (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "hotelgrandgalaxie.com": {
    "country": "VE",
@@ -29034,6 +29086,19 @@
     "locale en-IE"
    ],
    "at": "2026-11-09"
+  },
+  "virginiabrussels.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "schema.org addressCountry BE (legal/contact page)",
+    "locale en-BE",
+    "locale en-BE (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "visidarbi.lv": {
    "country": "LV",
