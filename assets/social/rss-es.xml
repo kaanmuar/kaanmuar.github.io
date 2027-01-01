@@ -309,46 +309,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>underwatertour.net: 78. Primera solución: medición.</title>
-      <link>https://carlosandmunoz.com/social/auto-2027-01-01/02-u-underwatertour-net-es.html</link>
-      <guid isPermaLink="false">auto-2027-01-01/02-u-underwatertour-net-es</guid>
-      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero el seguimiento comienza con la carga y ningún banner pregunta primero.
-
-Lleva esto adelante: Mantenga cada etiqueta hasta que se dé el consentimiento o configure el modo de consentimiento de Google v2 como predeterminado en denegado antes de que se cargue cualquier etiqueta. Bloquee incrustaciones de terceros hasta que el visitante esté de acuerdo.
-
-Un análisis automatizado de páginas públicas el 1 de enero del 2027, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-underwatertour-net
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #JavaScript #OpenSource #QA #WebDev #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" length="238165" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>unefa.edu.do: 41. Comience aquí: forme etiquetas.</title>
-      <link>https://carlosandmunoz.com/social/auto-2027-01-01/03-u-unefa-edu-do-es.html</link>
-      <guid isPermaLink="false">auto-2027-01-01/03-u-unefa-edu-do-es</guid>
-      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 20 controles de formulario no tienen etiqueta.
-
-Aplica esto: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 1 de enero del 2027, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-unefa-edu-do
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" length="208202" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>La Referrer-Policy del IDRD es unsafe-url.</title>
       <link>https://carlosandmunoz.com/social/runs-100/83-idrd-es.html</link>
       <guid isPermaLink="false">runs-100/83-idrd-es</guid>
@@ -999,6 +959,44 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #SEO #DevOps #AI #QA #MetaDescription #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/03-u-tdsb-on-ca.jpg" length="195380" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/03-u-tdsb-on-ca.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Anotó 61 de 100. La brecha: imágenes de gran tamaño.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-29/07-u-tecnico-electricista-caracas-org-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-29/07-u-tecnico-electricista-caracas-org-es</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las imágenes de 11 tienen más del doble del tamaño que se muestra.
+
+La lección para cualquier equipo: Cambie el tamaño de las imágenes a un máximo del doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños con srcset.
+
+Un análisis automatizado de páginas públicas el 29 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-tecnico-electricista-caracas-org
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Cloudflare #SoftwareTesting #QA #Images #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/07-u-tecnico-electricista-caracas-org.jpg" length="241397" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/07-u-tecnico-electricista-caracas-org.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Educación Bogotá no tiene robots.txt.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota-es.html</link>
+      <guid isPermaLink="false">runs-100/79-educacionbogota-es</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Local</category>
+      <description>HSTS de un año, nosniff, framing limitado a su origen, un canonical y un /sitemap.xml que funciona. Pero /robots.txt devuelve 404, así que nunca se les dice a los rastreadores dónde está ese sitemap.
+
+La lección para cualquier equipo: Publica un robots.txt con una línea Sitemap:. Dos líneas de texto llevan a cualquier rastreador hasta tu mapa.
+
+Un análisis automatizado de páginas públicas el 19 oct. 2026. Un punto de partida, no un veredicto.
+Cómo funciona la revisión, paso a paso: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+
+#SEO #RobotsTxt #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -1275,9 +1275,5 @@
   "an-firing",
   "a11y-lang"
  ],
- "socialPending": {
-  "batch": "auto-2027-01-01",
-  "count": 12,
-  "at": "2027-01-01T11:04:49.841Z"
- }
+ "socialPending": null
 }

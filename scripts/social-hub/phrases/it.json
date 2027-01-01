@@ -2509,6 +2509,10 @@
   "text": "Corsa vera, carta richiesta. ospace.digital:",
   "machine": true
  },
+ "Real run, requested card. united.business:": {
+  "text": "Corsa vera, carta richiesta. affari.uniti:",
+  "machine": true
+ },
  "Real run, worldwide card.": "Run reale, card mondiale.",
  "Real run, worldwide card. ⟦1⟧ receives mail, but has no SPF.": "Run reale, scheda mondiale. ⟦1⟧ riceve posta, ma non ha SPF.",
  "Real run, worldwide card. ⟦1⟧'s home page has an empty headline.": "Run reale, scheda mondiale. La home page di ⟦1⟧ ha una headline vuota.",
@@ -2817,6 +2821,10 @@
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧.basketball, ⟦8⟧ pages analyzed, ⟦9⟧ Oct ⟦10⟧.": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicurezza ⟦4⟧, A11y ⟦5⟧, Velocità ⟦6⟧. ⟦7⟧.basketball, ⟦8⟧ pagine analizzate, ⟦9⟧ ott. ⟦10⟧.",
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. opace.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Dec ⟦9⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analisi ⟦3⟧, Sicurezza ⟦4⟧, A11y ⟦5⟧, Velocità ⟦6⟧. ospace.digital, ⟦7⟧ pagine analizzate, ⟦8⟧ dicembre ⟦9⟧.",
+  "machine": true
+ },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. united.business, ⟦7⟧ pages analyzed, ⟦8⟧ Jan ⟦9⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analisi ⟦3⟧, Sicurezza ⟦4⟧, A11y ⟦5⟧, Velocità ⟦6⟧. United.business, ⟦7⟧ pagine analizzate, ⟦8⟧ gennaio ⟦9⟧.",
   "machine": true
  },
  "SEO ⟦1⟧.": "SEO ⟦1⟧.",
@@ -3335,6 +3343,10 @@
   "text": "La mancanza: campi dello schema.",
   "machine": true
  },
+ "The miss: speed.": {
+  "text": "La mancanza: velocità.",
+  "machine": true
+ },
  "The miss: the viewport.": {
   "text": "La mancanza: il punto di vista.",
   "machine": true
@@ -3468,6 +3480,10 @@
  "Uniatlántico loads ⟦1⟧ twice.": "Uniatlántico carica ⟦1⟧ due volte.",
  "UNICEF's date filter has no label.": "Il filtro per data dell’UNICEF non ha label.",
  "Unicode still loads Universal Analytics.": "Unicode carica ancora Universal Analytics.",
+ "united.business:": {
+  "text": "affari.uniti:",
+  "machine": true
+ },
  "Univalle's English link returns a ⟦1⟧.": "Il link in inglese di Univalle restituisce un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": "Universal Cart, UCP, WebMCP, occhiali intelligenti: il web agentico sta arrivando.",
  "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {

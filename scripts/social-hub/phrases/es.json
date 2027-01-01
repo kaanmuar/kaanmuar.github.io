@@ -3911,6 +3911,10 @@
   "text": "Carrera real, tarjeta solicitada. opace.digital:",
   "machine": true
  },
+ "Real run, requested card. united.business:": {
+  "text": "Carrera real, tarjeta solicitada. negocios.unidos:",
+  "machine": true
+ },
  "Real run, worldwide card.": "Ejecución real, tarjeta mundial.",
  "Real run, worldwide card. ⟦1⟧ receives mail, but has no SPF.": "Ejecución real, tarjeta mundial. ⟦1⟧ recibe correo, pero no tiene SPF.",
  "Real run, worldwide card. ⟦1⟧'s home page has an empty headline.": "Ejecución real, tarjeta mundial. La home de ⟦1⟧ tiene un headline vacío.",
@@ -4327,6 +4331,10 @@
  },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. opace.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Dec ⟦9⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Análisis ⟦3⟧, Seguridad ⟦4⟧, A11y ⟦5⟧, Velocidad ⟦6⟧. opace.digital, ⟦7⟧ páginas analizadas, ⟦8⟧ diciembre ⟦9⟧.",
+  "machine": true
+ },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. united.business, ⟦7⟧ pages analyzed, ⟦8⟧ Jan ⟦9⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Análisis ⟦3⟧, Seguridad ⟦4⟧, A11y ⟦5⟧, Velocidad ⟦6⟧. united.business, ⟦7⟧ páginas analizadas, ⟦8⟧ enero ⟦9⟧.",
   "machine": true
  },
  "SEO ⟦1⟧.": "SEO ⟦1⟧.",
@@ -5011,6 +5019,10 @@
   "text": "El error: campos de esquema.",
   "machine": true
  },
+ "The miss: speed.": {
+  "text": "El fallo: la velocidad.",
+  "machine": true
+ },
  "The miss: the viewport.": {
   "text": "El error: la ventana gráfica.",
   "machine": true
@@ -5472,6 +5484,10 @@
  "Uniatlántico loads ⟦1⟧ twice.": "Uniatlántico carga ⟦1⟧ dos veces.",
  "UNICEF's date filter has no label.": "El filtro de fecha de UNICEF no tiene etiqueta.",
  "Unicode still loads Universal Analytics.": "Unicode aún carga Universal Analytics.",
+ "united.business:": {
+  "text": "negocios.unidos:",
+  "machine": true
+ },
  "Univalle's English link returns a ⟦1⟧.": "El enlace en inglés de Univalle devuelve un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": {
   "text": "Universal Cart, UCP, WebMCP, gafas inteligentes: la web agente está llegando.",

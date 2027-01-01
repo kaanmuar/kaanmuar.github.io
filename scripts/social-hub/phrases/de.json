@@ -2629,6 +2629,10 @@
   "text": "Echter Lauf, angeforderte Karte. opace.digital:",
   "machine": true
  },
+ "Real run, requested card. united.business:": {
+  "text": "Echter Lauf, angeforderte Karte. united.business:",
+  "machine": true
+ },
  "Real run, worldwide card.": "Echter Lauf, weltweite Karte.",
  "Real run, worldwide card. ⟦1⟧ receives mail, but has no SPF.": "Echter Lauf, weltweite Karte. ⟦1⟧ empfängt Mails, hat aber kein SPF.",
  "Real run, worldwide card. ⟦1⟧'s home page has an empty headline.": "Echter Lauf, weltweite Karte. Die Startseite von ⟦1⟧ hat eine leere headline.",
@@ -2953,6 +2957,10 @@
  },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. opace.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Dec ⟦9⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. opace.digital, ⟦7⟧ Seiten analysiert, ⟦8⟧ Dez. ⟦9⟧.",
+  "machine": true
+ },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. united.business, ⟦7⟧ pages analyzed, ⟦8⟧ Jan ⟦9⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. united.business, ⟦7⟧ Seiten analysiert, ⟦8⟧ Jan. ⟦9⟧.",
   "machine": true
  },
  "SEO ⟦1⟧.": "SEO ⟦1⟧.",
@@ -3495,6 +3503,10 @@
   "text": "Die miss: Schemafelder.",
   "machine": true
  },
+ "The miss: speed.": {
+  "text": "Der Fehler: Geschwindigkeit.",
+  "machine": true
+ },
  "The miss: the viewport.": {
   "text": "Der Fehler: das Ansichtsfenster.",
   "machine": true
@@ -3644,6 +3656,10 @@
  "Uniatlántico loads ⟦1⟧ twice.": "Uniatlántico lädt ⟦1⟧ doppelt.",
  "UNICEF's date filter has no label.": "UNICEFs Datumsfilter hat kein Label.",
  "Unicode still loads Universal Analytics.": "Unicode lädt noch Universal Analytics.",
+ "united.business:": {
+  "text": "united.business:",
+  "machine": true
+ },
  "Univalle's English link returns a ⟦1⟧.": "Univalles englischer Link liefert ein ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": "Universal Cart, UCP, WebMCP, intelligente Brillen: Das agentische Web kommt.",
  "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {

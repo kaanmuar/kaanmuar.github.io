@@ -2541,6 +2541,10 @@
   "text": "Course réelle, carte demandée. opace.digital :",
   "machine": true
  },
+ "Real run, requested card. united.business:": {
+  "text": "Course réelle, carte demandée. United.business :",
+  "machine": true
+ },
  "Real run, worldwide card.": "Analyse réelle, carte mondiale.",
  "Real run, worldwide card. ⟦1⟧ receives mail, but has no SPF.": "Analyse réelle, carte mondiale. ⟦1⟧ reçoit des e-mails, mais n’a pas de SPF.",
  "Real run, worldwide card. ⟦1⟧'s home page has an empty headline.": "Analyse réelle, carte mondiale. L’accueil de ⟦1⟧ a un headline vide.",
@@ -2857,6 +2861,10 @@
  },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. opace.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Dec ⟦9⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sécurité ⟦4⟧, A11y ⟦5⟧, Vitesse ⟦6⟧. opace.digital, ⟦7⟧ pages analysées, ⟦8⟧ décembre ⟦9⟧.",
+  "machine": true
+ },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. united.business, ⟦7⟧ pages analyzed, ⟦8⟧ Jan ⟦9⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sécurité ⟦4⟧, A11y ⟦5⟧, Vitesse ⟦6⟧. united.business, ⟦7⟧ pages analysées, ⟦8⟧ janvier ⟦9⟧.",
   "machine": true
  },
  "SEO ⟦1⟧.": "SEO ⟦1⟧.",
@@ -3387,6 +3395,10 @@
   "text": "Le raté : les champs de schéma.",
   "machine": true
  },
+ "The miss: speed.": {
+  "text": "Le raté : la vitesse.",
+  "machine": true
+ },
  "The miss: the viewport.": {
   "text": "Le raté : la fenêtre.",
   "machine": true
@@ -3520,6 +3532,10 @@
  "Uniatlántico loads ⟦1⟧ twice.": "Uniatlántico charge ⟦1⟧ deux fois.",
  "UNICEF's date filter has no label.": "Le filtre de date de l’UNICEF n’a pas de libellé.",
  "Unicode still loads Universal Analytics.": "Unicode charge encore Universal Analytics.",
+ "united.business:": {
+  "text": "United.business :",
+  "machine": true
+ },
  "Univalle's English link returns a ⟦1⟧.": "Le lien anglais d’Univalle renvoie un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": "Universal Cart, UCP, WebMCP, lunettes intelligentes : le web agentique arrive.",
  "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {

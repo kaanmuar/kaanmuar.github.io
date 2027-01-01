@@ -1,64 +1,65 @@
 Text,Image URL,Tags,Posting Time
-"unblockrvpn.com: 57. What slipped: AI crawler access.
+"uniquedental.ie: 76. The gap: measurement.
 
-Decide per bot in robots.txt: allow the answer engines you want to be cited…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…
 
-carlosandmunoz.com/qa-review?live=u-unblockrvpn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unblockrvpn-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/01-u-unblockrvpn-com.jpg","","2027-01-02 08:35"
-"underwatertour.net: 78. First fix: measurement.
+carlosandmunoz.com/qa-review?live=u-uniquedental-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-uniquedental-ie","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/01-u-uniquedental-ie.jpg","","2027-01-02 08:35"
+"unir.net: 45. What slipped: measurement.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…
+Map every tag in the consent tool to a category and block it until that category is accepted.
 
-carlosandmunoz.com/qa-review?live=u-underwatertour-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-underwatertour-net","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg","","2027-01-03 13:25"
-"unefa.edu.do: 41. Start here: form labels.
+carlosandmunoz.com/qa-review?live=u-unir-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unir-net
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-unir-net.jpg","","2027-01-03 13:25"
+"unirefri.com: 39. The gap: broken links.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-unefa-edu-do&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unefa-edu-do","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg","","2027-01-04 11:35"
-"unica.edu.mx: 41. The miss: meta descriptions.
-
-Write a description of about 150 characters for each key page, so you choose the snippet…
-
-carlosandmunoz.com/qa-review?live=u-unica-edu-mx&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unica-edu-mx","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/04-u-unica-edu-mx.jpg","","2027-01-05 09:50"
-"uniclimapanama.com: 37. First fix: meta descriptions.
-
-Write a description of about 150 characters for each key page, so you…
-
-carlosandmunoz.com/qa-review?live=u-uniclimapanama-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-uniclimapanama-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/05-u-uniclimapanama-com.jpg","","2027-01-06 16:55"
-"Scored 52 of 100. First fix: real-user speed.
-
-Start with the largest image on the first screen: size…
-
-carlosandmunoz.com/qa-review?live=u-datospaz-unidadvictimas-gov-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-datospaz-unidadvictimas-gov-co","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/06-u-datospaz-unidadvictimas-gov-co.jpg","","2027-01-07 16:05"
-"unifap.br: 39. What slipped: real-user speed.
+carlosandmunoz.com/qa-review?live=u-unirefri-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unirefri-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unirefri-com.jpg","","2027-01-04 11:35"
+"unn.edu.ng: 36. What slipped: real-user speed.
 
 Start with the largest image on the first screen: size it, compress it, and preload it.
 
-carlosandmunoz.com/qa-review?live=u-unifap-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unifap-br
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/07-u-unifap-br.jpg","","2027-01-08 15:30"
-"uniport.edu.ng: 40. First fix: button names.
+carlosandmunoz.com/qa-review?live=u-unn-edu-ng&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unn-edu-ng
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/04-u-unn-edu-ng.jpg","","2027-01-05 09:50"
+"united.business: 47. What slipped: alt text.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Describe what each image shows in its alt attribute, and use alt="""" on purely…
 
-carlosandmunoz.com/qa-review?live=u-uniport-edu-ng&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-uniport-edu-ng
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/08-u-uniport-edu-ng.jpg","","2027-01-09 11:15"
-"unilibre.edu.co: 36. The miss: alt text.
+carlosandmunoz.com/qa-review?live=u-united-business&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-united-business","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/05-u-united-business.jpg","","2027-01-06 16:55"
+"unitedyacht.com: 51. First fix: search.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative…
+Work through the listed checks: titles and descriptions, canonicals, links, sitemap…
 
-carlosandmunoz.com/qa-review?live=u-unilibre-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unilibre-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/09-u-unilibre-edu-co.jpg","","2027-01-10 14:10"
-"unillanos.edu.co: 74. The gap: real-user speed.
+carlosandmunoz.com/qa-review?live=u-unitedyacht-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unitedyacht-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/06-u-unitedyacht-com.jpg","","2027-01-07 16:05"
+"universidadean.edu.co: 39. Start here: page titles.
 
-Start with the largest image on the first screen: size it, compress it, and…
+Give every page a unique title of about 60 characters: the page…
 
-carlosandmunoz.com/qa-review?live=u-unillanos-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unillanos-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/10-u-unillanos-edu-co.jpg","","2027-01-11 14:25"
-"unima.ac.mw: 36. The gap: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-universidadean-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-universidadean-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/07-u-universidadean-edu-co.jpg","","2027-01-08 15:30"
+"universodentistas.cl: 41. The gap: the page language.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Set lang on the html element, so screen readers pronounce the page…
 
-carlosandmunoz.com/qa-review?live=u-unima-ac-mw&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unima-ac-mw
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/11-u-unima-ac-mw.jpg","","2027-01-12 16:10"
-"unipe.edu.ar: 34. Start here: form labels.
+carlosandmunoz.com/qa-review?live=u-universodentistas-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-universodentistas-cl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/08-u-universodentistas-cl.jpg","","2027-01-09 11:15"
+"unizar.es: 40. What slipped: measurement.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
 
-carlosandmunoz.com/qa-review?live=u-unipe-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unipe-edu-ar","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/12-u-unipe-edu-ar.jpg","","2027-01-13 13:00"
+carlosandmunoz.com/qa-review?live=u-unizar-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unizar-es","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/09-u-unizar-es.jpg","","2027-01-10 14:10"
+"unl.edu.ar: 39. Start here: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-unl-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unl-edu-ar","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/10-u-unl-edu-ar.jpg","","2027-01-11 14:25"
+"unlu.edu.ar: 43. The miss: speed.
+
+Cache the HTML at the edge, or speed up the server render.
+
+https://carlosandmunoz.com/qa-review.html?live=u-unlu-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unlu-edu-ar
+#WebPerformance #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/11-u-unlu-edu-ar.jpg","","2027-01-12 16:10"
+"unsta.edu.ar: 39. The gap: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
+
+carlosandmunoz.com/qa-review?live=u-unsta-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-unsta-edu-ar","https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/12-u-unsta-edu-ar.jpg","","2027-01-13 13:00"
