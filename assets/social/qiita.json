@@ -408,6 +408,17 @@
     "checked": "2026-12-31T21:31:31.900Z"
    }
   ],
+  "auto-2026-12-29/06-u-tecniclima-pt": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "ba0805b161fe102222bb",
+    "at": "2027-01-01T21:50:03.990Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/ba0805b161fe102222bb",
+    "checked": "2027-01-01T21:50:03.990Z"
+   }
+  ],
   "auto-2026-12-30/06-u-tophaandbold-dk": [
    {
     "channel": "qiita",
@@ -417,6 +428,17 @@
     "result": "sent",
     "url": "https://qiita.com/qaurlreview/private/dfd3522201582e3f9e28",
     "checked": "2026-12-31T21:31:31.900Z"
+   }
+  ],
+  "auto-2026-12-30/12-u-koora36-com": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "1ea7497189c5d56997bf",
+    "at": "2027-01-01T21:50:03.990Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/1ea7497189c5d56997bf",
+    "checked": "2027-01-01T21:50:03.990Z"
    }
   ]
  }
