@@ -4450,6 +4450,17 @@
     "checked": "2026-12-30T16:24:52.782Z"
    }
   ],
+  "auto-2026-12-30/01-u-todoobra-com-ar": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "699",
+    "at": "2027-01-01T02:03:20.836Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/699",
+    "checked": "2027-01-01T02:03:24.412Z"
+   }
+  ],
   "auto-2026-12-30/02-u-todoscomemos-com": [
    {
     "channel": "telegram",
