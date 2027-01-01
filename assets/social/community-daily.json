@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-31",
- "generatedAt": "2026-12-31T20:56:04.376Z",
+ "day": "2027-01-01",
+ "generatedAt": "2027-01-01T21:20:54.512Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-31T20:56:04.376Z",
+  "at": "2027-01-01T21:20:54.512Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 130,
+  "eligibleInWindow": 136,
   "sampleKeys": [
-   "auto-2026-11-18/43-u-aireacondicionadomaese-com",
-   "auto-2026-11-19/42-u-apify-com",
-   "auto-2026-11-20/41-u-audentes-ee",
-   "auto-2026-11-21/40-u-benditoscabellos-com",
-   "auto-2026-11-22/39-u-bra-gov-bb"
+   "auto-2026-11-18/44-u-aireacondicionadospanama-com",
+   "auto-2026-11-19/43-u-apkmody-com",
+   "auto-2026-11-20/42-u-audiomack-com",
+   "auto-2026-11-21/41-u-benettiyachts-com",
+   "auto-2026-11-22/40-u-brandlyit-com"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-31T20:56:04.376Z",
+  "at": "2027-01-01T21:20:54.512Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-31T20:56:04.376Z",
+  "at": "2027-01-01T21:20:54.512Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,11 +554,11 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-31T20:56:04.376Z",
+  "at": "2027-01-01T21:20:54.512Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 36,
+    "sent": 38,
     "failed": 0,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-31) — 4 agents\nScout: 130 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2027-01-01) — 4 agents\nScout: 136 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
