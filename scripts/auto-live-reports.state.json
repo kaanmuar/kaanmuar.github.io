@@ -1264,9 +1264,5 @@
   "a11y-alt",
   "ax-button-name"
  ],
- "socialPending": {
-  "batch": "auto-2027-01-01",
-  "count": 12,
-  "at": "2027-01-01T00:22:01.723Z"
- }
+ "socialPending": null
 }

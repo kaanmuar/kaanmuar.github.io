@@ -309,40 +309,44 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>A Referrer-Policy do IDRD é unsafe-url.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/83-idrd-pt.html</link>
-      <guid isPermaLink="false">runs-100/83-idrd-pt</guid>
+      <title>underwatertour.net: 78. Primeira correção: medição.</title>
+      <link>https://carlosandmunoz.com/social/auto-2027-01-01/02-u-underwatertour-net-pt.html</link>
+      <guid isPermaLink="false">auto-2027-01-01/02-u-underwatertour-net-pt</guid>
       <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
-      <category>Local</category>
-      <description>HSTS de um ano, nosniff, framing limitado à própria origem e uma Permissions-Policy que desliga localização, microfone e câmera. Mas Referrer-Policy: unsafe-url envia a URL completa, query incluída, a todo site linkado.
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o rastreamento começa no carregamento e nenhum banner pergunta primeiro.
 
-A lição para toda equipe: Use strict-origin-when-cross-origin. Aí outros sites veem só seu domínio, nunca caminhos ou termos de busca.
+Leve isto adiante: Mantenha todas as tags até o consentimento ou defina os padrões do Google Consent Mode v2 como negado antes de qualquer tag ser carregada. Bloqueie incorporações de terceiros até que o visitante concorde.
 
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idrd
+Uma análise automatizada de páginas públicas em 1 Jan 2027, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-underwatertour-net
 
-#WebSecurity #Privacy #Sports #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" length="243609" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" medium="image" type="image/jpeg"/>
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #JavaScript #OpenSource #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" length="238165" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>A raiz https do Idartes redireciona para http.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/84-idartes-pt.html</link>
-      <guid isPermaLink="false">runs-100/84-idartes-pt</guid>
+      <title>unefa.edu.do: 41. Comece aqui: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2027-01-01/03-u-unefa-edu-do-pt.html</link>
+      <guid isPermaLink="false">auto-2027-01-01/03-u-unefa-edu-do-pt</guid>
       <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
-      <category>Local</category>
-      <description>nosniff, framing limitado à própria origem, uma descrição clara e um sitemap. Mas https://www.idartes.gov.co/ envia um 301 para http://www.idartes.gov.co/es, e o canonical também indica o endereço http.
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 20 controles de formulário não têm rótulo.
 
-A lição para toda equipe: Faça todo redirecionamento e canonical usar https. Procure http:// na configuração do servidor e nos templates.
+Aplique isto: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
 
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idartes
+Uma análise automatizada de páginas públicas em 1 Jan 2027, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-unefa-edu-do
 
-#WebSecurity #HTTPS #Arts #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" length="243818" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" medium="image" type="image/jpeg"/>
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" length="208202" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Marcou 60 de 100. A lacuna: frames.</title>
@@ -685,42 +689,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>A home da Salud Capital tem três canonicals.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital-pt.html</link>
-      <guid isPermaLink="false">runs-100/81-saludcapital-pt</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, uma Referrer-Policy rígida, uma content security policy e uma descrição clara. Mas a home traz três tags canonical com duas URLs diferentes, então os buscadores podem ignorar todas.
-
-A lição para toda equipe: Emita exatamente um canonical por página. Procure cópias no template, no CMS e nos plugins de SEO.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=saludcapital
-
-#SEO #Canonical #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" length="249796" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>O HSTS do Metro de Bogotá dura 17 minutos.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/82-metrobogota-pt.html</link>
-      <guid isPermaLink="false">runs-100/82-metrobogota-pt</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Local</category>
-      <description>nosniff, GA4, idioma declarado e um sitemap que funciona. Mas o Strict-Transport-Security define max-age=1000, cerca de 17 minutos, então os navegadores esquecem a regra só-https quase assim que a aprendem.
-
-A lição para toda equipe: Defina o max-age do HSTS em pelo menos um ano (31536000) quando o https funcionar em tudo.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=metrobogota
-
-#WebSecurity #HSTS #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" length="245209" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bruxellesplombiers.be: 59. A lacuna: Acesso de crawlers de IA.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/56-u-bruxellesplombiers-be-pt.html</link>
       <guid isPermaLink="false">auto-2026-11-22/56-u-bruxellesplombiers-be-pt</guid>
@@ -981,22 +949,64 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-29/feed/07-u-tecnico-electricista-caracas-org.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>A Educación Bogotá não tem robots.txt.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/79-educacionbogota-pt.html</link>
-      <guid isPermaLink="false">runs-100/79-educacionbogota-pt</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <title>aktionis.ch: 65. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/41-u-aktionis-ch-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/41-u-aktionis-ch-pt</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
-      <category>Local</category>
-      <description>HSTS de um ano, nosniff, framing limitado à própria origem, um canonical e um /sitemap.xml que funciona. Mas /robots.txt retorna 404, então os crawlers nunca ficam sabendo onde está esse sitemap.
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 98 controles de formulário não têm rótulo.
 
-A lição para toda equipe: Sirva um robots.txt com uma linha Sitemap:. Duas linhas de texto apontam todo crawler para o seu mapa.
+A lição para toda equipe: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
 
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=educacionbogota
+Uma análise automatizada de páginas públicas em 18 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-aktionis-ch
 
-#SEO #RobotsTxt #Education #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" length="235284" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/79-educacionbogota.jpg" medium="image" type="image/jpeg"/>
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/41-u-aktionis-ch.jpg" length="235760" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/41-u-aktionis-ch.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ancanaliving.com: 55. A lacuna: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/40-u-ancanaliving-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/40-u-ancanaliving-com-pt</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
+
+Lição: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
+
+Uma análise automatizada de páginas públicas em 19 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-ancanaliving-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/40-u-ancanaliving-com.jpg" length="230768" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/40-u-ancanaliving-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bowlanedental.com: 68. A lacuna: JSON-LD.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/37-u-bowlanedental-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/37-u-bowlanedental-com-pt</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 3 blocos JSON-LD não fazem parse.
+
+Aplique isto: Valide cada bloco JSON-LD após cada release. Uma vírgula perdida esconde tudo isso.
+
+Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-bowlanedental-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SoftwareTesting #Perplexity #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/37-u-bowlanedental-com.jpg" length="235890" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/37-u-bowlanedental-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

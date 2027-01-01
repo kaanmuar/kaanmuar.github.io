@@ -1545,6 +1545,10 @@
   "text": "Erste Lösung: defekte Links.",
   "machine": true
  },
+ "First fix: button names.": {
+  "text": "Erster Fix: Schaltflächennamen.",
+  "machine": true
+ },
  "First fix: campaign tags.": {
   "text": "Erste Lösung: Kampagnen-Tags.",
   "machine": true
@@ -2343,6 +2347,10 @@
   "text": "Eine automatisierte Analyse öffentlicher Seiten am ⟦1⟧ Dezember ⟦2⟧, angefordert durch QA-lab URL Review.",
   "machine": true
  },
+ "One automated analysis of public pages on ⟦1⟧ Jan ⟦2⟧, requested through QA-lab URL Review.": {
+  "text": "Eine automatisierte Analyse öffentlicher Seiten am ⟦1⟧ Jan. ⟦2⟧, angefordert durch QA-lab URL Review.",
+  "machine": true
+ },
  "One automated analysis of public pages on ⟦1⟧ Nov ⟦2⟧, one of the most visited sites in its country, from QA-lab URL Review's country sweep.": {
   "text": "Eine automatisierte Analyse öffentlicher Seiten am ⟦1⟧ November ⟦2⟧, einer der meistbesuchten Websites in ihrem Land, aus der Ländersuche von QA-lab URL Review.",
   "machine": true
@@ -2929,6 +2937,10 @@
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. ⟦7⟧, ⟦8⟧ Seiten analysiert, ⟦9⟧ Dez. ⟦10⟧.",
   "machine": true
  },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Jan ⟦10⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. ⟦7⟧, ⟦8⟧ Seiten analysiert, ⟦9⟧ Jan. ⟦10⟧.",
+  "machine": true
+ },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Nov ⟦10⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. ⟦7⟧, ⟦8⟧ Seiten analysiert, ⟦9⟧ Nov. ⟦10⟧.",
   "machine": true
@@ -3198,6 +3210,10 @@
  },
  "Start with the largest image on the first screen: size it, compress…": {
   "text": "Beginnen Sie mit dem größten Bild auf dem ersten Bildschirm: Größe anpassen, komprimieren ...",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size…": {
+  "text": "Beginnen Sie mit dem größten Bild auf dem ersten Bildschirm: Größe…",
   "machine": true
  },
  "Start with the server: cache the HTML.": "Beginnen Sie beim Server: Cachen Sie das HTML.",
@@ -3822,6 +3838,10 @@
   "text": "Was verrutscht ist: Pinch-Zoom.",
   "machine": true
  },
+ "What slipped: real-user speed.": {
+  "text": "Was verrutscht ist: Real-User-Geschwindigkeit.",
+  "machine": true
+ },
  "What slipped: schema fields.": {
   "text": "Was verrutscht ist: Schemafelder.",
   "machine": true
@@ -3954,6 +3974,10 @@
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not…": {
   "text": "Schreiben Sie eine Beschreibung mit etwa ⟦1⟧ Zeichen für jede Schlüsselseite, sodass Sie den Ausschnitt auswählen, nicht ...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet…": {
+  "text": "Schreiben Sie eine Beschreibung von etwa ⟦1⟧ Zeichen für jede Schlüsselseite, damit Sie den Snippet auswählen …",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {

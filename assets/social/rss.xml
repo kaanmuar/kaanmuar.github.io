@@ -309,40 +309,44 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>IDRD's Referrer-Policy is unsafe-url.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/83-idrd.html</link>
-      <guid isPermaLink="false">runs-100/83-idrd</guid>
+      <title>underwatertour.net: 78. First fix: measurement.</title>
+      <link>https://carlosandmunoz.com/social/auto-2027-01-01/02-u-underwatertour-net.html</link>
+      <guid isPermaLink="false">auto-2027-01-01/02-u-underwatertour-net</guid>
       <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
       <category>Site review</category>
-      <category>Local</category>
-      <description>One-year HSTS, nosniff, framing limited to its origin, and a Permissions-Policy that turns off location, mic, and camera. But Referrer-Policy: unsafe-url sends the full URL, query included, to every site linked.
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.
 
-The lesson for every team: Use strict-origin-when-cross-origin. Other sites then see only your domain, never paths or search terms.
+Carry this forward: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
 
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idrd
+One automated analysis of public pages on 1 Jan 2027, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-underwatertour-net
 
-#WebSecurity #Privacy #Sports #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" length="243609" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" medium="image" type="image/jpeg"/>
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #JavaScript #OpenSource #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" length="238165" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/02-u-underwatertour-net.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Idartes' https root redirects to http.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/84-idartes.html</link>
-      <guid isPermaLink="false">runs-100/84-idartes</guid>
+      <title>unefa.edu.do: 41. Start here: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2027-01-01/03-u-unefa-edu-do.html</link>
+      <guid isPermaLink="false">auto-2027-01-01/03-u-unefa-edu-do</guid>
       <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
       <category>Site review</category>
-      <category>Local</category>
-      <description>nosniff, framing limited to its origin, a clear description, and a sitemap. But https://www.idartes.gov.co/ sends a 301 to http://www.idartes.gov.co/es, and the canonical also names the http address.
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.
 
-The lesson for every team: Make every redirect and canonical use https. Search for http:// in your server config and templates.
+Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idartes
+One automated analysis of public pages on 1 Jan 2027, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-unefa-edu-do
 
-#WebSecurity #HTTPS #Arts #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" length="243818" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" medium="image" type="image/jpeg"/>
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" length="208202" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/03-u-unefa-edu-do.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Scored 60 of 100. The gap: framing.</title>
@@ -825,42 +829,6 @@ https://github.com/advisories/GHSA-86xc-wrr9-xmmq</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
-      <title>Salud Capital's home has three canonicals.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/81-saludcapital.html</link>
-      <guid isPermaLink="false">runs-100/81-saludcapital</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>HSTS, nosniff, a strict Referrer-Policy, a content security policy, and a clear description. But the home page carries three canonical tags naming two different URLs, so search engines may ignore them all.
-
-The lesson for every team: Emit exactly one canonical per page. Check the template, CMS, and SEO plugins for copies.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=saludcapital
-
-#SEO #Canonical #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" length="249796" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/81-saludcapital.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Metro de Bogotá's HSTS lasts 17 minutes.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/82-metrobogota.html</link>
-      <guid isPermaLink="false">runs-100/82-metrobogota</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Local</category>
-      <description>nosniff, GA4, a declared language, and a working sitemap. But Strict-Transport-Security sets max-age=1000, about 17 minutes, so browsers forget the https-only rule almost as soon as they learn it.
-
-The lesson for every team: Set HSTS max-age to at least one year (31536000) once https works everywhere.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=metrobogota
-
-#WebSecurity #HSTS #Mobility #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" length="245209" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/82-metrobogota.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bruxellesplombiers.be: 59. The gap: AI crawler access.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/56-u-bruxellesplombiers-be.html</link>
       <guid isPermaLink="false">auto-2026-11-22/56-u-bruxellesplombiers-be</guid>
@@ -939,6 +907,46 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #Automation #QA #ARIA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/09-u-smartsheet-com.jpg" length="195219" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/09-u-smartsheet-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 70 of 100. What slipped: schema fields.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 structured data items miss a property Google expects.
+
+The lesson for every team: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+
+One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-cabinet-dentaire-madeleine-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #DevOps #SEO #QA #GEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/11-u-cabinet-dentaire-madeleine-com.jpg" length="198799" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/11-u-cabinet-dentaire-madeleine-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>speechgen.io: 52. First fix: campaign tags.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-27/07-u-speechgen-io.html</link>
+      <guid isPermaLink="false">auto-2026-12-27/07-u-speechgen-io</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But redirects strip campaign parameters.
+
+Lesson: Keep the query string on every redirect, so campaign tags reach the landing page.
+
+One automated analysis of public pages on 27 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-speechgen-io
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #DevOps #QA #Measurement #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/07-u-speechgen-io.jpg" length="191486" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/07-u-speechgen-io.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
