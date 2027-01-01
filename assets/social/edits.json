@@ -10022,6 +10022,28 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-162252-ws-dos-via-uncaught-typeerror-when-parsing-w",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "CVE-2026-162252: ws: DoS via uncaught TypeError when parsing WebSocket frames",
+   "text": "### Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. ### Proof of concept ```js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on('connection', function (ws) { ws.on('error'…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/sglang-unauthenticated-model-weight-exfiltration-and-tamperi",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
+   "text": "### Summary SGLang's weight-transfer endpoints let an HTTP caller do two things: - enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it; - push weights into the served model. Before 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP port…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -10297,6 +10319,7 @@
   "4c7ea3c67786": "approved",
   "4c8921008a9d": "approved",
   "4cbe195c6738": "approved",
+  "4cce4d8872ea": "approved",
   "4d00409c33c8": "approved",
   "4d06094ad60f": "approved",
   "4d5d3a7294b8": "approved",
@@ -10362,6 +10385,7 @@
   "5d014c31947f": "approved",
   "5d4a555a0028": "approved",
   "5e27a1c37403": "approved",
+  "5e388e09db2e": "approved",
   "5e81af2a3039": "approved",
   "5ea51ef0d412": "approved",
   "5eee13b631e5": "approved",

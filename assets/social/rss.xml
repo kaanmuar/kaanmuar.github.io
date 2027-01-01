@@ -323,6 +323,20 @@ https://github.com/advisories/GHSA-2mvf-44v5-7m6v</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-162252: ws: DoS via uncaught TypeError when parsing WebSocket frames</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-162252-ws-dos-via-uncaught-typeerror-when-parsing-w.html</link>
+      <guid isPermaLink="false">pick/cve-2026-162252-ws-dos-via-uncaught-typeerror-when-parsing-w</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. ### Proof of concept ```js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on('connection', function (ws) { ws.on('error'…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-w7p6-25gg-jppr</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162253: ws: Memory exhaustion DoS via retained backing buffers</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin.html</link>
       <guid isPermaLink="false">pick/cve-2026-162253-ws-memory-exhaustion-dos-via-retained-backin</guid>
@@ -334,6 +348,20 @@ https://github.com/advisories/GHSA-2mvf-44v5-7m6v</description>
 Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-rx28-c24h-x234</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)</title>
+      <link>https://carlosandmunoz.com/social/pick/sglang-unauthenticated-model-weight-exfiltration-and-tamperi.html</link>
+      <guid isPermaLink="false">pick/sglang-unauthenticated-model-weight-exfiltration-and-tamperi</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary SGLang's weight-transfer endpoints let an HTTP caller do two things: - enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it; - push weights into the served model. Before 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP port…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-cpqq-22v3-2wfm</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
@@ -879,34 +907,6 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-4v6q-hvv7-49h9</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-162796: Puma: pumactl does not verify the TLS identity of SSL control servers</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-162796-puma-pumactl-does-not-verify-the-tls-identit.html</link>
-      <guid isPermaLink="false">pick/cve-2026-162796-puma-pumactl-does-not-verify-the-tls-identit</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact An attacker on the network path between `pumactl` and a Puma control server reached over `ssl://` can steal the control token and use it to stop, restart, or inspect Puma. `pumactl` support for `ssl://` control URLs was added in v4.3.0 ([#2052](https://github.com/puma/puma/pull/2052)). When `pumactl` connects to an `ssl://` control URL, it accepts any TLS certificate. It should check…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-31. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-86xc-wrr9-xmmq</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>RUM: a Basicrum review of the Web Performance Calendar</title>
-      <link>https://carlosandmunoz.com/social/pick/rum-a-basicrum-review-of-the-web-performance-calendar.html</link>
-      <guid isPermaLink="false">pick/rum-a-basicrum-review-of-the-web-performance-calendar</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>In 2022, we connected Basicrum to the Web Performance Calendar, and we shared a few findings with the community in this blog post — https://calendar.perfplanet.com/2022/web-performance-calendar-meets-rum/ In this article, I would like to share a bit more about the latest iteration of Basicrum, what trends we see in the RUM data of the Web Performance Calendar […]
-
-Via Web Performance Calendar, by Tsvetan Stoychev, 2026-12-31.
-
-https://calendar.perfplanet.com/2026/rum-a-basicrum-review-of-the-web-performance-calendar/</description>
-      <media:content url="https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png" medium="image"/>
     </item>
   </channel>
 </rss>

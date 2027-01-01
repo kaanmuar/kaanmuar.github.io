@@ -8026,6 +8026,19 @@
    ],
    "at": "2026-11-09"
   },
+  "donalbarbershop.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +32 495 44 00 66 (legal/contact page)",
+    "Google Maps link in BE (legal/contact page)",
+    "address names BE (legal/contact page)",
+    "written in fr, spoken in BE"
+   ],
+   "at": "2027-01-01"
+  },
   "dopals.com": {
    "country": "HN",
    "scope": "country",
@@ -9247,6 +9260,19 @@
     "written in es, spoken in DO"
    ],
    "at": "2026-11-09"
+  },
+  "elokilenergie.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "KBO/BCE printed (legal/contact page)",
+    "phone +32499476234",
+    "phone +32499476234 (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "elplomerosantiago.com": {
    "country": "DO",
@@ -14985,6 +15011,32 @@
     "RDAP registrant in DE"
    ],
    "at": "2026-11-09"
+  },
+  "kinechatelain.com": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    "phone +32471051353",
+    "phone +32471051353 (legal/contact page)",
+    "address names BE"
+   ],
+   "at": "2027-01-01"
+  },
+  "kinesitherapie.brussels": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BE",
+    ".brussels is a city or region ending",
+    "KBO/BCE printed",
+    "KBO/BCE printed (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "kingsviewdentaltoronto.com": {
    "country": "CA",
@@ -22239,6 +22291,18 @@
     "locale es-AR"
    ],
    "at": "2026-11-09"
+  },
+  "rainbowhouse.brussels": {
+   "country": "BE",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    ".brussels is a city or region ending",
+    "address names BE",
+    "address names BE (legal/contact page)"
+   ],
+   "at": "2027-01-01"
   },
   "rainbowinternationalschoolasmara.com": {
    "country": "ER",
