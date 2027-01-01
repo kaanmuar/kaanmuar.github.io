@@ -47701,15 +47701,15 @@
  "retry": {
   "auto-2026-12-30": {
    "since": "2026-12-30T01:29:19.344Z",
-   "error": "Buffer's 30d limit is spent; it frees up in 19 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
+   "error": "Buffer's 30d limit is spent; it frees up in 18 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
   },
   "auto-2026-12-31": {
    "since": "2026-12-31T02:01:07.793Z",
-   "error": "Buffer's 30d limit is spent; it frees up in 19 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
+   "error": "Buffer's 30d limit is spent; it frees up in 18 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
   },
   "auto-2027-01-01": {
    "since": "2027-01-01T01:27:59.034Z",
-   "error": "Buffer's 30d limit is spent; it frees up in 19 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
+   "error": "Buffer's 30d limit is spent; it frees up in 18 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
   }
  }
 }
