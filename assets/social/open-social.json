@@ -4395,10 +4395,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2027-01-01T13:03:38.193Z",
+    "at": "2027-01-01T14:22:17.504Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-56-u-bruxellesplombiers-be.jpg yet",
-    "checked": "2027-01-01T13:03:38.765Z"
+    "checked": "2027-01-01T14:22:17.878Z"
    },
    {
     "channel": "instagram",
@@ -4423,10 +4423,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2027-01-01T13:03:39.319Z",
+    "at": "2027-01-01T14:22:18.192Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-62-u-buenosairesinmob-com-ar.jpg yet",
-    "checked": "2027-01-01T13:03:39.849Z"
+    "checked": "2027-01-01T14:22:18.530Z"
    },
    {
     "channel": "instagram",
@@ -12974,6 +12974,17 @@
     "checked": "2027-01-01T04:17:02.053Z"
    }
   ],
+  "auto-2026-12-31/01-u-twinsfun-com": [
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18070716341540037",
+    "at": "2027-01-01T14:21:24.173Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DhqAYBjCkF1",
+    "checked": "2027-01-01T14:22:16.381Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "bluesky",
@@ -17070,10 +17081,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2027-01-01T13:03:37.546Z",
+    "at": "2027-01-01T14:22:17.189Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-72-rappi.jpg yet",
-    "checked": "2027-01-01T13:03:38.193Z"
+    "checked": "2027-01-01T14:22:17.504Z"
    },
    {
     "channel": "instagram",
@@ -17098,10 +17109,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2027-01-01T13:03:38.765Z",
+    "at": "2027-01-01T14:22:17.878Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-73-rtvc.jpg yet",
-    "checked": "2027-01-01T13:03:39.319Z"
+    "checked": "2027-01-01T14:22:18.192Z"
    },
    {
     "channel": "instagram",

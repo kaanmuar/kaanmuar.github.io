@@ -4505,6 +4505,17 @@
     "checked": "2026-12-31T23:57:17.190Z"
    }
   ],
+  "auto-2026-12-31/01-u-twinsfun-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "700",
+    "at": "2027-01-01T14:22:19.329Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/700",
+    "checked": "2027-01-01T14:22:23.349Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
