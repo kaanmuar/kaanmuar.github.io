@@ -349,6 +349,42 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2027-01-01/feed/10-u-unl-edu-ar.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>O Visit Bogotá responde devagar aos toques.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/85-visitbogota-pt.html</link>
+      <guid isPermaLink="false">runs-100/85-visitbogota-pt</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>HSTS marcado para preload, nosniff, uma content security policy, um canonical e uma descrição clara. Mas visitantes reais do Chrome esperam 436 ms no percentil 75 para a página responder a um toque ou clique.
+
+A lição para toda equipe: Encontre tarefas longas no painel Performance e divida-as. Mantenha o INP abaixo de 200 ms.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=visitbogota
+
+#WebPerformance #INP #Tourism #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/85-visitbogota.jpg" length="239959" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/85-visitbogota.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>A BibloRed responde a http simples com um 200.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/86-biblored-pt.html</link>
+      <guid isPermaLink="false">runs-100/86-biblored-pt</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>HSTS de dois anos marcado para preload, nosniff, framing limitado à própria origem e um canonical. Mas http://www.biblored.gov.co/ serve a página com um 200 em vez de redirecionar, e os navegadores ignoram HSTS enviado por http.
+
+A lição para toda equipe: Redirecione toda requisição http para https com um 301. O HSTS só vale quando chega por https.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=biblored
+
+#WebSecurity #HTTPS #Libraries #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/86-biblored.jpg" length="245475" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/86-biblored.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Marcou 68 de 100. A lacuna: Funções ARIA.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/44-u-aireacondicionadospanama-com-pt.html</link>
       <guid isPermaLink="false">auto-2026-11-18/44-u-aireacondicionadospanama-com-pt</guid>
@@ -649,6 +685,42 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>A Referrer-Policy do IDRD é unsafe-url.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/83-idrd-pt.html</link>
+      <guid isPermaLink="false">runs-100/83-idrd-pt</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>HSTS de um ano, nosniff, framing limitado à própria origem e uma Permissions-Policy que desliga localização, microfone e câmera. Mas Referrer-Policy: unsafe-url envia a URL completa, query incluída, a todo site linkado.
+
+A lição para toda equipe: Use strict-origin-when-cross-origin. Aí outros sites veem só seu domínio, nunca caminhos ou termos de busca.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idrd
+
+#WebSecurity #Privacy #Sports #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" length="243609" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/83-idrd.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>A raiz https do Idartes redireciona para http.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/84-idartes-pt.html</link>
+      <guid isPermaLink="false">runs-100/84-idartes-pt</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Local</category>
+      <description>nosniff, framing limitado à própria origem, uma descrição clara e um sitemap. Mas https://www.idartes.gov.co/ envia um 301 para http://www.idartes.gov.co/es, e o canonical também indica o endereço http.
+
+A lição para toda equipe: Faça todo redirecionamento e canonical usar https. Procure http:// na configuração do servidor e nos templates.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=idartes
+
+#WebSecurity #HTTPS #Arts #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" length="243818" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/84-idartes.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Marcou 60 de 100. A lacuna: frames.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/43-u-aireacondicionadomaese-com-pt.html</link>
       <guid isPermaLink="false">auto-2026-11-18/43-u-aireacondicionadomaese-com-pt</guid>
@@ -927,86 +999,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Programming #WebAssembly #QA #WebDev #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-todoscomemos-com.jpg" length="251121" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/02-u-todoscomemos-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>toedolio5.gr: 43. Comece aqui: rótulos de formulário.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-30/03-u-toedolio5-gr-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-30/03-u-toedolio5-gr-pt</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 20 controles de formulário não têm rótulo.
-
-O que mudar: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
-
-Uma análise automatizada de páginas públicas em 30 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-toedolio5-gr
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-toedolio5-gr.jpg" length="192554" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/03-u-toedolio5-gr.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>tophaandbold.dk: 51. Primeira correção: pitada de zoom.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-30/06-u-tophaandbold-dk-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-30/06-u-tophaandbold-dk-pt</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas a janela de visualização impede que as pessoas apliquem zoom.
-
-O que mudar: Remova a escala máxima e o usuário escalável=no da tag da janela de visualização. As pessoas precisam aumentar o zoom.
-
-Uma análise automatizada de páginas públicas em 30 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-tophaandbold-dk
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #WebAssembly #QA #Zoom #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tophaandbold-dk.jpg" length="244881" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/06-u-tophaandbold-dk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>koora36.com: 60. A lacuna: consentimento.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-30/12-u-koora36-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-30/12-u-koora36-com-pt</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as tags de rastreamento são carregadas sem nenhuma ferramenta de consentimento na página.
-
-Leve isto adiante: Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para que as tags aguardem.
-
-Uma análise automatizada de páginas públicas em 30 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-koora36-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Privacy #DevOps #QA #GA4 #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg" length="200352" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-30/feed/12-u-koora36-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bruxellesplombiers.be: 59. A lacuna: Acesso de crawlers de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/56-u-bruxellesplombiers-be-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/56-u-bruxellesplombiers-be-pt</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de treinamento de modelos são bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
-
-Leve isto adiante: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
-
-Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bruxellesplombiers-be
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/56-u-bruxellesplombiers-be.jpg" length="242346" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/56-u-bruxellesplombiers-be.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
