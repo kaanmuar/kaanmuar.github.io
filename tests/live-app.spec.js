@@ -49,7 +49,7 @@ test.describe('Live reports app page', () => {
 		const errors = watch(page);
 		await page.setViewportSize({ width: 390, height: 760 });
 		await page.goto('/live.html');
-		await expect(page.locator('#live-reports .live-card:not([hidden])').first()).toBeVisible();
+		await expect(page.locator('#live-reports .live-card.is-active')).toBeVisible();
 		await expect(page.locator('html')).toHaveAttribute('data-live-host', 'web');
 		await expect(page.locator('.live-filters')).toBeHidden();
 		await page.locator('[data-lapp-filters] > summary').click();
