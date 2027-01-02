@@ -1326,8 +1326,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122123499315532027",
     "at": "2027-01-01T23:56:54.000Z",
-    "result": "queued",
-    "checked": "2027-01-01T23:37:19.071Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1891072738759014/",
+    "checked": "2027-01-02T01:14:26.497Z"
    }
   ],
   "auto-2026-11-19/01-u-almazangourmet-cl": [
@@ -9908,6 +9909,126 @@
     "checked": "2027-01-01T23:37:29.767Z"
    }
   ],
+  "auto-2027-01-02/01-u-vattenfall-nl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1736552314494716",
+    "at": "2027-01-03T20:36:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:14:35.898Z"
+   }
+  ],
+  "auto-2027-01-02/02-u-vazoux-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "5644982775727660",
+    "at": "2027-01-02T22:22:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:14:44.671Z"
+   }
+  ],
+  "auto-2027-01-02/03-u-vca-lv": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2341805469936570",
+    "at": "2027-01-02T23:44:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:14:53.463Z"
+   }
+  ],
+  "auto-2027-01-02/04-u-vdl-np-downloader-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "974102609002273",
+    "at": "2027-01-03T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:02.515Z"
+   }
+  ],
+  "auto-2027-01-02/05-u-velascoabogadosycia-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2395957611246863",
+    "at": "2027-01-03T17:49:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:11.512Z"
+   }
+  ],
+  "auto-2027-01-02/06-u-vendosuauto-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1483064217270127",
+    "at": "2027-01-04T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:19.559Z"
+   }
+  ],
+  "auto-2027-01-02/07-u-veniracristo-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1164750629800823",
+    "at": "2027-01-04T19:12:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:27.447Z"
+   }
+  ],
+  "auto-2027-01-02/08-u-ventaselectronicas-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1726801968884036",
+    "at": "2027-01-05T19:24:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:36.661Z"
+   }
+  ],
+  "auto-2027-01-02/09-u-veranvior-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1768967191601898",
+    "at": "2027-01-05T20:48:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:45.444Z"
+   }
+  ],
+  "auto-2027-01-02/10-u-verychat-io": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1739353081169700",
+    "at": "2027-01-06T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:15:53.774Z"
+   }
+  ],
+  "auto-2027-01-02/11-u-verywellhealth-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3081261632213728",
+    "at": "2027-01-06T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:16:02.238Z"
+   }
+  ],
+  "auto-2027-01-02/12-u-vesturkirkjan-fo": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2663821157454126",
+    "at": "2027-01-07T21:40:00.000Z",
+    "result": "queued",
+    "checked": "2027-01-02T01:16:10.327Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -11108,8 +11229,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122123499555532027",
     "at": "2027-01-02T00:57:14.000Z",
-    "result": "queued",
-    "checked": "2027-01-01T23:37:29.771Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1876957256977950/",
+    "checked": "2027-01-02T01:14:26.497Z"
    }
   ],
   "runs-100/25-githubdocs": [
