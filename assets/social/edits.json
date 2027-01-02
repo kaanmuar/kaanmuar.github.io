@@ -10077,6 +10077,28 @@
    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2l48ulovhdd2djgcocc6.png",
    "youtube": "",
    "cat": "GEO"
+  },
+  {
+   "id": "pick/5-seo-highlights-5-lowlights-to-remember-from-2026-via-sejou",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "5 SEO Highlights & 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern",
+   "text": "From AI citations for instruction manuals to a steakhouse in a rank tracker, here are our five SEO highlights and five lowlights of 2026. The post 5 SEO Highlights & 5 Lowlights To Remember From 2026 appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Matt G. Southern, 2027-01-01.",
+   "url": "https://www.searchenginejournal.com/seo-highlights-and-lowlights-2026/602276/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-highlights-lowlights-2026.jpg",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/what-7-ai-search-engines-actually-cite-empirical-logs-from-t",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "What 7 AI Search Engines Actually Cite: Empirical Logs From Testing an Indie Web Project and a Common Developer Name",
+   "text": "If you search for advice on \"GEO\" (Generative Engine Optimization) right now, most posts read like...\n\nVia DEV, by Bryce Yu, 2026-12-28.",
+   "url": "https://dev.to/humanpatch/what-7-ai-search-engines-actually-cite-empirical-logs-from-testing-an-indie-web-project-and-a-230b",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6lx58x1hfrvn8dkm5uqy.png",
+   "youtube": "",
+   "cat": "GEO"
   }
  ],
  "decisions": {
@@ -10203,6 +10225,7 @@
   "1f144fdf51bd": "approved",
   "1f70056dfa4a": "approved",
   "200cd6cbf1ed": "approved",
+  "2024e0088447": "approved",
   "20465c21b564": "approved",
   "2147f80bb3bb": "approved",
   "215d556b748b": "approved",
@@ -10488,6 +10511,7 @@
   "6f77a73c5b05": "approved",
   "6f81b1c238c2": "approved",
   "6fc3e3866da9": "approved",
+  "6fd5575ac76b": "approved",
   "7008924f7a98": "approved",
   "71150986d04d": "approved",
   "71b61d9e4a6e": "approved",

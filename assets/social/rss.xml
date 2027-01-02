@@ -725,6 +725,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>5 SEO Highlights &amp; 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/5-seo-highlights-5-lowlights-to-remember-from-2026-via-sejou.html</link>
+      <guid isPermaLink="false">pick/5-seo-highlights-5-lowlights-to-remember-from-2026-via-sejou</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>From AI citations for instruction manuals to a steakhouse in a rank tracker, here are our five SEO highlights and five lowlights of 2026. The post 5 SEO Highlights &amp; 5 Lowlights To Remember From 2026 appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2027-01-01.
+
+https://www.searchenginejournal.com/seo-highlights-and-lowlights-2026/602276/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-highlights-lowlights-2026.jpg" medium="image"/>
+    </item>
+    <item>
       <title>Codex Desktop sends raw Git diffs to analytics with analytics disabled</title>
       <link>https://carlosandmunoz.com/social/pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic.html</link>
       <guid isPermaLink="false">pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic</guid>
@@ -805,6 +819,20 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-cpqq-22v3-2wfm</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>What 7 AI Search Engines Actually Cite: Empirical Logs From Testing an Indie Web Project and a Common Developer Name</title>
+      <link>https://carlosandmunoz.com/social/pick/what-7-ai-search-engines-actually-cite-empirical-logs-from-t.html</link>
+      <guid isPermaLink="false">pick/what-7-ai-search-engines-actually-cite-empirical-logs-from-t</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>If you search for advice on &quot;GEO&quot; (Generative Engine Optimization) right now, most posts read like...
+
+Via DEV, by Bryce Yu, 2026-12-28.
+
+https://dev.to/humanpatch/what-7-ai-search-engines-actually-cite-empirical-logs-from-testing-an-indie-web-project-and-a-230b</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6lx58x1hfrvn8dkm5uqy.png" medium="image"/>
     </item>
     <item>
       <title>What's New in the Cloudinary Product Gallery v2, and a First Look at the 2.1 Accessibility Beta</title>
@@ -915,46 +943,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/41-u-audentes-ee.jpg" length="237243" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/41-u-audentes-ee.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>benditoscabellos.com: 60. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/40-u-benditoscabellos-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/40-u-benditoscabellos-com</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Lesson: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-benditoscabellos-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/40-u-benditoscabellos-com.jpg" length="244035" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/40-u-benditoscabellos-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bra.gov.bb: 63. The gap: button names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/39-u-bra-gov-bb.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/39-u-bra-gov-bb</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
-
-Carry this forward: Give every button text or an aria-label, so a screen reader can announce it.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-bra-gov-bb
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/39-u-bra-gov-bb.jpg" length="232023" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/39-u-bra-gov-bb.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

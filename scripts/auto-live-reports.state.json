@@ -1,5 +1,5 @@
 {
- "since": "2027-01-02T00:21:07.156Z",
+ "since": "2027-01-02T11:01:04.459Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1278,14 +1278,30 @@
   "veranvior.cl": "2027-01-02",
   "verychat.io": "2027-01-02",
   "verywellhealth.com": "2027-01-02",
-  "vesturkirkjan.fo": "2027-01-02"
+  "vesturkirkjan.fo": "2027-01-02",
+  "vidaxl.lv": "2027-01-02",
+  "vidikids.com": "2027-01-02",
+  "vienna-bio-dent.at": "2027-01-02",
+  "vigaire.com": "2027-01-02",
+  "vini.pf": "2027-01-02",
+  "vikendovepeceni.cz": "2027-01-02",
+  "villegasresto.com.ar": "2027-01-02",
+  "vincoed.com": "2027-01-02",
+  "vinmec.com": "2027-01-02",
+  "vipgameshub.com": "2027-01-02",
+  "viralesenred.com": "2027-01-02",
+  "virelectrical.ie": "2027-01-02"
  },
  "recent": [
-  "seo-schema-props",
-  "geo-crawlers",
-  "seo-canonical-away",
-  "ax-button-name",
-  "a11y-labels"
+  "a11y-labels",
+  "seo-description-missing",
+  "seo-broken-links",
+  "an-duplicate",
+  "geo-crawlers"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2027-01-02",
+  "count": 12,
+  "at": "2027-01-02T11:07:02.636Z"
+ }
 }

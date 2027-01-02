@@ -1095,6 +1095,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/5-seo-highlights-5-lowlights-to-remember-from-2026-via-sejou.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-highlights-lowlights-2026.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic.html</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://opengraph.githubassets.com/67d2c76710c6f6160a282cd55db52997f488edb89b2abcc9e43e325be8b79c3c/openai/codex/issues/71902</image:loc></image:image>
@@ -1123,6 +1128,11 @@
     <loc>https://carlosandmunoz.com/social/pick/sglang-unauthenticated-model-weight-exfiltration-and-tamperi.html</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/what-7-ai-search-engines-actually-cite-empirical-logs-from-t.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6lx58x1hfrvn8dkm5uqy.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/what-s-new-in-the-cloudinary-product-gallery-v2-and-a-first-.html</loc>

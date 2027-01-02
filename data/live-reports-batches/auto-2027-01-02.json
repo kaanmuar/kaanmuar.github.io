@@ -1,50 +1,15 @@
 {
  "batch": "auto-2027-01-02",
- "at": "2027-01-02T00:22:44.418Z",
+ "at": "2027-01-02T11:07:02.507Z",
  "posts": [
   {
-   "id": "u-vattenfall-nl",
-   "host": "vattenfall.nl",
+   "id": "u-vidaxl-lv",
+   "host": "vidaxl.lv",
    "title": [
-    "vattenfall.nl: {overall}.",
-    "*The gap: speed.*"
+    "vidaxl.lv: {overall}.",
+    "*Start here: AI crawler access.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But lighthouse scores performance 21/100 on mobile.",
-   "action": "Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.",
-   "tags": [
-    "WebPerformance",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:01:24.710Z",
-   "pages": 20,
-   "overall": 66,
-   "areas": {
-    "SEO": 75,
-    "GEO": 85,
-    "Analytics": 86,
-    "Security": 61,
-    "Accessibility": 37,
-    "Performance": 55
-   },
-   "fixLines": [
-    "// PF-01: www.vattenfall.nl arrives inside an…",
-    "expect(res.status()).toBeLessThan(400);",
-    "expect(Date.now() - started).toBeLessThan(800);",
-    "expect(body.length).toBeLessThan(1500000);"
-   ],
-   "caseId": "PF-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-vazoux-com",
-   "host": "vazoux.com",
-   "title": [
-    "vazoux.com: {overall}.",
-    "*The gap: AI crawler access.*"
-   ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.",
+   "body": "Every page has a title, and the start page reads well without JavaScript. But 1 AI answer or search crawler is blocked.",
    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
    "tags": [
     "GEO",
@@ -52,15 +17,15 @@
     "RobotsTxt"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:01:56.600Z",
+   "fetchedAt": "2027-01-02T00:23:00.011Z",
    "pages": 20,
-   "overall": 43,
+   "overall": 39,
    "areas": {
-    "SEO": 75,
+    "SEO": 48,
     "GEO": 47,
-    "Analytics": 36,
-    "Security": 0,
-    "Accessibility": 55,
+    "Analytics": 71,
+    "Security": 24,
+    "Accessibility": 0,
     "Performance": 53
    },
    "fixLines": [
@@ -71,176 +36,114 @@
    "status": "pending"
   },
   {
-   "id": "u-vca-lv",
-   "host": "vca.lv",
+   "id": "u-vidikids-com",
+   "host": "vidikids.com",
    "title": [
-    "vca.lv: {overall}.",
-    "*What slipped: button names.*"
+    "vidikids.com: {overall}.",
+    "*The gap: consent.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
-   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
    "tags": [
-    "Accessibility",
-    "A11y",
-    "WebDev"
+    "Analytics",
+    "Privacy",
+    "GA4"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:02:37.844Z",
+   "fetchedAt": "2027-01-02T00:23:27.235Z",
    "pages": 20,
-   "overall": 40,
+   "overall": 48,
    "areas": {
-    "SEO": 64,
-    "GEO": 72,
-    "Analytics": 97,
+    "SEO": 91,
+    "GEO": 47,
+    "Analytics": 44,
     "Security": 0,
-    "Accessibility": 11,
-    "Performance": 16
+    "Accessibility": 32,
+    "Performance": 85
    },
    "fixLines": [
-    "Give each icon button visible text or an aria-label."
+    "// PR-03: A consent notice on vidikids.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
    ],
-   "caseId": "",
+   "caseId": "PR-03",
    "status": "pending"
   },
   {
-   "id": "u-vdl-np-downloader-com",
-   "host": "vdl.np-downloader.com",
+   "id": "u-vienna-bio-dent-at",
+   "host": "vienna-bio-dent.at",
    "title": [
-    "vdl.np-downloader.com: {overall}.",
-    "*Start here: broken links.*"
+    "vienna-bio-dent.at: {overall}.",
+    "*Start here: text contrast.*"
    ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 6 internal links lead to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:03:03.900Z",
-   "pages": 7,
-   "overall": 58,
-   "areas": {
-    "SEO": 18,
-    "GEO": 77,
-    "Analytics": 51,
-    "Security": 46,
-    "Accessibility": 79,
-    "Performance": 80
-   },
-   "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "FN-06",
-   "status": "pending"
-  },
-  {
-   "id": "u-velascoabogadosycia-cl",
-   "host": "velascoabogadosycia.cl",
-   "title": [
-    "velascoabogadosycia.cl: {overall}.",
-    "*First fix: broken links.*"
-   ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 14 internal links lead to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:04:21.521Z",
-   "pages": 20,
-   "overall": 56,
-   "areas": {
-    "SEO": 0,
-    "GEO": 77,
-    "Analytics": 89,
-    "Security": 54,
-    "Accessibility": 43,
-    "Performance": 78
-   },
-   "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "FN-06",
-   "status": "pending"
-  },
-  {
-   "id": "u-vendosuauto-com",
-   "host": "vendosuauto.com",
-   "title": [
-    "vendosuauto.com: {overall}.",
-    "*The gap: pinch-zoom.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
-   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
    "tags": [
     "Accessibility",
-    "Zoom",
-    "MobileUX"
+    "Contrast",
+    "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:05:02.015Z",
+   "fetchedAt": "2027-01-02T00:24:03.442Z",
    "pages": 20,
-   "overall": 47,
+   "overall": 76,
    "areas": {
-    "SEO": 62,
-    "GEO": 77,
-    "Analytics": 59,
-    "Security": 46,
-    "Accessibility": 0,
-    "Performance": 39
-   },
-   "fixLines": [
-    "Remove user-scalable=no and maximum-scale from the viewport tag."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-veniracristo-org",
-   "host": "veniracristo.org",
-   "title": [
-    "veniracristo.org: {overall}.",
-    "*Start here: broken links.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 9 internal links lead to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:06:04.394Z",
-   "pages": 10,
-   "overall": 37,
-   "areas": {
-    "SEO": 26,
-    "GEO": 77,
-    "Analytics": 0,
-    "Security": 39,
-    "Accessibility": 1,
+    "SEO": 91,
+    "GEO": 80,
+    "Analytics": 70,
+    "Security": 69,
+    "Accessibility": 79,
     "Performance": 70
    },
    "fixLines": [
-    "// FN-06: Every page analyzed on…",
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-vigaire-com",
+   "host": "vigaire.com",
+   "title": [
+    "vigaire.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every external link that was checked answered, and model-training crawlers are blocked by choice. But 3 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:24:37.721Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 1,
+    "GEO": 55,
+    "Analytics": 89,
+    "Security": 46,
+    "Accessibility": 2,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on vigaire.com…",
     "// expect(…) — open the report for the full Playwright sample"
    ],
    "caseId": "FN-06",
    "status": "pending"
   },
   {
-   "id": "u-ventaselectronicas-cl",
-   "host": "ventaselectronicas.cl",
+   "id": "u-vini-pf",
+   "host": "vini.pf",
    "title": [
-    "ventaselectronicas.cl: {overall}.",
-    "*First fix: form labels.*"
+    "vini.pf: {overall}.",
+    "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 44 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -248,99 +151,102 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:06:51.608Z",
+   "fetchedAt": "2027-01-02T00:30:44.736Z",
    "pages": 20,
-   "overall": 53,
+   "overall": 45,
    "areas": {
-    "SEO": 67,
+    "SEO": 61,
     "GEO": 77,
-    "Analytics": 86,
-    "Security": 39,
-    "Accessibility": 14,
-    "Performance": 46
+    "Analytics": 85,
+    "Security": 0,
+    "Accessibility": 11,
+    "Performance": 54
    },
    "fixLines": [
-    "// FM-01: Fields on ventaselectronicas.cl have…",
-    "await page.goto(BASE + \"/\");",
+    "// FM-01: Fields on www.vini.pf/telephones have…",
+    "await page.goto(BASE + \"/telephones\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-veranvior-cl",
-   "host": "veranvior.cl",
+   "id": "u-vikendovepeceni-cz",
+   "host": "vikendovepeceni.cz",
    "title": [
-    "veranvior.cl: {overall}.",
-    "*What slipped: button names.*"
+    "vikendovepeceni.cz: {overall}.",
+    "*What slipped: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
-   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 52 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
-    "A11y",
-    "WebDev"
+    "Forms",
+    "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:07:17.699Z",
+   "fetchedAt": "2027-01-02T00:31:45.268Z",
    "pages": 20,
-   "overall": 52,
+   "overall": 51,
    "areas": {
-    "SEO": 69,
-    "GEO": 77,
-    "Analytics": 44,
-    "Security": 46,
+    "SEO": 46,
+    "GEO": 85,
+    "Analytics": 77,
+    "Security": 31,
     "Accessibility": 0,
     "Performance": 77
    },
    "fixLines": [
-    "Give each icon button visible text or an aria-label."
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/2026/12/kavove-kosicky/\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "",
+   "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-verychat-io",
-   "host": "verychat.io",
+   "id": "u-villegasresto-com-ar",
+   "host": "villegasresto.com.ar",
    "title": [
-    "verychat.io: {overall}.",
-    "*The miss: canonicals.*"
+    "villegasresto.com.ar: {overall}.",
+    "*Start here: real-user speed.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.",
-   "action": "Point each page's canonical at itself, unless it really is a copy of another page.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
    "tags": [
-    "SEO",
-    "Canonical",
-    "WebDev"
+    "WebPerformance",
+    "CoreWebVitals",
+    "LCP"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:07:45.913Z",
-   "pages": 20,
-   "overall": 58,
+   "fetchedAt": "2027-01-02T00:33:27.601Z",
+   "pages": 6,
+   "overall": 37,
    "areas": {
-    "SEO": 59,
-    "GEO": 77,
-    "Analytics": 97,
-    "Security": 24,
-    "Accessibility": 44,
-    "Performance": 64
+    "SEO": 76,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 9
    },
    "fixLines": [
-    "// CT-02: The canonical link on…",
-    "await page.goto(BASE + \"/en/\");",
-    "expect(found).toBe(1);"
+    "// PF-01: villegasresto.com.ar arrives inside an…",
+    "expect(res.status()).toBeLessThan(400);",
+    "expect(Date.now() - started).toBeLessThan(800);",
+    "expect(body.length).toBeLessThan(1500000);"
    ],
-   "caseId": "CT-02",
+   "caseId": "PF-01",
    "status": "pending"
   },
   {
-   "id": "u-verywellhealth-com",
-   "host": "verywellhealth.com",
+   "id": "u-vincoed-com",
+   "host": "vincoed.com",
    "title": [
-    "verywellhealth.com: {overall}.",
+    "vincoed.com: {overall}.",
     "*First fix: AI crawler access.*"
    ],
-   "body": "Every page has a title, and model-training crawlers are blocked by choice. But 7 AI answer or search crawlers are blocked.",
+   "body": "Every external link that was checked answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
    "tags": [
     "GEO",
@@ -348,16 +254,16 @@
     "RobotsTxt"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:08:44.094Z",
+   "fetchedAt": "2027-01-02T00:33:59.822Z",
    "pages": 20,
-   "overall": 60,
+   "overall": 30,
    "areas": {
-    "SEO": 100,
-    "GEO": 47,
-    "Analytics": 13,
-    "Security": 40,
-    "Accessibility": 86,
-    "Performance": 68
+    "SEO": 21,
+    "GEO": 55,
+    "Analytics": 11,
+    "Security": 15,
+    "Accessibility": 3,
+    "Performance": 77
    },
    "fixLines": [
     "// GEO-01: AI answer and search crawlers may read…",
@@ -367,37 +273,138 @@
    "status": "pending"
   },
   {
-   "id": "u-vesturkirkjan-fo",
-   "host": "vesturkirkjan.fo",
+   "id": "u-vinmec-com",
+   "host": "vinmec.com",
    "title": [
-    "vesturkirkjan.fo: {overall}.",
-    "*Start here: schema fields.*"
+    "vinmec.com: {overall}.",
+    "*The gap: duplicate tags.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 13 structured data items miss a property Google expects.",
-   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
    "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
+    "Analytics",
+    "GA4",
+    "Measurement"
    ],
    "scope": "Requested",
-   "fetchedAt": "2027-01-02T00:09:53.538Z",
-   "pages": 13,
-   "overall": 63,
+   "fetchedAt": "2027-01-02T00:35:14.301Z",
+   "pages": 20,
+   "overall": 61,
    "areas": {
-    "SEO": 48,
-    "GEO": 77,
-    "Analytics": 94,
-    "Security": 54,
-    "Accessibility": 26,
-    "Performance": 85
+    "SEO": 53,
+    "GEO": 85,
+    "Analytics": 43,
+    "Security": 46,
+    "Accessibility": 60,
+    "Performance": 77
    },
    "fixLines": [
-    "// CT-04: Structured data on…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
    ],
-   "caseId": "CT-04",
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-vipgameshub-com",
+   "host": "vipgameshub.com",
+   "title": [
+    "vipgameshub.com: {overall}.",
+    "*The miss: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 19 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:36:51.798Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 21,
+    "GEO": 77,
+    "Analytics": 79,
+    "Security": 16,
+    "Accessibility": 40,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on vipgameshub.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-viralesenred-com",
+   "host": "viralesenred.com",
+   "title": [
+    "viralesenred.com: {overall}.",
+    "*What slipped: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:37:16.836Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 56,
+    "GEO": 77,
+    "Analytics": 92,
+    "Security": 31,
+    "Accessibility": 29,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// CT-01: The meta description on…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-virelectrical-ie",
+   "host": "virelectrical.ie",
+   "title": [
+    "virelectrical.ie: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:37:41.833Z",
+   "pages": 5,
+   "overall": 67,
+   "areas": {
+    "SEO": 65,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 54,
+    "Accessibility": 61,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on virelectrical.ie have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
    "status": "pending"
   }
  ]

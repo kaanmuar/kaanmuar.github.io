@@ -380,6 +380,19 @@
    ],
    "at": "2026-11-13"
   },
+  "acsistemisrl.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
+  },
   "actieveinversionesbolivia.com": {
    "country": "BO",
    "scope": "country",
@@ -644,6 +657,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "agenzievittoria.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "locale it-IT",
+    "written in it, spoken in IT"
+   ],
+   "at": "2027-01-02"
   },
   "agitech.io": {
    "country": "BE",
@@ -2050,6 +2075,19 @@
    ],
    "at": "2026-11-09"
   },
+  "assifinanziariasrl.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed",
+    "VAT number printed (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "associacaosol.com": {
    "country": "PT",
    "scope": "country",
@@ -2062,6 +2100,19 @@
     "written in pt, spoken in PT"
    ],
    "at": "2026-12-23"
+  },
+  "astroviaggi.net": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +39065411225",
+    "phone +39065411225 (legal/contact page)",
+    "RDAP registrant in IT",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
   },
   "asunciontransfers.com": {
    "country": "PY",
@@ -4452,6 +4503,19 @@
    ],
    "at": "2026-11-09"
   },
+  "casaromaimmobiliare.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +393518786200",
+    "phone +393518786200 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "casasearch.com": {
    "country": "CW",
    "scope": "country",
@@ -5678,6 +5742,19 @@
    ],
    "at": "2026-11-09"
   },
+  "clinicasanatrix.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +390686321981",
+    "phone +390686321981 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "clinique-dentaire-bruxelles.be": {
    "country": "BE",
    "scope": "country",
@@ -6230,6 +6307,19 @@
     "phone +33658938688 (legal/contact page)"
    ],
    "at": "2026-12-30"
+  },
+  "coseagency.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +39 06 49778048",
+    "phone +39 06 49778048 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "cossunex.com": {
    "country": "BR",
@@ -7761,6 +7851,19 @@
     "RUC (Peru) printed (legal/contact page)"
    ],
    "at": "2026-11-16"
+  },
+  "digitalroomagency.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "phone +39 391 375 9388",
+    "phone +39 391 375 9388 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "dinmoecuador.com": {
    "country": "EC",
@@ -10739,6 +10842,19 @@
    ],
    "at": "2026-12-25"
   },
+  "fiven.eu": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +39 081 544 77 26 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "fixidentperu.com": {
    "country": "PE",
    "scope": "country",
@@ -11753,6 +11869,19 @@
     "phone +50578663662 (legal/contact page)"
    ],
    "at": "2026-12-19"
+  },
+  "ghcspa.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +39 06 684891",
+    "phone +39 06 684891 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "ghlhoteles.com": {
    "country": "CO",
@@ -13864,6 +13993,19 @@
    ],
    "at": "2026-12-03"
   },
+  "immobiliareinsula.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +390681158291"
+   ],
+   "at": "2027-01-02"
+  },
   "imodaquito.com": {
    "country": "EC",
    "scope": "country",
@@ -14419,6 +14561,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "italiafintech.org": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "locale it-IT",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
   },
   "itc.edu.py": {
    "country": "PY",
@@ -15864,6 +16019,18 @@
    ],
    "at": "2026-11-09"
   },
+  "laromanticaroma.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "address names IT",
+    "written in it, spoken in IT"
+   ],
+   "at": "2027-01-02"
+  },
   "larufinabolivia.com": {
    "country": "BO",
    "scope": "country",
@@ -16927,6 +17094,19 @@
    ],
    "at": "2026-11-09"
   },
+  "maddl.agency": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "made2web.com": {
    "country": "PT",
    "scope": "country",
@@ -17224,6 +17404,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "mariomartino.info": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +3906322991",
+    "phone +3906322991 (legal/contact page)",
+    "address names IT (legal/contact page)",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
   },
   "marketingboliviadigital.com": {
    "country": "BO",
@@ -18146,6 +18339,19 @@
     "written in pt, spoken in BR"
    ],
    "at": "2026-11-09"
+  },
+  "mlmarketingandsitiweb.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +39) 339 69 10 224"
+   ],
+   "at": "2027-01-02"
   },
   "modarm.com": {
    "country": "EC",
@@ -19291,6 +19497,19 @@
    ],
    "at": "2026-11-16"
   },
+  "noleggiocar.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "nos-agences.mabanque.bnpparibas": {
    "country": "FR",
    "scope": "country",
@@ -19363,6 +19582,19 @@
     "in the CrUX top sites of CR only"
    ],
    "at": "2026-11-09"
+  },
+  "noviia.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "phone +39 06 3051 250",
+    "phone +39 06 3051 250 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "novixsv.com": {
    "country": "SV",
@@ -21118,6 +21350,19 @@
    ],
    "at": "2026-11-15"
   },
+  "playviaggi.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "phone +390621117951",
+    "phone +39 06 21117951 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "ple-france.com": {
    "country": "FR",
    "scope": "country",
@@ -21902,6 +22147,19 @@
    ],
    "at": "2026-11-09"
   },
+  "primerentcar.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "phone +39 06 3322 0167",
+    "phone +39 06 3322 0167 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "princessyachts.com": {
    "country": "GB",
    "scope": "country",
@@ -22219,6 +22477,32 @@
     "in the CrUX top sites of SL only"
    ],
    "at": "2026-11-09"
+  },
+  "qi4m.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +39 345 056 6624",
+    "phone +393450566624 (legal/contact page)",
+    "address names IT",
+    "address names IT (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
+  "qonto.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed",
+    "address names FR (legal/contact page)",
+    "address names FR"
+   ],
+   "at": "2027-01-02"
   },
   "qphotels.com": {
    "country": "PE",
@@ -22717,6 +23001,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "relax4me.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed",
+    "VAT number printed (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "relaxdental.net": {
    "country": "GT",
@@ -25700,6 +25997,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "squadracredit.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "squaredle.app": {
    "country": "",
@@ -29313,6 +29623,18 @@
     "written in en, spoken in IE"
    ],
    "at": "2026-11-09"
+  },
+  "vivereviaggiarepittaluga.online": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed (legal/contact page)",
+    "phone +390643252797 (legal/contact page)",
+    "written in it, spoken in IT"
+   ],
+   "at": "2027-01-02"
   },
   "vivolatam.com": {
    "country": "SV",

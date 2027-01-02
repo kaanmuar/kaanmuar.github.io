@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T00:32:15.151Z",
+ "updatedAt": "2027-01-02T11:19:26.384Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -7698,6 +7698,11 @@
     "views": 1
    }
   },
+  "live/2027-01-02": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -9917,17 +9922,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 859,
-   "answered": 831,
-   "insights": 831,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ATPxeSlp8r0J0QXXTTtqBf5\"}"
+   "asked": 861,
+   "answered": 833,
+   "insights": 833,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AZsqq978A6k0MyJtwPm2wbO\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2027-01-02T00:32:15.151Z",
+   "at": "2027-01-02T11:19:26.384Z",
    "history": [
     {
      "date": "2026-11-05",
