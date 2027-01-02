@@ -1287,9 +1287,5 @@
   "ax-button-name",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2027-01-02",
-  "count": 12,
-  "at": "2027-01-02T00:22:44.521Z"
- }
+ "socialPending": null
 }

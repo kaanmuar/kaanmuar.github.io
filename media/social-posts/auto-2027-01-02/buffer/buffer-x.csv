@@ -1,0 +1,64 @@
+Text,Image URL,Tags,Posting Time
+"vattenfall.nl: 66. First fix: speed.
+
+Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.
+
+carlosandmunoz.com/qa-review?live=u-vattenfall-nl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vattenfall-nl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/01-u-vattenfall-nl.jpg","","2027-01-03 08:35"
+"vazoux.com: 43. First fix: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
+
+carlosandmunoz.com/qa-review?live=u-vazoux-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vazoux-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/02-u-vazoux-com.jpg","","2027-01-04 13:25"
+"vca.lv: 40. Start here: button names.
+
+Give every button text or an aria-label, so a screen reader can announce it.
+
+https://carlosandmunoz.com/qa-review.html?live=u-vca-lv&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vca-lv
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/03-u-vca-lv.jpg","","2027-01-05 11:35"
+"vdl.np-downloader.com: 58. The miss: broken links.
+
+Check your own links after each release, and fix or redirect every…
+
+carlosandmunoz.com/qa-review?live=u-vdl-np-downloader-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vdl-np-downloader-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/04-u-vdl-np-downloader-com.jpg","","2027-01-06 09:50"
+"velascoabogadosycia.cl: 56. The miss: broken links.
+
+Check your own links after each release, and fix or redirect every…
+
+carlosandmunoz.com/qa-review?live=u-velascoabogadosycia-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-velascoabogadosycia-cl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/05-u-velascoabogadosycia-cl.jpg","","2027-01-07 16:55"
+"vendosuauto.com: 47. The miss: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-vendosuauto-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vendosuauto-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/06-u-vendosuauto-com.jpg","","2027-01-08 16:05"
+"veniracristo.org: 37. First fix: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers…
+
+carlosandmunoz.com/qa-review?live=u-veniracristo-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-veniracristo-org","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/07-u-veniracristo-org.jpg","","2027-01-09 15:30"
+"ventaselectronicas.cl: 53. The miss: form labels.
+
+Give every input a visible label tied to it with for and id. Screen…
+
+carlosandmunoz.com/qa-review?live=u-ventaselectronicas-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ventaselectronicas-cl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/08-u-ventaselectronicas-cl.jpg","","2027-01-10 11:15"
+"veranvior.cl: 52. The miss: button names.
+
+Give every button text or an aria-label, so a screen reader can announce it.
+
+carlosandmunoz.com/qa-review?live=u-veranvior-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-veranvior-cl
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/09-u-veranvior-cl.jpg","","2027-01-11 14:10"
+"verychat.io: 58. First fix: canonicals.
+
+Point each page's canonical at itself, unless it really is a copy of another page.
+
+carlosandmunoz.com/qa-review?live=u-verychat-io&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-verychat-io
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/10-u-verychat-io.jpg","","2027-01-12 14:25"
+"verywellhealth.com: 60. Start here: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be…
+
+carlosandmunoz.com/qa-review?live=u-verywellhealth-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-verywellhealth-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/11-u-verywellhealth-com.jpg","","2027-01-13 16:10"
+"vesturkirkjan.fo: 63. First fix: schema fields.
+
+Fill the required properties of each JSON-LD type, then test it in the Rich…
+
+carlosandmunoz.com/qa-review?live=u-vesturkirkjan-fo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vesturkirkjan-fo","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/12-u-vesturkirkjan-fo.jpg","","2027-01-14 13:00"

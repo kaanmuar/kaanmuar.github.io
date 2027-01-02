@@ -1,0 +1,145 @@
+Text,Image URL,Tags,Posting Time
+"vattenfall.nl: 66. First fix: speed.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But lighthouse scores performance 21/100 on mobile.
+
+Apply this: Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-vattenfall-nl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #OpenSource #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/01-u-vattenfall-nl.jpg","","2027-01-03 15:45"
+"vazoux.com: 43. First fix: AI crawler access.
+
+Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.
+
+Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-vazoux-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #ChatGPT #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/02-u-vazoux-com.jpg","","2027-01-04 12:45"
+"vca.lv: 40. Start here: button names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
+
+Takeaway: Give every button text or an aria-label, so a screen reader can announce it.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A baseline, not a ruling.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-vca-lv
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/03-u-vca-lv.jpg","","2027-01-05 14:35"
+"vdl.np-downloader.com: 58. The miss: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 6 internal links lead to an error.
+
+Carry this forward: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-vdl-np-downloader-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/04-u-vdl-np-downloader-com.jpg","","2027-01-06 12:05"
+"velascoabogadosycia.cl: 56. The miss: broken links.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 14 internal links lead to an error.
+
+Lesson: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A starting point, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-velascoabogadosycia-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/05-u-velascoabogadosycia-cl.jpg","","2027-01-07 15:10"
+"vendosuauto.com: 47. The miss: pinch-zoom.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
+
+Lesson: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-vendosuauto-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #QA #Zoom #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/06-u-vendosuauto-com.jpg","","2027-01-08 12:10"
+"veniracristo.org: 37. First fix: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 9 internal links lead to an error.
+
+Apply this: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-veniracristo-org
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/07-u-veniracristo-org.jpg","","2027-01-09 13:55"
+"ventaselectronicas.cl: 53. The miss: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.
+
+Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-ventaselectronicas-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #QA #Forms #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/08-u-ventaselectronicas-cl.jpg","","2027-01-10 11:55"
+"veranvior.cl: 52. The miss: button names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
+
+The lesson for every team: Give every button text or an aria-label, so a screen reader can announce it.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-veranvior-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/09-u-veranvior-cl.jpg","","2027-01-11 11:20"
+"verychat.io: 58. First fix: canonicals.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.
+
+Lesson: Point each page's canonical at itself, unless it really is a copy of another page.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-verychat-io
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #WebDev #QA #Canonical #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/10-u-verychat-io.jpg","","2027-01-12 11:45"
+"verywellhealth.com: 60. Start here: AI crawler access.
+
+Every page has a title, and model-training crawlers are blocked by choice. But 7 AI answer or search crawlers are blocked.
+
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-verywellhealth-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #DevOps #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/11-u-verywellhealth-com.jpg","","2027-01-13 17:30"
+"vesturkirkjan.fo: 63. First fix: schema fields.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 13 structured data items miss a property Google expects.
+
+Lesson: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+
+One automated analysis of public pages on 2 Jan 2027, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-vesturkirkjan-fo
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #DevOps #QA #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/12-u-vesturkirkjan-fo.jpg","","2027-01-14 15:55"

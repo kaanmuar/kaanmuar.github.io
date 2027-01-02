@@ -1521,6 +1521,10 @@
   "text": "Premier correctif : les balises de campagne.",
   "machine": true
  },
+ "First fix: canonicals.": {
+  "text": "Premier correctif : les canoniques.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Première solution : le consentement.",
   "machine": true
@@ -1565,8 +1569,16 @@
   "text": "Première solution : la vitesse réelle de l'utilisateur.",
   "machine": true
  },
+ "First fix: schema fields.": {
+  "text": "Premier correctif : les champs de schéma.",
+  "machine": true
+ },
  "First fix: search.": {
   "text": "Première solution : rechercher.",
+  "machine": true
+ },
+ "First fix: speed.": {
+  "text": "Première solution : la vitesse.",
   "machine": true
  },
  "First fix: the page language.": {
@@ -3040,6 +3052,10 @@
   "text": "Commencez ici : liens brisés.",
   "machine": true
  },
+ "Start here: button names.": {
+  "text": "Commencez ici : noms des boutons.",
+  "machine": true
+ },
  "Start here: consent.": {
   "text": "Commencez ici : le consentement.",
   "machine": true
@@ -3345,6 +3361,10 @@
  },
  "The miss: broken links.": {
   "text": "Le raté : les liens brisés.",
+  "machine": true
+ },
+ "The miss: button names.": {
+  "text": "Le raté : les noms des boutons.",
   "machine": true
  },
  "The miss: campaign tags.": {

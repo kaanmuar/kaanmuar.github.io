@@ -1553,6 +1553,10 @@
   "text": "Erste Lösung: Kampagnen-Tags.",
   "machine": true
  },
+ "First fix: canonicals.": {
+  "text": "Erster Fix: Canonicals.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Erste Lösung: Zustimmung.",
   "machine": true
@@ -1597,8 +1601,16 @@
   "text": "Erster Fix: Echte Benutzergeschwindigkeit.",
   "machine": true
  },
+ "First fix: schema fields.": {
+  "text": "Erster Fix: Schemafelder.",
+  "machine": true
+ },
  "First fix: search.": {
   "text": "Erste Lösung: Suche.",
+  "machine": true
+ },
+ "First fix: speed.": {
+  "text": "Erste Lösung: Geschwindigkeit.",
   "machine": true
  },
  "First fix: the page language.": {
@@ -3144,6 +3156,10 @@
   "text": "Beginnen Sie hier: defekte Links.",
   "machine": true
  },
+ "Start here: button names.": {
+  "text": "Beginnen Sie hier: Schaltflächennamen.",
+  "machine": true
+ },
  "Start here: consent.": {
   "text": "Beginnen Sie hier: Einwilligung.",
   "machine": true
@@ -3453,6 +3469,10 @@
  },
  "The miss: broken links.": {
   "text": "Der Fehler: defekte Links.",
+  "machine": true
+ },
+ "The miss: button names.": {
+  "text": "Der Fehler: Schaltflächennamen.",
   "machine": true
  },
  "The miss: campaign tags.": {
