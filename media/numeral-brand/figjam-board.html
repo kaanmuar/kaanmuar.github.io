@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pulso Cifra / Clave Hoy — FigJam Visual Workflows #5254</title>
+<style>
+:root { --teal:#0F5C63; --terra:#C45C3E; --bg:#F7F3EE; --ink:#1a1a1a; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background:linear-gradient(160deg,#F7F3EE,#E8F0EF); color:var(--ink); }
+header { padding:1.25rem 1rem 0.5rem; position:sticky; top:0; background:rgba(247,243,238,.92); backdrop-filter:blur(8px); z-index:5; border-bottom:1px solid #ddd; }
+header h1 { margin:0; font-size:1.25rem; color:var(--teal); }
+header p { margin:.35rem 0 0; font-size:.9rem; opacity:.85; }
+.tabs { display:flex; gap:.5rem; flex-wrap:wrap; padding:.75rem 1rem; }
+.tabs button { border:1px solid #ccc; background:#fff; border-radius:999px; padding:.4rem .85rem; font-size:.8rem; }
+.tabs button.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+.legend { padding:0 1rem 1rem; font-size:.75rem; display:flex; flex-wrap:wrap; gap:.75rem; }
+.legend span { display:inline-flex; align-items:center; gap:.35rem; }
+.sw { width:14px; height:14px; border-radius:3px; display:inline-block; }
+section { padding:0 1rem 2rem; display:none; }
+section.on { display:block; }
+.board { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.75rem; }
+.card { background:#fff; border-radius:12px; padding:.75rem; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.card h3 { margin:.2rem 0 .35rem; font-size:.95rem; }
+.card p { margin:.2rem 0; font-size:.72rem; line-height:1.35; }
+.card .k { font-size:.65rem; text-transform:uppercase; letter-spacing:.04em; color:var(--terra); font-weight:700; }
+.card .sec { color:#666; }
+.card .notes { color:#444; font-style:italic; }
+.card.admin { border-left:6px solid #222; }
+table { width:100%; border-collapse:collapse; font-size:.78rem; background:#fff; border-radius:12px; overflow:hidden; }
+th,td { border-bottom:1px solid #eee; padding:.55rem .5rem; text-align:left; vertical-align:top; }
+th { background:var(--teal); color:#fff; }
+.sev { padding:.1rem .4rem; border-radius:4px; font-size:.65rem; font-weight:700; }
+.sev.blocking { background:#fde8e8; color:#a11; }
+.sev.modal { background:#fff3e6; color:#a45; }
+.sev.banner,.sev.toast,.sev.inline { background:#eef6f6; color:var(--teal); }
+.sev.admin { background:#222; color:#fff; }
+.flow { background:#fff; border-radius:12px; padding:1rem; margin-bottom:1rem; overflow-x:auto; }
+.flow h2 { margin:0 0 .5rem; font-size:1rem; color:var(--teal); }
+.flow pre { margin:0; font-size:.65rem; line-height:1.35; white-space:pre-wrap; }
+footer { padding:1rem; font-size:.75rem; opacity:.7; }
+.brand { display:flex; gap:1rem; flex-wrap:wrap; padding:1rem; }
+.brand figure { margin:0; background:#fff; border-radius:12px; padding:.75rem; width:160px; text-align:center; }
+.brand img { width:120px; height:120px; object-fit:cover; border-radius:24px; }
+.filter { padding:0 1rem 1rem; }
+.filter input { width:100%; max-width:420px; padding:.55rem .75rem; border-radius:8px; border:1px solid #ccc; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FigJam visual workflows · #5254</h1>
+  <p>Pulso Cifra (preferred) / Clave Hoy · 91 consumer frames · 25 alerts · 22 admin · Colombia +18</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="active" data-t="map">Master map</button>
+  <button data-t="frames">All frames</button>
+  <button data-t="alerts">Alerts / popups</button>
+  <button data-t="admin">Admin ingest</button>
+  <button data-t="defs">Definitions</button>
+  <button data-t="brand">Brand names</button>
+</nav>
+<div class="legend">
+  <span><i class="sw" style="background:#0F5C63;border:2px solid #0F5C63"></i> screen</span>
+  <span><i class="sw" style="background:#fff;border:2px dashed #C45C3E"></i> modal/sheet</span>
+  <span><i class="sw" style="background:#fff;border:2px double #333"></i> system/OS</span>
+  <span><i class="sw" style="background:#222"></i> backend</span>
+  <span><i class="sw" style="background:#C45C3E"></i> payments / terra</span>
+</div>
+
+<section class="on" id="map">
+  <div class="flow"><h2>F0 Master</h2><pre>Splash → +18 → Disclaimer → Guest|Register
+Register → OTP → DOB≥18 → Consent → Optional seeds → Fit? → Home
+Home → Lottery Hub (PASADO|HOY|FUTURO) → Ritual Generate → Save/POS → Offline play
+Result ingest → Match → Push → Recap → next ritual
+Limits → Pro Paywall → IAP | Wompi → Pro
+Admin: Catalog + TRM/Weather + Results → matching</pre></div>
+  <div class="flow"><h2>Journeys covered</h2><pre>01 Onboarding  02 Auth  03 Home  04 Lottery Hub
+05 Ritual/Generate  06 Tickets/Results  07 Weekly/Future
+08 Responsible gaming  09 Payments  10 Account/ARCO  11 Legal
++ Admin ingest/payments/flags/honesty</pre></div>
+  <p style="padding:0 0 1rem;font-size:.85rem">Mermaid source for FigJam plugin: <code>designs/numeral/figjam/WORKFLOWS.md</code> · CSV import: <code>figma-frames.csv</code></p>
+</section>
+
+<section id="frames">
+  <div class="filter"><input id="q" placeholder="Filter frames (e.g. paywall, OTP, OCR, ingest)…" /></div>
+  <div class="board" id="board"><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Splash</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> Cold launch</p>
+      <p><b>Out</b> AgeGate</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>AgeGate +18</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> Splash</p>
+      <p><b>Out</b> Disclaimer → AgeReject</p>
+      <p><b>If</b> age_confirmed==true, age_confirmed==false</p>
+      <p class="notes">Hard gate. No skip.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>AgeReject</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> AgeGate</p>
+      <p><b>Out</b> ExitApp</p>
+      <p><b>If</b> age_confirmed==false</p>
+      <p class="notes">Menores no pueden continuar.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Disclaimer Entertainment</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> AgeGate</p>
+      <p><b>Out</b> PathChooser</p>
+      <p><b>If</b> disclaimer_acked</p>
+      <p class="notes">3 legal lines + checkbox.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>PathChooser</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> Disclaimer</p>
+      <p><b>Out</b> GuestHome → RegisterOTP</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Explorar como Invitado | Personalizar mi suerte</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Register OTP Phone/Email</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> PathChooser</p>
+      <p><b>Out</b> VerifyOTP → RegisterError</p>
+      <p><b>If</b> channel valid</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Verify OTP</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> RegisterOTP</p>
+      <p><b>Out</b> DOBCapture → OTPRetry</p>
+      <p><b>If</b> otp_ok, otp_fail, otp_locked</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>DOB Capture</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> VerifyOTP</p>
+      <p><b>Out</b> ConsentData → Under18Block</p>
+      <p><b>If</b> dob>=18, dob<18</p>
+      <p class="notes">Also seeds numerology.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Under18 Block</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> DOBCapture</p>
+      <p><b>Out</b> ExitApp</p>
+      <p><b>If</b> dob<18</p>
+      <p class="notes">Delete partial account.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Consent Data Ley 1581</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> DOBCapture</p>
+      <p><b>Out</b> OptionalSeeds → Home</p>
+      <p><b>If</b> terms_ok, privacy_ok</p>
+      <p class="notes">Separate checkboxes.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Optional Seeds</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> ConsentData</p>
+      <p><b>Out</b> FitConnect → Home</p>
+      <p><b>If</b> skip allowed</p>
+      <p class="notes">cédula last4, issue date, city.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Fit/Health Connect Explain</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> OptionalSeeds</p>
+      <p><b>Out</b> OSPermission → SkipFit → Home</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Why before system prompt.</p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="system">
+      <div class="k">system</div>
+      <h3>OS Permission Fit</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> FitConnect</p>
+      <p><b>Out</b> Home → FitDenied</p>
+      <p><b>If</b> granted, denied</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Notifications Explain</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> Home first visit</p>
+      <p><b>Out</b> OSNotif → SkipNotif</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dotted #C45C3E;border-left:6px solid #0F5C63" data-section="01 Onboarding" data-kind="sheet">
+      <div class="k">sheet</div>
+      <h3>Favorite Lotteries Picker</h3>
+      <p class="sec">01 Onboarding</p>
+      <p><b>In</b> Home empty</p>
+      <p><b>Out</b> Home</p>
+      <p><b>If</b> min 0</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #1a7a82" data-section="02 Auth" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Login OTP</h3>
+      <p class="sec">02 Auth</p>
+      <p><b>In</b> Settings/Logout</p>
+      <p><b>Out</b> Home → LoginError</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #1a7a82" data-section="02 Auth" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Logout Confirm</h3>
+      <p class="sec">02 Auth</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> Login → Account</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #1a7a82" data-section="02 Auth" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Session Expired</h3>
+      <p class="sec">02 Auth</p>
+      <p><b>In</b> Any API 401</p>
+      <p><b>Out</b> Login</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #1a7a82" data-section="02 Auth" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Delete Account Confirm</h3>
+      <p class="sec">02 Auth</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> DeleteDone → Account</p>
+      <p><b>If</b> type DELETE</p>
+      <p class="notes">Habeas data.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #1a7a82" data-section="02 Auth" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Delete Account Done</h3>
+      <p class="sec">02 Auth</p>
+      <p><b>In</b> DeleteConfirm</p>
+      <p><b>Out</b> Splash</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="03 Home" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Guest Home</h3>
+      <p class="sec">03 Home</p>
+      <p><b>In</b> PathChooser</p>
+      <p><b>Out</b> LotteryHub → RegisterUpsell → Checker</p>
+      <p><b>If</b> guest</p>
+      <p class="notes">1 public combo CTA.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="03 Home" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Registered Home</h3>
+      <p class="sec">03 Home</p>
+      <p><b>In</b> Onboarding</p>
+      <p><b>Out</b> LotteryHub → Ritual → MisNumeros → ProPaywall</p>
+      <p><b>If</b> authed</p>
+      <p class="notes">Sorteos de hoy by cutoff.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="03 Home" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Empty Sorteos Today</h3>
+      <p class="sec">03 Home</p>
+      <p><b>In</b> Home</p>
+      <p><b>Out</b> CalendarFuturo</p>
+      <p><b>If</b> no draws today</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #888;border-left:6px solid #C45C3E" data-section="03 Home" data-kind="toast">
+      <div class="k">toast</div>
+      <h3>Cutoff Soon Banner</h3>
+      <p class="sec">03 Home</p>
+      <p><b>In</b> Home <60m</p>
+      <p><b>Out</b> LotteryHub HOY</p>
+      <p><b>If</b> cutoff<60m</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #888;border-left:6px solid #C45C3E" data-section="03 Home" data-kind="toast">
+      <div class="k">toast</div>
+      <h3>Offline Banner</h3>
+      <p class="sec">03 Home</p>
+      <p><b>In</b> Any</p>
+      <p><b>Out</b> Retry</p>
+      <p><b>If</b> !network</p>
+      <p class="notes">Cached results OK.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Hub PASADO</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> Home card</p>
+      <p><b>Out</b> Search → Generate → Calendar → Compare</p>
+      <p><b>If</b> pane==PASADO</p>
+      <p class="notes">Per lottery_id.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Hub HOY</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> Home card</p>
+      <p><b>Out</b> Search → Generate → Calendar → Compare</p>
+      <p><b>If</b> pane==HOY</p>
+      <p class="notes">Per lottery_id.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Hub FUTURO</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> Home card</p>
+      <p><b>Out</b> Search → Generate → Calendar → Compare</p>
+      <p><b>If</b> pane==FUTURO</p>
+      <p class="notes">Per lottery_id.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Lottery Index</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> Más</p>
+      <p><b>Out</b> Hub PASADO</p>
+      <p><b>If</b> —</p>
+      <p class="notes">All Colombia games.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Compare Lotteries</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> PASADO</p>
+      <p><b>Out</b> Hub</p>
+      <p><b>If</b> Pro or limited</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Search Results</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> PASADO</p>
+      <p><b>Out</b> Draw Detail</p>
+      <p><b>If</b> query</p>
+      <p class="notes">date|#sorteo|number.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Draw Detail</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> Search</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Winning + prize table.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Hot Cold Chart</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> PASADO</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> window 30|full</p>
+      <p class="notes">Descriptive only disclaimer.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="04 Lottery Hub" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Near Miss Ledger</h3>
+      <p class="sec">04 Lottery Hub</p>
+      <p><b>In</b> PASADO</p>
+      <p><b>Out</b> Advice Detail</p>
+      <p><b>If</b> authed</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Pulso del Día</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> HOY</p>
+      <p><b>Out</b> Generate → SeedExplain</p>
+      <p><b>If</b> context loaded</p>
+      <p class="notes">TRM weather Fit pills.</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Context Stale Warning</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Pulso</p>
+      <p><b>Out</b> Refresh → ContinueAnyway</p>
+      <p><b>If</b> context_age>6h</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Generate Loading</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Generate CTA</p>
+      <p><b>Out</b> Combo Reveal → GenerateError</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Card flip motion.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Combo Reveal</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Generate</p>
+      <p><b>Out</b> Save → POS Card → Share → Regenerate</p>
+      <p><b>If</b> tier limits</p>
+      <p class="notes">Why bullets + personalization level.</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Guest Limit Hit</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Generate</p>
+      <p><b>Out</b> Register → Dismiss</p>
+      <p><b>If</b> guest && used_today</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Free Limit Hit</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Generate</p>
+      <p><b>Out</b> ProPaywall → Dismiss</p>
+      <p><b>If</b> free && used_personal_today</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dotted #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="sheet">
+      <div class="k">sheet</div>
+      <h3>Seed Explain Detail</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Combo Reveal</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes">trm_last2, dob_day, etc.</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Regenerate Confirm</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Combo Reveal</p>
+      <p><b>Out</b> Generate → Keep</p>
+      <p><b>If</b> Pro unlimited | free warn</p>
+      <p class="notes">Spend/entropy note.</p>
+    </article><article class="card" style="border:2px solid #888;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="toast">
+      <div class="k">toast</div>
+      <h3>Save to Mis Números</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Save</p>
+      <p><b>Out</b> MisNumeros</p>
+      <p><b>If</b> ok</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>POS Ticket Card</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Combo Reveal</p>
+      <p><b>Out</b> Brightness Max → Share → Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes">High contrast for lotero.</p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="system">
+      <div class="k">system</div>
+      <h3>Share Sheet</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Share</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes">No win claims in share text.</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="05 Ritual" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Generate Error</h3>
+      <p class="sec">05 Ritual</p>
+      <p><b>In</b> Generate</p>
+      <p><b>Out</b> Retry → Support</p>
+      <p><b>If</b> 5xx|timeout</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Mis Números Activos</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Home/Tab</p>
+      <p><b>Out</b> Ticket Detail → Add Manual → Photo OCR</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Add Manual Ticket</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Mis Números</p>
+      <p><b>Out</b> Saved → ValidationError</p>
+      <p><b>If</b> format by lottery type</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Photo OCR Capture</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Mis Números Pro</p>
+      <p><b>Out</b> OCR Review → CameraDenied</p>
+      <p><b>If</b> Pro</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>OCR Review Edit</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> OCR</p>
+      <p><b>Out</b> Saved → Retake</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Ticket Detail</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Mis Números</p>
+      <p><b>Out</b> Match Recap → Delete</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Delete Ticket Confirm</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Ticket Detail</p>
+      <p><b>Out</b> Mis Números</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #222;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="backend">
+      <div class="k">backend</div>
+      <h3>Results Matching Job</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Post-draw ingest</p>
+      <p><b>Out</b> Push Exact → Push Approx → Push None</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="system">
+      <div class="k">system</div>
+      <h3>Push Exact Win</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Match</p>
+      <p><b>Out</b> Match Recap</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Celebrate lightly; no $$$ claim.</p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="system">
+      <div class="k">system</div>
+      <h3>Push Aproximación</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Match</p>
+      <p><b>Out</b> Match Recap</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="system">
+      <div class="k">system</div>
+      <h3>Push No Match</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Match</p>
+      <p><b>Out</b> Match Recap</p>
+      <p><b>If</b> notif prefs</p>
+      <p class="notes">Soft copy.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Match Recap</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Push/Ticket</p>
+      <p><b>Out</b> Home → Next Ritual</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Official vs yours.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Manual Checker</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Guest/Más</p>
+      <p><b>Out</b> Checker Result</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="06 Tickets" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Checker Result</h3>
+      <p class="sec">06 Tickets</p>
+      <p><b>In</b> Checker</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #1a7a82" data-section="07 Plan" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Weekly Pack Mon-Sun</h3>
+      <p class="sec">07 Plan</p>
+      <p><b>In</b> FUTURO</p>
+      <p><b>Out</b> Day Detail → ProPaywall</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #1a7a82" data-section="07 Plan" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Countdown Widget</h3>
+      <p class="sec">07 Plan</p>
+      <p><b>In</b> FUTURO</p>
+      <p><b>Out</b> HOY</p>
+      <p><b>If</b> draw upcoming</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #1a7a82" data-section="07 Plan" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Jackpot Banner</h3>
+      <p class="sec">07 Plan</p>
+      <p><b>In</b> FUTURO</p>
+      <p><b>Out</b> Hub</p>
+      <p><b>If</b> acumulado known</p>
+      <p class="notes">Source-labeled.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #8B4513" data-section="08 Responsible" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Spend Control Dashboard</h3>
+      <p class="sec">08 Responsible</p>
+      <p><b>In</b> Más</p>
+      <p><b>Out</b> Set Limit → Pause Notifs</p>
+      <p><b>If</b> authed</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dotted #C45C3E;border-left:6px solid #8B4513" data-section="08 Responsible" data-kind="sheet">
+      <div class="k">sheet</div>
+      <h3>Set Weekly Budget</h3>
+      <p class="sec">08 Responsible</p>
+      <p><b>In</b> Spend</p>
+      <p><b>Out</b> Saved</p>
+      <p><b>If</b> COP >=0</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #8B4513" data-section="08 Responsible" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Budget Exceeded Soft Lock</h3>
+      <p class="sec">08 Responsible</p>
+      <p><b>In</b> Save ticket / Generate</p>
+      <p><b>Out</b> Raise Limit → Dismiss</p>
+      <p><b>If</b> spent>budget</p>
+      <p class="notes">Soft, not hard ban.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #8B4513" data-section="08 Responsible" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Juego Responsable Hub</h3>
+      <p class="sec">08 Responsible</p>
+      <p><b>In</b> Más/Legal</p>
+      <p><b>Out</b> External Help Links</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dotted #C45C3E;border-left:6px solid #8B4513" data-section="08 Responsible" data-kind="sheet">
+      <div class="k">sheet</div>
+      <h3>Pause Notifications</h3>
+      <p class="sec">08 Responsible</p>
+      <p><b>In</b> Safer play</p>
+      <p><b>Out</b> Saved</p>
+      <p><b>If</b> 1d|7d|30d</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Pro Paywall</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Limit/Upsell</p>
+      <p><b>Out</b> IAP Monthly → IAP Annual → Web Checkout → Restore → Dismiss</p>
+      <p><b>If</b> —</p>
+      <p class="notes">$12.900 / $99.900 / web $79.900</p>
+    </article><article class="card" style="border:2px double #333;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="system">
+      <div class="k">system</div>
+      <h3>IAP Purchase Sheet</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Paywall</p>
+      <p><b>Out</b> Pro Success → IAP Cancel → IAP Fail</p>
+      <p><b>If</b> iOS|Android</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Web Wompi Checkout</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Paywall web</p>
+      <p><b>Out</b> Wompi Redirect → Cancel</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Nequi PSE Bancolombia</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Wompi Redirect Return</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Wompi</p>
+      <p><b>Out</b> Pro Success → Payment Pending → Payment Fail</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Payment Pending</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Return</p>
+      <p><b>Out</b> Home refresh</p>
+      <p><b>If</b> status=pending</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Payment Fail</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Return/IAP</p>
+      <p><b>Out</b> Retry → Support</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Pro Success</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Payment ok</p>
+      <p><b>Out</b> Home</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Unlock features.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Restore Purchases</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Paywall/Account</p>
+      <p><b>Out</b> Restored → NothingToRestore</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Manage Subscription</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> Store Manage | Cancel Web</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #888;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="toast">
+      <div class="k">toast</div>
+      <h3>Trial Started Toast</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Register</p>
+      <p><b>Out</b> Home</p>
+      <p><b>If</b> first register</p>
+      <p class="notes">3 días Pro.</p>
+    </article><article class="card" style="border:2px solid #C45C3E;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="push">
+      <div class="k">push</div>
+      <h3>Trial Ending Reminder</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Day 2</p>
+      <p><b>Out</b> Paywall</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #C45C3E" data-section="09 Payments" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Subscription Lapsed</h3>
+      <p class="sec">09 Payments</p>
+      <p><b>In</b> Launch</p>
+      <p><b>Out</b> Renew → Continue Free</p>
+      <p><b>If</b> expired</p>
+      <p class="notes">Downgrade features.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Account Home</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Más</p>
+      <p><b>Out</b> Edit Seeds → Legal → Pro → Delete → Logout</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Edit Personal Seeds</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> Saved → Validation</p>
+      <p><b>If</b> —</p>
+      <p class="notes">last4, issue date, city</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Fit Disconnect Confirm</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Seeds</p>
+      <p><b>Out</b> Disconnected</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Export My Data</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> Download JSON</p>
+      <p><b>If</b> Ley 1581</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Notification Prefs</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Account</p>
+      <p><b>Out</b> Saved</p>
+      <p><b>If</b> —</p>
+      <p class="notes">results|cutoff|marketing</p>
+    </article><article class="card" style="border:2px dotted #C45C3E;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="sheet">
+      <div class="k">sheet</div>
+      <h3>City Selector</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Seeds/Guest</p>
+      <p><b>Out</b> Saved</p>
+      <p><b>If</b> CO cities</p>
+      <p class="notes">Weather seed.</p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #0F5C63" data-section="10 Account" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Language</h3>
+      <p class="sec">10 Account</p>
+      <p><b>In</b> Settings</p>
+      <p><b>Out</b> Saved</p>
+      <p><b>If</b> es-CO only v1</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #555" data-section="11 Legal" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Terms</h3>
+      <p class="sec">11 Legal</p>
+      <p><b>In</b> Account/Onboarding</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #555" data-section="11 Legal" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Privacy Política</h3>
+      <p class="sec">11 Legal</p>
+      <p><b>In</b> Account/Onboarding</p>
+      <p><b>Out</b> Back</p>
+      <p><b>If</b> —</p>
+      <p class="notes"></p>
+    </article><article class="card" style="border:2px solid #0F5C63;border-left:6px solid #555" data-section="11 Legal" data-kind="screen">
+      <div class="k">screen</div>
+      <h3>Disclaimer Persistent Footer</h3>
+      <p class="sec">11 Legal</p>
+      <p><b>In</b> Generate/Home</p>
+      <p><b>Out</b> —</p>
+      <p><b>If</b> —</p>
+      <p class="notes">Always on ritual.</p>
+    </article><article class="card" style="border:2px solid #888;border-left:6px solid #555" data-section="11 Legal" data-kind="toast">
+      <div class="k">toast</div>
+      <h3>Misleading Claim Block</h3>
+      <p class="sec">11 Legal</p>
+      <p><b>In</b> Share composer</p>
+      <p><b>Out</b> Edit Share</p>
+      <p><b>If</b> banned words</p>
+      <p class="notes">garantizado etc.</p>
+    </article><article class="card" style="border:2px dashed #C45C3E;border-left:6px solid #555" data-section="11 Legal" data-kind="modal">
+      <div class="k">modal</div>
+      <h3>Colombia Only Notice</h3>
+      <p class="sec">11 Legal</p>
+      <p><b>In</b> Geo != CO optional</p>
+      <p><b>Out</b> Continue → Exit</p>
+      <p><b>If</b> v1 soft</p>
+      <p class="notes">Soft warn if IP abroad.</p>
+    </article></div>
+</section>
+
+<section id="alerts">
+  <table><thead><tr><th>ID</th><th>Name</th><th>Severity</th><th>Copy</th></tr></thead><tbody><tr><td>A01</td><td>Age gate fail</td><td><span class='sev blocking'>blocking</span></td><td>Menores no pueden usar Numeral.</td></tr><tr><td>A02</td><td>Under 18 DOB</td><td><span class='sev blocking'>blocking</span></td><td>Tu fecha indica menor de edad.</td></tr><tr><td>A03</td><td>OTP invalid</td><td><span class='sev inline'>inline</span></td><td>Código incorrecto. Intenta de nuevo.</td></tr><tr><td>A04</td><td>OTP locked</td><td><span class='sev modal'>modal</span></td><td>Demasiados intentos. Espera 15 min.</td></tr><tr><td>A05</td><td>Network offline</td><td><span class='sev banner'>banner</span></td><td>Sin conexión. Mostrando datos guardados.</td></tr><tr><td>A06</td><td>Context stale</td><td><span class='sev modal'>modal</span></td><td>El pulso del día tiene más de 6h. ¿Actualizar?</td></tr><tr><td>A07</td><td>Ingest delay</td><td><span class='sev banner'>banner</span></td><td>Resultado oficial aún no publicado. Reintentamos.</td></tr><tr><td>A08</td><td>Guest limit</td><td><span class='sev modal'>modal</span></td><td>Ya usaste tu combinación pública de hoy.</td></tr><tr><td>A09</td><td>Free personal limit</td><td><span class='sev modal'>modal</span></td><td>Pasa a Pro para más combinaciones personalizadas.</td></tr><tr><td>A10</td><td>Pro required OCR</td><td><span class='sev modal'>modal</span></td><td>Foto de tiquete es función Pro.</td></tr><tr><td>A11</td><td>Camera denied</td><td><span class='sev modal'>modal</span></td><td>Activa la cámara en Ajustes para escanear.</td></tr><tr><td>A12</td><td>Fit denied</td><td><span class='sev toast'>toast</span></td><td>Seguiremos sin pasos. Puedes conectar después.</td></tr><tr><td>A13</td><td>Notif denied</td><td><span class='sev toast'>toast</span></td><td>Sin avisos de resultados. Actívalos cuando quieras.</td></tr><tr><td>A14</td><td>Budget exceeded</td><td><span class='sev modal'>modal</span></td><td>Llegaste a tu tope semanal de juego registrado.</td></tr><tr><td>A15</td><td>Payment fail</td><td><span class='sev modal'>modal</span></td><td>No pudimos confirmar el pago.</td></tr><tr><td>A16</td><td>Payment pending</td><td><span class='sev modal'>modal</span></td><td>Pago en proceso. Te avisamos.</td></tr><tr><td>A17</td><td>Sub lapsed</td><td><span class='sev modal'>modal</span></td><td>Tu Pro terminó. Sigues en plan gratis.</td></tr><tr><td>A18</td><td>Session expired</td><td><span class='sev modal'>modal</span></td><td>Vuelve a iniciar sesión.</td></tr><tr><td>A19</td><td>Validation number</td><td><span class='sev inline'>inline</span></td><td>Ese formato no coincide con esta lotería.</td></tr><tr><td>A20</td><td>Duplicate ticket</td><td><span class='sev toast'>toast</span></td><td>Ese número ya está en Mis números.</td></tr><tr><td>A21</td><td>Draw cancelled</td><td><span class='sev banner'>banner</span></td><td>Sorteo cancelado/reprogramado por el operador.</td></tr><tr><td>A22</td><td>Source mismatch</td><td><span class='sev admin alert'>admin alert</span></td><td>Checksum resultado ≠ fuente oficial.</td></tr><tr><td>A23</td><td>Scraper down</td><td><span class='sev admin alert'>admin alert</span></td><td>Ingesta falló N veces.</td></tr><tr><td>A24</td><td>Banned share copy</td><td><span class='sev toast'>toast</span></td><td>Quita promesas de premio del mensaje.</td></tr><tr><td>A25</td><td>Delete account irreversible</td><td><span class='sev modal'>modal</span></td><td>Se borrarán cédula/Fit/consejos.</td></tr></tbody></table>
+</section>
+
+<section id="admin">
+  <div class="board"><article class='card admin'><div class='k'>screen</div><h3>Admin Login</h3><p>Ops only</p></article><article class='card admin'><div class='k'>screen</div><h3>Catalog List</h3><p>All lottery_id</p></article><article class='card admin'><div class='k'>screen</div><h3>Catalog Edit</h3><p>rules schedule cutoff source</p></article><article class='card admin'><div class='k'>modal</div><h3>Catalog Validate</h3><p>range/series conflicts</p></article><article class='card admin'><div class='k'>screen</div><h3>Daily Context Board</h3><p>TRM weather map date_COT</p></article><article class='card admin'><div class='k'>screen</div><h3>TRM Ingest Manual</h3><p>override Superfinanciera</p></article><article class='card admin'><div class='k'>screen</div><h3>Weather Ingest Status</h3><p>Open-Meteo per city</p></article><article class='card admin'><div class='k'>screen</div><h3>Results Ingest Queue</h3><p>pending|ok|fail</p></article><article class='card admin'><div class='k'>screen</div><h3>Result Manual Entry</h3><p>leading zeros series jackpot</p></article><article class='card admin'><div class='k'>modal</div><h3>Result Publish Confirm</h3><p>triggers matching job</p></article><article class='card admin'><div class='k'>screen</div><h3>Scraper Health</h3><p>per source last_ok</p></article><article class='card admin'><div class='k'>screen</div><h3>Override Blackout Date</h3><p>cancelled draws</p></article><article class='card admin'><div class='k'>screen</div><h3>Advice Audit Search</h3><p>UserAdviceLog</p></article><article class='card admin'><div class='k'>screen</div><h3>Honesty Dashboard</h3><p>hit rate vs random</p></article><article class='card admin'><div class='k'>screen</div><h3>Feature Flags</h3><p>tier gates</p></article><article class='card admin'><div class='k'>screen</div><h3>SKU Prices COP</h3><p>IAP product ids</p></article><article class='card admin'><div class='k'>screen</div><h3>Legal Copy Versions</h3><p>publish disclaimer vN</p></article><article class='card admin'><div class='k'>screen</div><h3>Push Campaign</h3><p>no minors targeting</p></article><article class='card admin'><div class='k'>screen</div><h3>User Support Lookup</h3><p>no full cédula display</p></article><article class='card admin'><div class='k'>screen</div><h3>GDPR-style Delete Op</h3><p>fulfill ARCO</p></article><article class='card admin'><div class='k'>toast</div><h3>Ingest Failure Alert</h3><p>Pager to ops</p></article><article class='card admin'><div class='k'>modal</div><h3>Checksum Mismatch Alert</h3><p>block publish</p></article></div>
+</section>
+
+<section id="defs">
+  <div class="flow"><ul><li><code>guest</code> — No account; public context only</li><li><code>registered_free</code> — Account + DOB; 1 personal combo/day</li><li><code>pro</code> — Active sub or trial</li><li><code>personalization_level</code> — Count of seeds used / max available (NOT win probability)</li><li><code>pulso_del_dia</code> — TRM + city weather/AQI + Fit D-1 + weekday</li><li><code>seed_breakdown</code> — JSON of inputs → digits for explain UI</li><li><code>cutoff</code> — draw_time_COT - cutoff_minutes_before</li><li><code>match_exact</code> — number (+ series if required) equal</li><li><code>match_approx</code> — lottery-specific aproximación rules</li><li><code>match_invertido</code> — digit permutation rules where game allows</li><li><code>context_stale</code> — DailyContextFeed age > 6h</li><li><code>honesty_baseline</code> — empirical hit rate ≈ random for UI transparency</li><li><code>colombia_only_v1</code> — Copy/legal/geo soft for CO</li><li><code>no_wagering</code> — Never accept bets or sell tickets in-app</li></ul></div>
+</section>
+
+<section id="brand">
+  <div class="brand">
+    <figure><img src="pulso-cifra-icon.jpg" alt="Pulso Cifra"/><figcaption><b>Pulso Cifra</b><br/>#1 recommended<br/>TRM+clima+Fit pulse</figcaption></figure>
+    <figure><img src="clave-hoy-icon.jpg" alt="Clave Hoy"/><figcaption><b>Clave Hoy</b><br/>#2<br/>Daily personal key</figcaption></figure>
+  </div>
+  <div class="flow">
+    <h2>AI naming (Gemini) — multi-source fit</h2>
+    <pre>Sources in the name story: cédula/fechas · TRM · weather/AQI · Fit · history · seeded chaos
+
+AVOID: Cifra Viva (collides with BR Catholic music app cifraviva.com.br / Play)
+AVOID: Numeral (sterile, weak multi-source hook)
+AVOID: Sintonía / Clave alone (radio collisions in CO)
+
+Top sticky:
+1 Pulso Cifra — live Colombia telemetry + numbers
+2 Clave Hoy — cédula + day → key
+3 Cruzar — cruzar datos + cruzar los dedos
+4 Ritual Cifra — habit loop
+5 Matiz / Trama — woven multi-thread
+
+Slogan for Pulso Cifra: La TRM, tus pasos y tu historia en cuatro números. / Números con contexto, cero carreta.
+Slogan for Clave Hoy: Tu cédula, tu día, tu combinación.</pre>
+  </div>
+</section>
+
+<footer>Ticket #5254 · Import frames JSON/CSV into Figma · Paste WORKFLOWS.md mermaid into FigJam Mermaid · Not a Coljuegos operator</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')];
+const sections=[...document.querySelectorAll('section')];
+tabs.forEach(b=>b.onclick=()=>{
+  tabs.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  sections.forEach(s=>s.classList.toggle('on', s.id===b.dataset.t));
+});
+const q=document.getElementById('q');
+const board=document.getElementById('board');
+q.oninput=()=>{
+  const v=q.value.toLowerCase();
+  [...board.children].forEach(c=>{
+    c.style.display=!v || c.textContent.toLowerCase().includes(v)?'':'none';
+  });
+};
+</script>
+</body>
+</html>

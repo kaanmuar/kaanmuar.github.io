@@ -1,0 +1,92 @@
+section,frame,kind,entry,exits,conditions,notes
+01 Onboarding,Splash,screen,Cold launch,AgeGate,,
+01 Onboarding,AgeGate +18,screen,Splash,Disclaimer|AgeReject,age_confirmed==true|age_confirmed==false,Hard gate. No skip.
+01 Onboarding,AgeReject,screen,AgeGate,ExitApp,age_confirmed==false,Menores no pueden continuar.
+01 Onboarding,Disclaimer Entertainment,screen,AgeGate,PathChooser,disclaimer_acked,3 legal lines + checkbox.
+01 Onboarding,PathChooser,screen,Disclaimer,GuestHome|RegisterOTP,,Explorar como Invitado | Personalizar mi suerte
+01 Onboarding,Register OTP Phone/Email,screen,PathChooser,VerifyOTP|RegisterError,channel valid,
+01 Onboarding,Verify OTP,screen,RegisterOTP,DOBCapture|OTPRetry,otp_ok|otp_fail|otp_locked,
+01 Onboarding,DOB Capture,screen,VerifyOTP,ConsentData|Under18Block,dob>=18|dob<18,Also seeds numerology.
+01 Onboarding,Under18 Block,screen,DOBCapture,ExitApp,dob<18,Delete partial account.
+01 Onboarding,Consent Data Ley 1581,screen,DOBCapture,OptionalSeeds|Home,terms_ok|privacy_ok,Separate checkboxes.
+01 Onboarding,Optional Seeds,screen,ConsentData,FitConnect|Home,skip allowed,cédula last4; issue date; city.
+01 Onboarding,Fit/Health Connect Explain,screen,OptionalSeeds,OSPermission|SkipFit|Home,,Why before system prompt.
+01 Onboarding,OS Permission Fit,system,FitConnect,Home|FitDenied,granted|denied,
+01 Onboarding,Notifications Explain,screen,Home first visit,OSNotif|SkipNotif,,
+01 Onboarding,Favorite Lotteries Picker,sheet,Home empty,Home,min 0,
+02 Auth,Login OTP,screen,Settings/Logout,Home|LoginError,,
+02 Auth,Logout Confirm,modal,Account,Login|Account,,
+02 Auth,Session Expired,modal,Any API 401,Login,,
+02 Auth,Delete Account Confirm,modal,Account,DeleteDone|Account,type DELETE,Habeas data.
+02 Auth,Delete Account Done,screen,DeleteConfirm,Splash,,
+03 Home,Guest Home,screen,PathChooser,LotteryHub|RegisterUpsell|Checker,guest,1 public combo CTA.
+03 Home,Registered Home,screen,Onboarding,LotteryHub|Ritual|MisNumeros|ProPaywall,authed,Sorteos de hoy by cutoff.
+03 Home,Empty Sorteos Today,screen,Home,CalendarFuturo,no draws today,
+03 Home,Cutoff Soon Banner,toast,Home <60m,LotteryHub HOY,cutoff<60m,
+03 Home,Offline Banner,toast,Any,Retry,!network,Cached results OK.
+04 Lottery Hub,Hub PASADO,screen,Home card,Search|Generate|Calendar|Compare,pane==PASADO,Per lottery_id.
+04 Lottery Hub,Hub HOY,screen,Home card,Search|Generate|Calendar|Compare,pane==HOY,Per lottery_id.
+04 Lottery Hub,Hub FUTURO,screen,Home card,Search|Generate|Calendar|Compare,pane==FUTURO,Per lottery_id.
+04 Lottery Hub,Lottery Index,screen,Más,Hub PASADO,,All Colombia games.
+04 Lottery Hub,Compare Lotteries,screen,PASADO,Hub,Pro or limited,
+04 Lottery Hub,Search Results,screen,PASADO,Draw Detail,query,date|#sorteo|number.
+04 Lottery Hub,Draw Detail,screen,Search,Back,,Winning + prize table.
+04 Lottery Hub,Hot Cold Chart,screen,PASADO,Back,window 30|full,Descriptive only disclaimer.
+04 Lottery Hub,Near Miss Ledger,screen,PASADO,Advice Detail,authed,
+05 Ritual,Pulso del Día,screen,HOY,Generate|SeedExplain,context loaded,TRM weather Fit pills.
+05 Ritual,Context Stale Warning,modal,Pulso,Refresh|ContinueAnyway,context_age>6h,
+05 Ritual,Generate Loading,screen,Generate CTA,Combo Reveal|GenerateError,,Card flip motion.
+05 Ritual,Combo Reveal,screen,Generate,Save|POS Card|Share|Regenerate,tier limits,Why bullets + personalization level.
+05 Ritual,Guest Limit Hit,modal,Generate,Register|Dismiss,guest && used_today,
+05 Ritual,Free Limit Hit,modal,Generate,ProPaywall|Dismiss,free && used_personal_today,
+05 Ritual,Seed Explain Detail,sheet,Combo Reveal,Back,,trm_last2; dob_day; etc.
+05 Ritual,Regenerate Confirm,modal,Combo Reveal,Generate|Keep,Pro unlimited | free warn,Spend/entropy note.
+05 Ritual,Save to Mis Números,toast,Save,MisNumeros,ok,
+05 Ritual,POS Ticket Card,screen,Combo Reveal,Brightness Max|Share|Back,,High contrast for lotero.
+05 Ritual,Share Sheet,system,Share,Back,,No win claims in share text.
+05 Ritual,Generate Error,modal,Generate,Retry|Support,5xx|timeout,
+06 Tickets,Mis Números Activos,screen,Home/Tab,Ticket Detail|Add Manual|Photo OCR,,
+06 Tickets,Add Manual Ticket,screen,Mis Números,Saved|ValidationError,format by lottery type,
+06 Tickets,Photo OCR Capture,screen,Mis Números Pro,OCR Review|CameraDenied,Pro,
+06 Tickets,OCR Review Edit,screen,OCR,Saved|Retake,,
+06 Tickets,Ticket Detail,screen,Mis Números,Match Recap|Delete,,
+06 Tickets,Delete Ticket Confirm,modal,Ticket Detail,Mis Números,,
+06 Tickets,Results Matching Job,backend,Post-draw ingest,Push Exact|Push Approx|Push None,,
+06 Tickets,Push Exact Win,system,Match,Match Recap,,Celebrate lightly; no $$$ claim.
+06 Tickets,Push Aproximación,system,Match,Match Recap,,
+06 Tickets,Push No Match,system,Match,Match Recap,notif prefs,Soft copy.
+06 Tickets,Match Recap,screen,Push/Ticket,Home|Next Ritual,,Official vs yours.
+06 Tickets,Manual Checker,screen,Guest/Más,Checker Result,,
+06 Tickets,Checker Result,screen,Checker,Back,,
+07 Plan,Weekly Pack Mon-Sun,screen,FUTURO,Day Detail|ProPaywall,,
+07 Plan,Countdown Widget,screen,FUTURO,HOY,draw upcoming,
+07 Plan,Jackpot Banner,screen,FUTURO,Hub,acumulado known,Source-labeled.
+08 Responsible,Spend Control Dashboard,screen,Más,Set Limit|Pause Notifs,authed,
+08 Responsible,Set Weekly Budget,sheet,Spend,Saved,COP >=0,
+08 Responsible,Budget Exceeded Soft Lock,modal,Save ticket / Generate,Raise Limit|Dismiss,spent>budget,Soft; not hard ban.
+08 Responsible,Juego Responsable Hub,screen,Más/Legal,External Help Links,,
+08 Responsible,Pause Notifications,sheet,Safer play,Saved,1d|7d|30d,
+09 Payments,Pro Paywall,screen,Limit/Upsell,IAP Monthly|IAP Annual|Web Checkout|Restore|Dismiss,,$12.900 / $99.900 / web $79.900
+09 Payments,IAP Purchase Sheet,system,Paywall,Pro Success|IAP Cancel|IAP Fail,iOS|Android,
+09 Payments,Web Wompi Checkout,screen,Paywall web,Wompi Redirect|Cancel,,Nequi PSE Bancolombia
+09 Payments,Wompi Redirect Return,screen,Wompi,Pro Success|Payment Pending|Payment Fail,,
+09 Payments,Payment Pending,modal,Return,Home refresh,status=pending,
+09 Payments,Payment Fail,modal,Return/IAP,Retry|Support,,
+09 Payments,Pro Success,screen,Payment ok,Home,,Unlock features.
+09 Payments,Restore Purchases,screen,Paywall/Account,Restored|NothingToRestore,,
+09 Payments,Manage Subscription,screen,Account,Store Manage | Cancel Web,,
+09 Payments,Trial Started Toast,toast,Register,Home,first register,3 días Pro.
+09 Payments,Trial Ending Reminder,push,Day 2,Paywall,,
+09 Payments,Subscription Lapsed,modal,Launch,Renew|Continue Free,expired,Downgrade features.
+10 Account,Account Home,screen,Más,Edit Seeds|Legal|Pro|Delete|Logout,,
+10 Account,Edit Personal Seeds,screen,Account,Saved|Validation,,last4; issue date; city
+10 Account,Fit Disconnect Confirm,modal,Seeds,Disconnected,,
+10 Account,Export My Data,screen,Account,Download JSON,Ley 1581,
+10 Account,Notification Prefs,screen,Account,Saved,,results|cutoff|marketing
+10 Account,City Selector,sheet,Seeds/Guest,Saved,CO cities,Weather seed.
+10 Account,Language,screen,Settings,Saved,es-CO only v1,
+11 Legal,Terms,screen,Account/Onboarding,Back,,
+11 Legal,Privacy Política,screen,Account/Onboarding,Back,,
+11 Legal,Disclaimer Persistent Footer,screen,Generate/Home,,,Always on ritual.
+11 Legal,Misleading Claim Block,toast,Share composer,Edit Share,banned words,garantizado etc.
+11 Legal,Colombia Only Notice,modal,Geo != CO optional,Continue|Exit,v1 soft,Soft warn if IP abroad.

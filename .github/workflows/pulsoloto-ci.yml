@@ -1,0 +1,39 @@
+# PulsoLoto package smoke — apps/pulsoloto npm test on fix/* branches (#5254 W12).
+name: PulsoLoto CI
+
+on:
+  push:
+    branches:
+      - 'fix/**'
+    paths:
+      - 'apps/pulsoloto/**'
+      - '.github/workflows/pulsoloto-ci.yml'
+
+concurrency:
+  group: pulsoloto-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: pulsoloto npm test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/pulsoloto
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Install Playwright (journey harness)
+        run: npm install --no-save playwright@1.65.2
+      - name: Install Chromium for Playwright
+        run: npx playwright install chromium --with-deps
+      - name: Run pulsoloto tests
+        run: npm test

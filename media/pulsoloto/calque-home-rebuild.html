@@ -1,0 +1,212 @@
+<!--
+  Rebuilt by calque from /Users/Apple/Documents/GitHub/kaanmuar.github.io/.worktrees/fix-5254-lottery-product-pack/media/pulsoloto/ref-phone-home-screen.png (338x654).
+
+  Colours, type sizes, spacing and radii below are measured from the image.
+  What could not be measured is listed here rather than invented:
+    ! 3 of 22 text runs read below 70% confidence. Check these strings before trusting them.
+    - 16 regions read as graphics rather than type and became icon placeholders.
+    - 4 photographic regions were found, the largest covering 5% of the page. A screenshot holds these only at the size they were displayed; run with --assets to keep them.
+    - 24 marks were too small or too doubtful to be anything and were left out.
+    - The type face is a metric-compatible stack, not an identification. A typeface cannot be told from a screenshot with any honesty.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1'us pulsos,</title>
+<style>
+:root {
+  --background: #d1d3d5;
+  --surface: #f8f9f7;
+  --text: #151514;
+  --muted: #252524;
+  --accent: #0a7073;
+  --on-accent: #ffffff;
+  --border: #babcbe;
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: 12px;
+  --text-heading: 30px;
+  --weight-heading: 500;
+  --leading-heading: 1.1;
+  --text-subheading: 17px;
+  --weight-subheading: 400;
+  --leading-subheading: 1.25;
+  --text-body: 13px;
+  --weight-body: 400;
+  --leading-body: 1.5;
+  --text-label: 11px;
+  --weight-label: 400;
+  --leading-label: 1.5;
+  --text-caption: 9px;
+  --weight-caption: 700;
+  --leading-caption: 1.5;
+
+  --unit: 6px;
+  --container: 321px;
+  --gutter: 6px;
+
+  --radius-sm: 33px;
+  --radius-md: 34px;
+  --radius-lg: 34px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section { width: 100%; position: relative; }
+
+/*
+  Text over a photograph. The measured colour is kept — it is what the design
+  used — and a shadow is added because a crop from a screenshot is never quite
+  the same picture as the original asset, and type that was legible on one can
+  fall apart on the other.
+*/
+.section[style*="background-image"] .t-display,
+.section[style*="background-image"] .t-heading,
+.section[style*="background-image"] .t-subheading {
+  text-shadow: 0 1px 24px rgb(0 0 0 / 0.28);
+}
+
+/*
+  The measured content column, centred. The gutter is what is left over, so it
+  must not also be applied as padding — doing both subtracts it twice and the
+  content ends up at half the width it was measured at, which overflowed a nav
+  straight off the right of the page.
+*/
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.row { display: flex; gap: var(--row-gap, 32px); }
+.row > .col { min-width: 0; }
+.row-grid > .col { flex: 1 1 0; }
+.row-between { justify-content: space-between; align-items: center; }
+
+.col { display: flex; flex-direction: column; }
+
+.align-left   { align-items: flex-start; text-align: left; }
+.align-centre { align-items: center; text-align: center; }
+.align-right  { align-items: flex-end; text-align: right; }
+.align-justify { align-items: stretch; text-align: left; }
+
+.card {
+  background: var(--card-fill, var(--surface));
+  border-radius: var(--card-radius, var(--radius-md));
+  padding: var(--card-padding, 24px);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+.t-display   { font-size: var(--text-display, 48px);   font-weight: var(--weight-display, 700);   line-height: var(--leading-display, 1.1); letter-spacing: -0.02em; }
+.t-heading   { font-size: var(--text-heading, 32px);   font-weight: var(--weight-heading, 700);   line-height: var(--leading-heading, 1.2); letter-spacing: -0.01em; }
+.t-subheading{ font-size: var(--text-subheading, 20px);font-weight: var(--weight-subheading, 500);line-height: var(--leading-subheading, 1.35); }
+.t-body      { font-size: var(--text-body, var(--body)); font-weight: var(--weight-body, 400);    line-height: var(--leading-body, 1.55); }
+.t-label     { font-size: var(--text-label, 14px);     font-weight: var(--weight-label, 500);     line-height: var(--leading-label, 1.4); }
+.t-caption   { font-size: var(--text-caption, 13px);   font-weight: var(--weight-caption, 400);   line-height: var(--leading-caption, 1.4); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+}
+.button-solid   { background: var(--btn-fill, var(--accent)); color: var(--btn-text, var(--on-accent)); }
+.button-outline { background: transparent; color: var(--btn-text, var(--text)); border: 1px solid var(--border); }
+.button-ghost   { background: transparent; color: var(--btn-text, var(--text)); }
+
+/*
+  A screenshot cannot say what was inside a picture, so the picture is a block
+  of the right size in the right colour rather than a stock photograph nobody
+  asked for. Replace the background with the real asset.
+*/
+.image {
+  background: var(--image-colour, var(--surface));
+  border-radius: var(--image-radius, 0);
+  width: 100%;
+}
+
+.icon {
+  display: inline-block;
+  background: currentColor;
+  border-radius: 3px;
+  opacity: 0.35;
+}
+
+nav .row { align-items: center; }
+
+@media (max-width: 760px) {
+  .row { flex-direction: column; }
+  .align-right { align-items: flex-start; text-align: left; }
+}
+
+</style>
+</head>
+<body>
+<section class="section" id="hero-1" style="background:#d9dcdf;padding-block:1px 19px">
+  <div class="wrap">
+          <div class="col align-centre card" style="--card-fill:#fbfaf6;--card-radius:34px;--card-padding:0px">
+        <span class="icon" style="width:22px;height:36px;color:#040404" aria-hidden="true"></span>
+        <span class="icon" style="width:88px;height:26px;color:#faf9f8" aria-hidden="true"></span>
+        <p class="t-body" style="font-size:12px;font-weight:500;color:#0a0a0a">9:41</p>
+        <p class="t-body" style="font-size:12px;font-weight:700;color:#070707">wll =</p>
+        <span class="icon" style="width:16px;height:7px;color:#c7c7c6" aria-hidden="true"></span>
+        <span class="icon" style="width:17px;height:17px;color:#121a1a" aria-hidden="true"></span>
+        <h3 class="t-subheading" style="font-size:17px;font-weight:300;color:#121211">© Colombia v</h3>
+        <p class="t-label" style="font-size:9px;font-weight:700;color:#275353">PULSO QUE TE CONECTA</p>
+        <span class="icon" style="width:33px;height:13px;color:#1d6c6d" aria-hidden="true"></span>
+        <h2 class="t-heading" style="font-size:30px;font-weight:500;color:#136a6a">1'us pulsos,</h2>
+        <span class="icon" style="width:30px;height:7px;color:#bc4f34" aria-hidden="true"></span>
+        <h2 class="t-heading" style="font-size:21px;font-weight:700;color:#b2513a">erte</h2>
+        <span class="icon" style="width:23px;height:10px;color:#c1593f" aria-hidden="true"></span>
+        <span class="icon" style="width:112px;height:10px;color:#bc563e" aria-hidden="true"></span>
+        <p class="t-body" style="font-size:14px;font-weight:400;color:#464646">PulsolLoto es energia, intuicién y oportunidad.</p>
+        <h2 class="t-heading" style="font-size:24px;font-weight:300;color:#ffe6d2">+18. Solo para adultos</h2>
+        <h2 class="t-heading" style="font-size:21px;font-weight:400;color:#deffff">Generar mi semilla</h2>
+        <p class="t-body" style="font-size:13px;font-weight:400;color:#c6f9fa">Crea tu combinacion desde tu pulso cardiaco</p>
+        <span class="icon" style="width:13px;height:11px;color:#15494a" aria-hidden="true"></span>
+        <span class="icon" style="width:14px;height:10px;color:#a9cbb4" aria-hidden="true"></span>
+        <span class="icon" style="width:119px;height:15px;color:#0a0909" aria-hidden="true"></span>
+        <p class="t-label" style="font-size:11px;font-weight:500;color:#396364">Ver todo</p>
+        <span class="icon" style="width:31px;height:29px;color:#235655" aria-hidden="true"></span>
+        <span class="icon" style="width:30px;height:28px;color:#8b4638" aria-hidden="true"></span>
+        <span class="icon" style="width:29px;height:29px;color:#954d3f" aria-hidden="true"></span>
+        <p class="t-body" style="font-size:12px;font-weight:400;color:#121110">Creamos tu</p>
+        <p class="t-body" style="font-size:12px;font-weight:400;color:#21201e">Obtén tus</p>
+        <p class="t-body" style="font-size:13px;font-weight:400;color:#262625">Mide tu pulso</p>
+        <p class="t-body" style="font-size:12px;font-weight:400;color:#1b1b1b">semilla Unica</p>
+        <h3 class="t-subheading" style="font-size:17px;font-weight:400;color:#211f1f">numeros</h3>
+      </div>
+  </div>
+</section>
+
+<section class="section" id="content-2" style="background:#c7d0d5;padding-block:18px 31px">
+  <div class="wrap">
+          <div class="col align-centre card" style="--card-fill:#fffffd;--card-radius:33px;--card-padding:0px">
+        <span class="icon" style="width:18px;height:21px;color:#090909" aria-hidden="true"></span>
+        <span class="icon" style="width:24px;height:17px;color:#1f1f1f" aria-hidden="true"></span>
+        <h2 class="t-heading" style="font-size:22px;font-weight:300;color:#060607">\ Inicio</h2>
+        <p class="t-body" style="font-size:12px;font-weight:400;color:#201f1f">Generar</p>
+        <p class="t-body" style="font-size:12px;font-weight:400;color:#151515">Perfil</p>
+        <p class="t-label" style="font-size:11px;font-weight:500;color:#242323">Mis tickets</p>
+      </div>
+  </div>
+</section>
+</body>
+</html>

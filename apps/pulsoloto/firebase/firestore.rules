@@ -1,0 +1,9 @@
+rules_version = '2';
+// PulsoLoto W8 stub — swap in when wiring real Firebase project.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/tickets/{ticketId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

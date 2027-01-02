@@ -1,0 +1,19 @@
+:root{
+  --pl-color-cream: #F7F3EB;
+  --pl-color-paper: #FFFDF8;
+  --pl-color-forest: #0F4F45;
+  --pl-color-forestDeep: #0D5C52;
+  --pl-color-teal: #0A7073;
+  --pl-color-terra: #C4725C;
+  --pl-color-ink: #1A1A1A;
+  --pl-color-muted: #6B6B6B;
+  --pl-font-display: Fraunces, Georgia, serif;
+  --pl-font-ui: Figtree, system-ui, sans-serif;
+  --pl-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pl-radius-card: 16px;
+  --pl-radius-pill: 999px;
+  --pl-radius-phone: 42px;
+  --pl-space-screenX: 16px;
+  --pl-space-cardPad: 12px;
+  --pl-space-section: 16px;
+}

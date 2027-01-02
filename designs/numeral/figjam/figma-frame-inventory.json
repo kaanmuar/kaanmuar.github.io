@@ -1,0 +1,1461 @@
+{
+  "product": "Pulso Cifra / Clave Hoy (working; was Numeral)",
+  "ticket": 5254,
+  "frames": [
+    {
+      "section": "01 Onboarding",
+      "frame": "Splash",
+      "kind": "screen",
+      "entry": "Cold launch",
+      "exits": [
+        "AgeGate"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "AgeGate +18",
+      "kind": "screen",
+      "entry": "Splash",
+      "exits": [
+        "Disclaimer",
+        "AgeReject"
+      ],
+      "conditions": [
+        "age_confirmed==true",
+        "age_confirmed==false"
+      ],
+      "notes": "Hard gate. No skip."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "AgeReject",
+      "kind": "screen",
+      "entry": "AgeGate",
+      "exits": [
+        "ExitApp"
+      ],
+      "conditions": [
+        "age_confirmed==false"
+      ],
+      "notes": "Menores no pueden continuar."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Disclaimer Entertainment",
+      "kind": "screen",
+      "entry": "AgeGate",
+      "exits": [
+        "PathChooser"
+      ],
+      "conditions": [
+        "disclaimer_acked"
+      ],
+      "notes": "3 legal lines + checkbox."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "PathChooser",
+      "kind": "screen",
+      "entry": "Disclaimer",
+      "exits": [
+        "GuestHome",
+        "RegisterOTP"
+      ],
+      "conditions": [],
+      "notes": "Explorar como Invitado | Personalizar mi suerte"
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Register OTP Phone/Email",
+      "kind": "screen",
+      "entry": "PathChooser",
+      "exits": [
+        "VerifyOTP",
+        "RegisterError"
+      ],
+      "conditions": [
+        "channel valid"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Verify OTP",
+      "kind": "screen",
+      "entry": "RegisterOTP",
+      "exits": [
+        "DOBCapture",
+        "OTPRetry"
+      ],
+      "conditions": [
+        "otp_ok",
+        "otp_fail",
+        "otp_locked"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "DOB Capture",
+      "kind": "screen",
+      "entry": "VerifyOTP",
+      "exits": [
+        "ConsentData",
+        "Under18Block"
+      ],
+      "conditions": [
+        "dob>=18",
+        "dob<18"
+      ],
+      "notes": "Also seeds numerology."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Under18 Block",
+      "kind": "screen",
+      "entry": "DOBCapture",
+      "exits": [
+        "ExitApp"
+      ],
+      "conditions": [
+        "dob<18"
+      ],
+      "notes": "Delete partial account."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Consent Data Ley 1581",
+      "kind": "screen",
+      "entry": "DOBCapture",
+      "exits": [
+        "OptionalSeeds",
+        "Home"
+      ],
+      "conditions": [
+        "terms_ok",
+        "privacy_ok"
+      ],
+      "notes": "Separate checkboxes."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Optional Seeds",
+      "kind": "screen",
+      "entry": "ConsentData",
+      "exits": [
+        "FitConnect",
+        "Home"
+      ],
+      "conditions": [
+        "skip allowed"
+      ],
+      "notes": "cédula last4, issue date, city."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Fit/Health Connect Explain",
+      "kind": "screen",
+      "entry": "OptionalSeeds",
+      "exits": [
+        "OSPermission",
+        "SkipFit",
+        "Home"
+      ],
+      "conditions": [],
+      "notes": "Why before system prompt."
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "OS Permission Fit",
+      "kind": "system",
+      "entry": "FitConnect",
+      "exits": [
+        "Home",
+        "FitDenied"
+      ],
+      "conditions": [
+        "granted",
+        "denied"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Notifications Explain",
+      "kind": "screen",
+      "entry": "Home first visit",
+      "exits": [
+        "OSNotif",
+        "SkipNotif"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "01 Onboarding",
+      "frame": "Favorite Lotteries Picker",
+      "kind": "sheet",
+      "entry": "Home empty",
+      "exits": [
+        "Home"
+      ],
+      "conditions": [
+        "min 0"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "02 Auth",
+      "frame": "Login OTP",
+      "kind": "screen",
+      "entry": "Settings/Logout",
+      "exits": [
+        "Home",
+        "LoginError"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "02 Auth",
+      "frame": "Logout Confirm",
+      "kind": "modal",
+      "entry": "Account",
+      "exits": [
+        "Login",
+        "Account"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "02 Auth",
+      "frame": "Session Expired",
+      "kind": "modal",
+      "entry": "Any API 401",
+      "exits": [
+        "Login"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "02 Auth",
+      "frame": "Delete Account Confirm",
+      "kind": "modal",
+      "entry": "Account",
+      "exits": [
+        "DeleteDone",
+        "Account"
+      ],
+      "conditions": [
+        "type DELETE"
+      ],
+      "notes": "Habeas data."
+    },
+    {
+      "section": "02 Auth",
+      "frame": "Delete Account Done",
+      "kind": "screen",
+      "entry": "DeleteConfirm",
+      "exits": [
+        "Splash"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "03 Home",
+      "frame": "Guest Home",
+      "kind": "screen",
+      "entry": "PathChooser",
+      "exits": [
+        "LotteryHub",
+        "RegisterUpsell",
+        "Checker"
+      ],
+      "conditions": [
+        "guest"
+      ],
+      "notes": "1 public combo CTA."
+    },
+    {
+      "section": "03 Home",
+      "frame": "Registered Home",
+      "kind": "screen",
+      "entry": "Onboarding",
+      "exits": [
+        "LotteryHub",
+        "Ritual",
+        "MisNumeros",
+        "ProPaywall"
+      ],
+      "conditions": [
+        "authed"
+      ],
+      "notes": "Sorteos de hoy by cutoff."
+    },
+    {
+      "section": "03 Home",
+      "frame": "Empty Sorteos Today",
+      "kind": "screen",
+      "entry": "Home",
+      "exits": [
+        "CalendarFuturo"
+      ],
+      "conditions": [
+        "no draws today"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "03 Home",
+      "frame": "Cutoff Soon Banner",
+      "kind": "toast",
+      "entry": "Home <60m",
+      "exits": [
+        "LotteryHub HOY"
+      ],
+      "conditions": [
+        "cutoff<60m"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "03 Home",
+      "frame": "Offline Banner",
+      "kind": "toast",
+      "entry": "Any",
+      "exits": [
+        "Retry"
+      ],
+      "conditions": [
+        "!network"
+      ],
+      "notes": "Cached results OK."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Hub PASADO",
+      "kind": "screen",
+      "entry": "Home card",
+      "exits": [
+        "Search",
+        "Generate",
+        "Calendar",
+        "Compare"
+      ],
+      "conditions": [
+        "pane==PASADO"
+      ],
+      "notes": "Per lottery_id."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Hub HOY",
+      "kind": "screen",
+      "entry": "Home card",
+      "exits": [
+        "Search",
+        "Generate",
+        "Calendar",
+        "Compare"
+      ],
+      "conditions": [
+        "pane==HOY"
+      ],
+      "notes": "Per lottery_id."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Hub FUTURO",
+      "kind": "screen",
+      "entry": "Home card",
+      "exits": [
+        "Search",
+        "Generate",
+        "Calendar",
+        "Compare"
+      ],
+      "conditions": [
+        "pane==FUTURO"
+      ],
+      "notes": "Per lottery_id."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Lottery Index",
+      "kind": "screen",
+      "entry": "Más",
+      "exits": [
+        "Hub PASADO"
+      ],
+      "conditions": [],
+      "notes": "All Colombia games."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Compare Lotteries",
+      "kind": "screen",
+      "entry": "PASADO",
+      "exits": [
+        "Hub"
+      ],
+      "conditions": [
+        "Pro or limited"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Search Results",
+      "kind": "screen",
+      "entry": "PASADO",
+      "exits": [
+        "Draw Detail"
+      ],
+      "conditions": [
+        "query"
+      ],
+      "notes": "date|#sorteo|number."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Draw Detail",
+      "kind": "screen",
+      "entry": "Search",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": "Winning + prize table."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Hot Cold Chart",
+      "kind": "screen",
+      "entry": "PASADO",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [
+        "window 30|full"
+      ],
+      "notes": "Descriptive only disclaimer."
+    },
+    {
+      "section": "04 Lottery Hub",
+      "frame": "Near Miss Ledger",
+      "kind": "screen",
+      "entry": "PASADO",
+      "exits": [
+        "Advice Detail"
+      ],
+      "conditions": [
+        "authed"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Pulso del Día",
+      "kind": "screen",
+      "entry": "HOY",
+      "exits": [
+        "Generate",
+        "SeedExplain"
+      ],
+      "conditions": [
+        "context loaded"
+      ],
+      "notes": "TRM weather Fit pills."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Context Stale Warning",
+      "kind": "modal",
+      "entry": "Pulso",
+      "exits": [
+        "Refresh",
+        "ContinueAnyway"
+      ],
+      "conditions": [
+        "context_age>6h"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Generate Loading",
+      "kind": "screen",
+      "entry": "Generate CTA",
+      "exits": [
+        "Combo Reveal",
+        "GenerateError"
+      ],
+      "conditions": [],
+      "notes": "Card flip motion."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Combo Reveal",
+      "kind": "screen",
+      "entry": "Generate",
+      "exits": [
+        "Save",
+        "POS Card",
+        "Share",
+        "Regenerate"
+      ],
+      "conditions": [
+        "tier limits"
+      ],
+      "notes": "Why bullets + personalization level."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Guest Limit Hit",
+      "kind": "modal",
+      "entry": "Generate",
+      "exits": [
+        "Register",
+        "Dismiss"
+      ],
+      "conditions": [
+        "guest && used_today"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Free Limit Hit",
+      "kind": "modal",
+      "entry": "Generate",
+      "exits": [
+        "ProPaywall",
+        "Dismiss"
+      ],
+      "conditions": [
+        "free && used_personal_today"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Seed Explain Detail",
+      "kind": "sheet",
+      "entry": "Combo Reveal",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": "trm_last2, dob_day, etc."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Regenerate Confirm",
+      "kind": "modal",
+      "entry": "Combo Reveal",
+      "exits": [
+        "Generate",
+        "Keep"
+      ],
+      "conditions": [
+        "Pro unlimited | free warn"
+      ],
+      "notes": "Spend/entropy note."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Save to Mis Números",
+      "kind": "toast",
+      "entry": "Save",
+      "exits": [
+        "MisNumeros"
+      ],
+      "conditions": [
+        "ok"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "POS Ticket Card",
+      "kind": "screen",
+      "entry": "Combo Reveal",
+      "exits": [
+        "Brightness Max",
+        "Share",
+        "Back"
+      ],
+      "conditions": [],
+      "notes": "High contrast for lotero."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Share Sheet",
+      "kind": "system",
+      "entry": "Share",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": "No win claims in share text."
+    },
+    {
+      "section": "05 Ritual",
+      "frame": "Generate Error",
+      "kind": "modal",
+      "entry": "Generate",
+      "exits": [
+        "Retry",
+        "Support"
+      ],
+      "conditions": [
+        "5xx|timeout"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Mis Números Activos",
+      "kind": "screen",
+      "entry": "Home/Tab",
+      "exits": [
+        "Ticket Detail",
+        "Add Manual",
+        "Photo OCR"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Add Manual Ticket",
+      "kind": "screen",
+      "entry": "Mis Números",
+      "exits": [
+        "Saved",
+        "ValidationError"
+      ],
+      "conditions": [
+        "format by lottery type"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Photo OCR Capture",
+      "kind": "screen",
+      "entry": "Mis Números Pro",
+      "exits": [
+        "OCR Review",
+        "CameraDenied"
+      ],
+      "conditions": [
+        "Pro"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "OCR Review Edit",
+      "kind": "screen",
+      "entry": "OCR",
+      "exits": [
+        "Saved",
+        "Retake"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Ticket Detail",
+      "kind": "screen",
+      "entry": "Mis Números",
+      "exits": [
+        "Match Recap",
+        "Delete"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Delete Ticket Confirm",
+      "kind": "modal",
+      "entry": "Ticket Detail",
+      "exits": [
+        "Mis Números"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Results Matching Job",
+      "kind": "backend",
+      "entry": "Post-draw ingest",
+      "exits": [
+        "Push Exact",
+        "Push Approx",
+        "Push None"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Push Exact Win",
+      "kind": "system",
+      "entry": "Match",
+      "exits": [
+        "Match Recap"
+      ],
+      "conditions": [],
+      "notes": "Celebrate lightly; no $$$ claim."
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Push Aproximación",
+      "kind": "system",
+      "entry": "Match",
+      "exits": [
+        "Match Recap"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Push No Match",
+      "kind": "system",
+      "entry": "Match",
+      "exits": [
+        "Match Recap"
+      ],
+      "conditions": [
+        "notif prefs"
+      ],
+      "notes": "Soft copy."
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Match Recap",
+      "kind": "screen",
+      "entry": "Push/Ticket",
+      "exits": [
+        "Home",
+        "Next Ritual"
+      ],
+      "conditions": [],
+      "notes": "Official vs yours."
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Manual Checker",
+      "kind": "screen",
+      "entry": "Guest/Más",
+      "exits": [
+        "Checker Result"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "06 Tickets",
+      "frame": "Checker Result",
+      "kind": "screen",
+      "entry": "Checker",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "07 Plan",
+      "frame": "Weekly Pack Mon-Sun",
+      "kind": "screen",
+      "entry": "FUTURO",
+      "exits": [
+        "Day Detail",
+        "ProPaywall"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "07 Plan",
+      "frame": "Countdown Widget",
+      "kind": "screen",
+      "entry": "FUTURO",
+      "exits": [
+        "HOY"
+      ],
+      "conditions": [
+        "draw upcoming"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "07 Plan",
+      "frame": "Jackpot Banner",
+      "kind": "screen",
+      "entry": "FUTURO",
+      "exits": [
+        "Hub"
+      ],
+      "conditions": [
+        "acumulado known"
+      ],
+      "notes": "Source-labeled."
+    },
+    {
+      "section": "08 Responsible",
+      "frame": "Spend Control Dashboard",
+      "kind": "screen",
+      "entry": "Más",
+      "exits": [
+        "Set Limit",
+        "Pause Notifs"
+      ],
+      "conditions": [
+        "authed"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "08 Responsible",
+      "frame": "Set Weekly Budget",
+      "kind": "sheet",
+      "entry": "Spend",
+      "exits": [
+        "Saved"
+      ],
+      "conditions": [
+        "COP >=0"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "08 Responsible",
+      "frame": "Budget Exceeded Soft Lock",
+      "kind": "modal",
+      "entry": "Save ticket / Generate",
+      "exits": [
+        "Raise Limit",
+        "Dismiss"
+      ],
+      "conditions": [
+        "spent>budget"
+      ],
+      "notes": "Soft, not hard ban."
+    },
+    {
+      "section": "08 Responsible",
+      "frame": "Juego Responsable Hub",
+      "kind": "screen",
+      "entry": "Más/Legal",
+      "exits": [
+        "External Help Links"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "08 Responsible",
+      "frame": "Pause Notifications",
+      "kind": "sheet",
+      "entry": "Safer play",
+      "exits": [
+        "Saved"
+      ],
+      "conditions": [
+        "1d|7d|30d"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Pro Paywall",
+      "kind": "screen",
+      "entry": "Limit/Upsell",
+      "exits": [
+        "IAP Monthly",
+        "IAP Annual",
+        "Web Checkout",
+        "Restore",
+        "Dismiss"
+      ],
+      "conditions": [],
+      "notes": "$12.900 / $99.900 / web $79.900"
+    },
+    {
+      "section": "09 Payments",
+      "frame": "IAP Purchase Sheet",
+      "kind": "system",
+      "entry": "Paywall",
+      "exits": [
+        "Pro Success",
+        "IAP Cancel",
+        "IAP Fail"
+      ],
+      "conditions": [
+        "iOS|Android"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Web Wompi Checkout",
+      "kind": "screen",
+      "entry": "Paywall web",
+      "exits": [
+        "Wompi Redirect",
+        "Cancel"
+      ],
+      "conditions": [],
+      "notes": "Nequi PSE Bancolombia"
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Wompi Redirect Return",
+      "kind": "screen",
+      "entry": "Wompi",
+      "exits": [
+        "Pro Success",
+        "Payment Pending",
+        "Payment Fail"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Payment Pending",
+      "kind": "modal",
+      "entry": "Return",
+      "exits": [
+        "Home refresh"
+      ],
+      "conditions": [
+        "status=pending"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Payment Fail",
+      "kind": "modal",
+      "entry": "Return/IAP",
+      "exits": [
+        "Retry",
+        "Support"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Pro Success",
+      "kind": "screen",
+      "entry": "Payment ok",
+      "exits": [
+        "Home"
+      ],
+      "conditions": [],
+      "notes": "Unlock features."
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Restore Purchases",
+      "kind": "screen",
+      "entry": "Paywall/Account",
+      "exits": [
+        "Restored",
+        "NothingToRestore"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Manage Subscription",
+      "kind": "screen",
+      "entry": "Account",
+      "exits": [
+        "Store Manage | Cancel Web"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Trial Started Toast",
+      "kind": "toast",
+      "entry": "Register",
+      "exits": [
+        "Home"
+      ],
+      "conditions": [
+        "first register"
+      ],
+      "notes": "3 días Pro."
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Trial Ending Reminder",
+      "kind": "push",
+      "entry": "Day 2",
+      "exits": [
+        "Paywall"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "09 Payments",
+      "frame": "Subscription Lapsed",
+      "kind": "modal",
+      "entry": "Launch",
+      "exits": [
+        "Renew",
+        "Continue Free"
+      ],
+      "conditions": [
+        "expired"
+      ],
+      "notes": "Downgrade features."
+    },
+    {
+      "section": "10 Account",
+      "frame": "Account Home",
+      "kind": "screen",
+      "entry": "Más",
+      "exits": [
+        "Edit Seeds",
+        "Legal",
+        "Pro",
+        "Delete",
+        "Logout"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "10 Account",
+      "frame": "Edit Personal Seeds",
+      "kind": "screen",
+      "entry": "Account",
+      "exits": [
+        "Saved",
+        "Validation"
+      ],
+      "conditions": [],
+      "notes": "last4, issue date, city"
+    },
+    {
+      "section": "10 Account",
+      "frame": "Fit Disconnect Confirm",
+      "kind": "modal",
+      "entry": "Seeds",
+      "exits": [
+        "Disconnected"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "10 Account",
+      "frame": "Export My Data",
+      "kind": "screen",
+      "entry": "Account",
+      "exits": [
+        "Download JSON"
+      ],
+      "conditions": [
+        "Ley 1581"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "10 Account",
+      "frame": "Notification Prefs",
+      "kind": "screen",
+      "entry": "Account",
+      "exits": [
+        "Saved"
+      ],
+      "conditions": [],
+      "notes": "results|cutoff|marketing"
+    },
+    {
+      "section": "10 Account",
+      "frame": "City Selector",
+      "kind": "sheet",
+      "entry": "Seeds/Guest",
+      "exits": [
+        "Saved"
+      ],
+      "conditions": [
+        "CO cities"
+      ],
+      "notes": "Weather seed."
+    },
+    {
+      "section": "10 Account",
+      "frame": "Language",
+      "kind": "screen",
+      "entry": "Settings",
+      "exits": [
+        "Saved"
+      ],
+      "conditions": [
+        "es-CO only v1"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "11 Legal",
+      "frame": "Terms",
+      "kind": "screen",
+      "entry": "Account/Onboarding",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "11 Legal",
+      "frame": "Privacy Política",
+      "kind": "screen",
+      "entry": "Account/Onboarding",
+      "exits": [
+        "Back"
+      ],
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "section": "11 Legal",
+      "frame": "Disclaimer Persistent Footer",
+      "kind": "screen",
+      "entry": "Generate/Home",
+      "exits": [],
+      "conditions": [],
+      "notes": "Always on ritual."
+    },
+    {
+      "section": "11 Legal",
+      "frame": "Misleading Claim Block",
+      "kind": "toast",
+      "entry": "Share composer",
+      "exits": [
+        "Edit Share"
+      ],
+      "conditions": [
+        "banned words"
+      ],
+      "notes": "garantizado etc."
+    },
+    {
+      "section": "11 Legal",
+      "frame": "Colombia Only Notice",
+      "kind": "modal",
+      "entry": "Geo != CO optional",
+      "exits": [
+        "Continue",
+        "Exit"
+      ],
+      "conditions": [
+        "v1 soft"
+      ],
+      "notes": "Soft warn if IP abroad."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "A01",
+      "name": "Age gate fail",
+      "severity": "blocking",
+      "copy": "Menores no pueden usar Numeral."
+    },
+    {
+      "id": "A02",
+      "name": "Under 18 DOB",
+      "severity": "blocking",
+      "copy": "Tu fecha indica menor de edad."
+    },
+    {
+      "id": "A03",
+      "name": "OTP invalid",
+      "severity": "inline",
+      "copy": "Código incorrecto. Intenta de nuevo."
+    },
+    {
+      "id": "A04",
+      "name": "OTP locked",
+      "severity": "modal",
+      "copy": "Demasiados intentos. Espera 15 min."
+    },
+    {
+      "id": "A05",
+      "name": "Network offline",
+      "severity": "banner",
+      "copy": "Sin conexión. Mostrando datos guardados."
+    },
+    {
+      "id": "A06",
+      "name": "Context stale",
+      "severity": "modal",
+      "copy": "El pulso del día tiene más de 6h. ¿Actualizar?"
+    },
+    {
+      "id": "A07",
+      "name": "Ingest delay",
+      "severity": "banner",
+      "copy": "Resultado oficial aún no publicado. Reintentamos."
+    },
+    {
+      "id": "A08",
+      "name": "Guest limit",
+      "severity": "modal",
+      "copy": "Ya usaste tu combinación pública de hoy."
+    },
+    {
+      "id": "A09",
+      "name": "Free personal limit",
+      "severity": "modal",
+      "copy": "Pasa a Pro para más combinaciones personalizadas."
+    },
+    {
+      "id": "A10",
+      "name": "Pro required OCR",
+      "severity": "modal",
+      "copy": "Foto de tiquete es función Pro."
+    },
+    {
+      "id": "A11",
+      "name": "Camera denied",
+      "severity": "modal",
+      "copy": "Activa la cámara en Ajustes para escanear."
+    },
+    {
+      "id": "A12",
+      "name": "Fit denied",
+      "severity": "toast",
+      "copy": "Seguiremos sin pasos. Puedes conectar después."
+    },
+    {
+      "id": "A13",
+      "name": "Notif denied",
+      "severity": "toast",
+      "copy": "Sin avisos de resultados. Actívalos cuando quieras."
+    },
+    {
+      "id": "A14",
+      "name": "Budget exceeded",
+      "severity": "modal",
+      "copy": "Llegaste a tu tope semanal de juego registrado."
+    },
+    {
+      "id": "A15",
+      "name": "Payment fail",
+      "severity": "modal",
+      "copy": "No pudimos confirmar el pago."
+    },
+    {
+      "id": "A16",
+      "name": "Payment pending",
+      "severity": "modal",
+      "copy": "Pago en proceso. Te avisamos."
+    },
+    {
+      "id": "A17",
+      "name": "Sub lapsed",
+      "severity": "modal",
+      "copy": "Tu Pro terminó. Sigues en plan gratis."
+    },
+    {
+      "id": "A18",
+      "name": "Session expired",
+      "severity": "modal",
+      "copy": "Vuelve a iniciar sesión."
+    },
+    {
+      "id": "A19",
+      "name": "Validation number",
+      "severity": "inline",
+      "copy": "Ese formato no coincide con esta lotería."
+    },
+    {
+      "id": "A20",
+      "name": "Duplicate ticket",
+      "severity": "toast",
+      "copy": "Ese número ya está en Mis números."
+    },
+    {
+      "id": "A21",
+      "name": "Draw cancelled",
+      "severity": "banner",
+      "copy": "Sorteo cancelado/reprogramado por el operador."
+    },
+    {
+      "id": "A22",
+      "name": "Source mismatch",
+      "severity": "admin alert",
+      "copy": "Checksum resultado ≠ fuente oficial."
+    },
+    {
+      "id": "A23",
+      "name": "Scraper down",
+      "severity": "admin alert",
+      "copy": "Ingesta falló N veces."
+    },
+    {
+      "id": "A24",
+      "name": "Banned share copy",
+      "severity": "toast",
+      "copy": "Quita promesas de premio del mensaje."
+    },
+    {
+      "id": "A25",
+      "name": "Delete account irreversible",
+      "severity": "modal",
+      "copy": "Se borrarán cédula/Fit/consejos."
+    }
+  ],
+  "admin_frames": [
+    {
+      "frame": "Admin Login",
+      "kind": "screen",
+      "notes": "Ops only"
+    },
+    {
+      "frame": "Catalog List",
+      "kind": "screen",
+      "notes": "All lottery_id"
+    },
+    {
+      "frame": "Catalog Edit",
+      "kind": "screen",
+      "notes": "rules schedule cutoff source"
+    },
+    {
+      "frame": "Catalog Validate",
+      "kind": "modal",
+      "notes": "range/series conflicts"
+    },
+    {
+      "frame": "Daily Context Board",
+      "kind": "screen",
+      "notes": "TRM weather map date_COT"
+    },
+    {
+      "frame": "TRM Ingest Manual",
+      "kind": "screen",
+      "notes": "override Superfinanciera"
+    },
+    {
+      "frame": "Weather Ingest Status",
+      "kind": "screen",
+      "notes": "Open-Meteo per city"
+    },
+    {
+      "frame": "Results Ingest Queue",
+      "kind": "screen",
+      "notes": "pending|ok|fail"
+    },
+    {
+      "frame": "Result Manual Entry",
+      "kind": "screen",
+      "notes": "leading zeros series jackpot"
+    },
+    {
+      "frame": "Result Publish Confirm",
+      "kind": "modal",
+      "notes": "triggers matching job"
+    },
+    {
+      "frame": "Scraper Health",
+      "kind": "screen",
+      "notes": "per source last_ok"
+    },
+    {
+      "frame": "Override Blackout Date",
+      "kind": "screen",
+      "notes": "cancelled draws"
+    },
+    {
+      "frame": "Advice Audit Search",
+      "kind": "screen",
+      "notes": "UserAdviceLog"
+    },
+    {
+      "frame": "Honesty Dashboard",
+      "kind": "screen",
+      "notes": "hit rate vs random"
+    },
+    {
+      "frame": "Feature Flags",
+      "kind": "screen",
+      "notes": "tier gates"
+    },
+    {
+      "frame": "SKU Prices COP",
+      "kind": "screen",
+      "notes": "IAP product ids"
+    },
+    {
+      "frame": "Legal Copy Versions",
+      "kind": "screen",
+      "notes": "publish disclaimer vN"
+    },
+    {
+      "frame": "Push Campaign",
+      "kind": "screen",
+      "notes": "no minors targeting"
+    },
+    {
+      "frame": "User Support Lookup",
+      "kind": "screen",
+      "notes": "no full cédula display"
+    },
+    {
+      "frame": "GDPR-style Delete Op",
+      "kind": "screen",
+      "notes": "fulfill ARCO"
+    },
+    {
+      "frame": "Ingest Failure Alert",
+      "kind": "toast",
+      "notes": "Pager to ops"
+    },
+    {
+      "frame": "Checksum Mismatch Alert",
+      "kind": "modal",
+      "notes": "block publish"
+    }
+  ],
+  "definitions": {
+    "guest": "No account; public context only",
+    "registered_free": "Account + DOB; 1 personal combo/day",
+    "pro": "Active sub or trial",
+    "personalization_level": "Count of seeds used / max available (NOT win probability)",
+    "pulso_del_dia": "TRM + city weather/AQI + Fit D-1 + weekday",
+    "seed_breakdown": "JSON of inputs → digits for explain UI",
+    "cutoff": "draw_time_COT - cutoff_minutes_before",
+    "match_exact": "number (+ series if required) equal",
+    "match_approx": "lottery-specific aproximación rules",
+    "match_invertido": "digit permutation rules where game allows",
+    "context_stale": "DailyContextFeed age > 6h",
+    "honesty_baseline": "empirical hit rate ≈ random for UI transparency",
+    "colombia_only_v1": "Copy/legal/geo soft for CO",
+    "no_wagering": "Never accept bets or sell tickets in-app"
+  }
+}

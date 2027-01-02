@@ -1,0 +1,30 @@
+{
+	"name": "pulsoloto",
+	"version": "0.0.1",
+	"private": true,
+	"description": "PulsoLoto PWA — Colombia entertainment lottery advisor (+18, no wagering)",
+	"scripts": {
+		"test:engine": "node shared/pulse-engine.test.js",
+		"test:wave0": "node tests/journeys/run-wave0.js",
+		"test:wave1": "node tests/journeys/run-wave1.js",
+		"test:wave2": "node tests/journeys/run-wave2.js",
+		"test:wave3": "node tests/journeys/run-wave3.js",
+		"test:wave4": "node tests/journeys/run-wave4.js",
+		"test:wave5": "node tests/journeys/run-wave5.js",
+		"test:wave6": "node tests/journeys/run-wave6.js",
+		"test:wave7": "node tests/journeys/run-wave7.js",
+		"test:wave8": "node tests/journeys/run-wave8.js",
+		"test:wave9": "node tests/journeys/run-wave9.js",
+		"test:wave10": "node tests/journeys/run-wave10.js",
+		"test:wave11": "node tests/journeys/run-wave11.js",
+		"test:wave12": "node tests/journeys/run-wave12.js",
+		"test:functions": "node tests/functions/wompi-webhook.test.js",
+		"test:wave13": "npm run test:functions && node tests/journeys/run-wave13.js",
+		"test:wave14": "node tests/journeys/run-wave14.js",
+		"test:wave15": "node tests/journeys/run-wave15.js",
+		"build:static": "node scripts/build-static.js",
+		"verify:dist": "node scripts/verify-dist.js",
+		"test": "npm run test:engine && npm run test:wave0 && npm run test:wave1 && npm run test:wave2 && npm run test:wave3 && npm run test:wave4 && npm run test:wave5 && npm run test:wave6 && npm run test:wave7 && npm run test:wave8 && npm run test:wave9 && npm run test:wave10 && npm run test:wave11 && npm run test:wave12 && npm run test:wave13 && npm run test:wave14 && npm run test:wave15",
+		"serve": "python3 -m http.server 8810 -d web"
+	}
+}
