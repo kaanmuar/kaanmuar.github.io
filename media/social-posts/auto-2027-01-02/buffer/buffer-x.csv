@@ -1,64 +1,65 @@
 Text,Image URL,Tags,Posting Time
-"vattenfall.nl: 66. First fix: speed.
-
-Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.
-
-carlosandmunoz.com/qa-review?live=u-vattenfall-nl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vattenfall-nl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/01-u-vattenfall-nl.jpg","","2027-01-03 08:35"
-"vazoux.com: 43. First fix: AI crawler access.
+"vidaxl.lv: 39. What slipped: AI crawler access.
 
 Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
 
-carlosandmunoz.com/qa-review?live=u-vazoux-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vazoux-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/02-u-vazoux-com.jpg","","2027-01-04 13:25"
-"vca.lv: 40. Start here: button names.
+carlosandmunoz.com/qa-review?live=u-vidaxl-lv&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vidaxl-lv","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/01-u-vidaxl-lv.jpg","","2027-01-03 08:35"
+"vidikids.com: 48. The gap: consent.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-https://carlosandmunoz.com/qa-review.html?live=u-vca-lv&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vca-lv
-#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/03-u-vca-lv.jpg","","2027-01-05 11:35"
-"vdl.np-downloader.com: 58. The miss: broken links.
+carlosandmunoz.com/qa-review?live=u-vidikids-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vidikids-com
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/02-u-vidikids-com.jpg","","2027-01-04 13:25"
+"vienna-bio-dent.at: 76. The gap: text contrast.
 
-Check your own links after each release, and fix or redirect every…
+Keep body text at a 4.5:1 contrast ratio or more against its background.
 
-carlosandmunoz.com/qa-review?live=u-vdl-np-downloader-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vdl-np-downloader-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/04-u-vdl-np-downloader-com.jpg","","2027-01-06 09:50"
-"velascoabogadosycia.cl: 56. The miss: broken links.
+carlosandmunoz.com/qa-review?live=u-vienna-bio-dent-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vienna-bio-dent-at
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/03-u-vienna-bio-dent-at.jpg","","2027-01-05 11:35"
+"vigaire.com: 45. First fix: broken links.
 
-Check your own links after each release, and fix or redirect every…
+Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-velascoabogadosycia-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-velascoabogadosycia-cl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/05-u-velascoabogadosycia-cl.jpg","","2027-01-07 16:55"
-"vendosuauto.com: 47. The miss: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-vigaire-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vigaire-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/04-u-vigaire-com.jpg","","2027-01-06 09:50"
+"vini.pf: 45. The miss: form labels.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-carlosandmunoz.com/qa-review?live=u-vendosuauto-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vendosuauto-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/06-u-vendosuauto-com.jpg","","2027-01-08 16:05"
-"veniracristo.org: 37. First fix: broken links.
+carlosandmunoz.com/qa-review?live=u-vini-pf&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vini-pf","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/05-u-vini-pf.jpg","","2027-01-07 16:55"
+"vikendovepeceni.cz: 51. Start here: form labels.
 
-Check your own links after each release, and fix or redirect every one that answers…
+Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-veniracristo-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-veniracristo-org","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/07-u-veniracristo-org.jpg","","2027-01-09 15:30"
-"ventaselectronicas.cl: 53. The miss: form labels.
+carlosandmunoz.com/qa-review?live=u-vikendovepeceni-cz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vikendovepeceni-cz","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/06-u-vikendovepeceni-cz.jpg","","2027-01-08 16:05"
+"villegasresto.com.ar: 37. The miss: real-user speed.
 
-Give every input a visible label tied to it with for and id. Screen…
+Start with the largest image on the first screen: size it, compress…
 
-carlosandmunoz.com/qa-review?live=u-ventaselectronicas-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ventaselectronicas-cl","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/08-u-ventaselectronicas-cl.jpg","","2027-01-10 11:15"
-"veranvior.cl: 52. The miss: button names.
+carlosandmunoz.com/qa-review?live=u-villegasresto-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-villegasresto-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/07-u-villegasresto-com-ar.jpg","","2027-01-09 15:30"
+"vincoed.com: 30. Start here: AI crawler access.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block…
 
-carlosandmunoz.com/qa-review?live=u-veranvior-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-veranvior-cl
-#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/09-u-veranvior-cl.jpg","","2027-01-11 14:10"
-"verychat.io: 58. First fix: canonicals.
+carlosandmunoz.com/qa-review?live=u-vincoed-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vincoed-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/08-u-vincoed-com.jpg","","2027-01-10 11:15"
+"vinmec.com: 61. What slipped: duplicate tags.
 
-Point each page's canonical at itself, unless it really is a copy of another page.
+Load each measurement tag once, from one place, so every visit counts once.
 
-carlosandmunoz.com/qa-review?live=u-verychat-io&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-verychat-io
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/10-u-verychat-io.jpg","","2027-01-12 14:25"
-"verywellhealth.com: 60. Start here: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-vinmec-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vinmec-com
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/09-u-vinmec-com.jpg","","2027-01-11 14:10"
+"vipgameshub.com: 47. First fix: broken links.
 
-Decide per bot in robots.txt: allow the answer engines you want to be…
+Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-verywellhealth-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-verywellhealth-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/11-u-verywellhealth-com.jpg","","2027-01-13 16:10"
-"vesturkirkjan.fo: 63. First fix: schema fields.
+carlosandmunoz.com/qa-review?live=u-vipgameshub-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vipgameshub-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/10-u-vipgameshub-com.jpg","","2027-01-12 14:25"
+"viralesenred.com: 61. What slipped: meta descriptions.
 
-Fill the required properties of each JSON-LD type, then test it in the Rich…
+Write a description of about 150 characters for each key page, so you…
 
-carlosandmunoz.com/qa-review?live=u-vesturkirkjan-fo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-vesturkirkjan-fo","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/12-u-vesturkirkjan-fo.jpg","","2027-01-14 13:00"
+carlosandmunoz.com/qa-review?live=u-viralesenred-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-viralesenred-com","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/11-u-viralesenred-com.jpg","","2027-01-13 16:10"
+"virelectrical.ie: 67. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce…
+
+carlosandmunoz.com/qa-review?live=u-virelectrical-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-virelectrical-ie","https://carlosandmunoz.com/media/social-posts/auto-2027-01-02/feed/12-u-virelectrical-ie.jpg","","2027-01-14 13:00"

@@ -1299,9 +1299,5 @@
   "an-duplicate",
   "geo-crawlers"
  ],
- "socialPending": {
-  "batch": "auto-2027-01-02",
-  "count": 12,
-  "at": "2027-01-02T11:07:02.636Z"
- }
+ "socialPending": null
 }
