@@ -1,0 +1,49 @@
+---
+description: Multi-agent + multi-AI quality strategy for site changes and UI/front/app design — always apply
+alwaysApply: true
+---
+# Multi-agent quality strategy
+
+Every site change Carlos requests ships through a multi-agent / multi-AI loop. Aim for delivery that is tested, confirmed, audited, and merge-ready (treat the bar as ~99.99% quality: no silent skips of test, audit, or a clear ship decision).
+
+Repo rules still win (worktree, ticket, preflight, media-review, token-habits). This rule adds who must review the work—not a license to skip those.
+
+## Default strategies
+
+### Site / product change requests (non-design-primary)
+Use **4 agents + AIs**:
+
+| Role | Job |
+|------|-----|
+| **Developer** | Implement the change in the ticket worktree |
+| **Tester** | Prove it (unit / Playwright / targeted checks; screenshots when UI-visible) |
+| **Auditor** | Review for regressions, security/privacy, a11y, parity with existing patterns |
+| **Decisioner** | Explicit ship / fix / no-go; no “looks fine” without evidence |
+
+### UI / front / apps design work
+Use **5 agents + AIs**:
+
+| Role | Job |
+|------|-----|
+| **Creator** | Propose concepts / copy / structure |
+| **Designer** | Visual system, layout, motion, brand fit (follow frontend design rules) |
+| **Evaluator** | Compare options; pick with reasons |
+| **Tester** | Verify on desktop + mobile; real browser evidence |
+| **Auditor** | Accessibility, contrast, clutter, brand-test, regression vs design system |
+
+When a request is both a product change and a design surface, run the **5-role** path for the UI and keep Developer/Tester/Auditor/Decisioner coverage for the code path (roles may be the same subagents with clear hats).
+
+## How to run it
+
+- Prefer cheap/parallel **subagents** (explore, generalPurpose, Bugbot/security when asked) over one long monologue—especially over 70% plan.
+- Name the role in the subagent prompt (“You are Tester: …”).
+- Decisioner speaks last with a short verdict and what’s left.
+- Do not claim done until Tester and Auditor have concrete evidence (commands, screenshots, or check results).
+
+## Better strategy override
+
+When the work must be tested, confirmed, audited, and delivered at high quality, you may ask another AI (e.g. Gemini web, or a strong subagent) which multi-agent strategy fits better than the defaults above.
+
+- If it proposes a **clearly better** role split or loop for this ticket, **apply that** for the ticket and note the chosen strategy in the PR/ticket briefly.
+- Do not invent endless roles; keep the loop bounded and evidence-based.
+- Defaults above remain the fallback when no better strategy is offered.
