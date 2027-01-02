@@ -10055,6 +10055,28 @@
    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fres.cloudinary.com%2Fcloudinary-marketing%2Fimages%2Fc_fill%2Cw_1208%2Ff_auto%2Cq_auto%2Fv1797445634%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta%2FBlog_What_s_new_in_Product_Gallery_v2_and_a_first_look_at_the_2.1_accessibility_beta.png",
    "youtube": "",
    "cat": "Accessibility"
+  },
+  {
+   "id": "pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+   "text": "Via Hacker News, by aiunpacks, 2027-01-01.",
+   "url": "https://github.com/openai/codex/issues/71902",
+   "image": "https://opengraph.githubassets.com/67d2c76710c6f6160a282cd55db52997f488edb89b2abcc9e43e325be8b79c3c/openai/codex/issues/71902",
+   "youtube": "",
+   "cat": "Analytics"
+  },
+  {
+   "id": "pick/i-audited-28-shopify-saas-sites-for-chatgpt-perplexity-readi",
+   "date": "2027-01-01",
+   "lang": "en",
+   "title": "I Audited 28 Shopify & SaaS Sites for ChatGPT/Perplexity Readiness: 100% of Reachable Stores Missed Return-Policy Schema",
+   "text": "Most \"Generative Engine Optimization (GEO)\" advice online falls into two traps: Overpromising:...\n\nVia DEV, by Momo, 2026-12-28.",
+   "url": "https://dev.to/xingmxteam/i-audited-28-shopify-saas-sites-for-chatgptperplexity-readiness-100-of-reachable-stores-missed-526d",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2l48ulovhdd2djgcocc6.png",
+   "youtube": "",
+   "cat": "GEO"
   }
  ],
  "decisions": {
@@ -10251,6 +10273,7 @@
   "31de1bccd120": "approved",
   "321c93954325": "approved",
   "327e48e2058d": "approved",
+  "32cc0a7aa8e2": "approved",
   "32e2a65cb58d": "approved",
   "335ae1e11a5d": "approved",
   "3382f3121487": "approved",
@@ -10775,6 +10798,7 @@
   "c950f24b93de": "approved",
   "c953335464d3": "approved",
   "c98570e7099e": "approved",
+  "c9c891e44580": "approved",
   "ca6aadc23b61": "approved",
   "ca95132422b0": "approved",
   "caf1761a5c42": "approved",

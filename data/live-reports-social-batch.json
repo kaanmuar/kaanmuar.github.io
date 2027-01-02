@@ -1,0 +1,404 @@
+{
+ "batch": "auto-2027-01-02",
+ "at": "2027-01-02T00:22:44.418Z",
+ "posts": [
+  {
+   "id": "u-vattenfall-nl",
+   "host": "vattenfall.nl",
+   "title": [
+    "vattenfall.nl: {overall}.",
+    "*The gap: speed.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But lighthouse scores performance 21/100 on mobile.",
+   "action": "Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.",
+   "tags": [
+    "WebPerformance",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:01:24.710Z",
+   "pages": 20,
+   "overall": 66,
+   "areas": {
+    "SEO": 75,
+    "GEO": 85,
+    "Analytics": 86,
+    "Security": 61,
+    "Accessibility": 37,
+    "Performance": 55
+   },
+   "fixLines": [
+    "// PF-01: www.vattenfall.nl arrives inside an…",
+    "expect(res.status()).toBeLessThan(400);",
+    "expect(Date.now() - started).toBeLessThan(800);",
+    "expect(body.length).toBeLessThan(1500000);"
+   ],
+   "caseId": "PF-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-vazoux-com",
+   "host": "vazoux.com",
+   "title": [
+    "vazoux.com: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:01:56.600Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 75,
+    "GEO": 47,
+    "Analytics": 36,
+    "Security": 0,
+    "Accessibility": 55,
+    "Performance": 53
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-vca-lv",
+   "host": "vca.lv",
+   "title": [
+    "vca.lv: {overall}.",
+    "*What slipped: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:02:37.844Z",
+   "pages": 20,
+   "overall": 40,
+   "areas": {
+    "SEO": 64,
+    "GEO": 72,
+    "Analytics": 97,
+    "Security": 0,
+    "Accessibility": 11,
+    "Performance": 16
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-vdl-np-downloader-com",
+   "host": "vdl.np-downloader.com",
+   "title": [
+    "vdl.np-downloader.com: {overall}.",
+    "*Start here: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 6 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:03:03.900Z",
+   "pages": 7,
+   "overall": 58,
+   "areas": {
+    "SEO": 18,
+    "GEO": 77,
+    "Analytics": 51,
+    "Security": 46,
+    "Accessibility": 79,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-velascoabogadosycia-cl",
+   "host": "velascoabogadosycia.cl",
+   "title": [
+    "velascoabogadosycia.cl: {overall}.",
+    "*First fix: broken links.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 14 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:04:21.521Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 54,
+    "Accessibility": 43,
+    "Performance": 78
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-vendosuauto-com",
+   "host": "vendosuauto.com",
+   "title": [
+    "vendosuauto.com: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:05:02.015Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 62,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 46,
+    "Accessibility": 0,
+    "Performance": 39
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-veniracristo-org",
+   "host": "veniracristo.org",
+   "title": [
+    "veniracristo.org: {overall}.",
+    "*Start here: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 9 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:06:04.394Z",
+   "pages": 10,
+   "overall": 37,
+   "areas": {
+    "SEO": 26,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 39,
+    "Accessibility": 1,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-ventaselectronicas-cl",
+   "host": "ventaselectronicas.cl",
+   "title": [
+    "ventaselectronicas.cl: {overall}.",
+    "*First fix: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:06:51.608Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 86,
+    "Security": 39,
+    "Accessibility": 14,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// FM-01: Fields on ventaselectronicas.cl have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-veranvior-cl",
+   "host": "veranvior.cl",
+   "title": [
+    "veranvior.cl: {overall}.",
+    "*What slipped: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:07:17.699Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 44,
+    "Security": 46,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-verychat-io",
+   "host": "verychat.io",
+   "title": [
+    "verychat.io: {overall}.",
+    "*The miss: canonicals.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.",
+   "action": "Point each page's canonical at itself, unless it really is a copy of another page.",
+   "tags": [
+    "SEO",
+    "Canonical",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:07:45.913Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 59,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 24,
+    "Accessibility": 44,
+    "Performance": 64
+   },
+   "fixLines": [
+    "// CT-02: The canonical link on…",
+    "await page.goto(BASE + \"/en/\");",
+    "expect(found).toBe(1);"
+   ],
+   "caseId": "CT-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-verywellhealth-com",
+   "host": "verywellhealth.com",
+   "title": [
+    "verywellhealth.com: {overall}.",
+    "*First fix: AI crawler access.*"
+   ],
+   "body": "Every page has a title, and model-training crawlers are blocked by choice. But 7 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:08:44.094Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 100,
+    "GEO": 47,
+    "Analytics": 13,
+    "Security": 40,
+    "Accessibility": 86,
+    "Performance": 68
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-vesturkirkjan-fo",
+   "host": "vesturkirkjan.fo",
+   "title": [
+    "vesturkirkjan.fo: {overall}.",
+    "*Start here: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 13 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2027-01-02T00:09:53.538Z",
+   "pages": 13,
+   "overall": 63,
+   "areas": {
+    "SEO": 48,
+    "GEO": 77,
+    "Analytics": 94,
+    "Security": 54,
+    "Accessibility": 26,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  }
+ ]
+}

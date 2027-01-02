@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T23:17:21.841Z",
+ "updatedAt": "2027-01-02T00:32:15.151Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2873,6 +2873,11 @@
     "views": 1
    }
   },
+  "auto-2026-11-27/03-u-co-computrabajo-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-28/01-u-denner-ch": {
    "telegram": {
     "views": 1
@@ -2890,6 +2895,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-11-28/02-u-dedatec-de": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-29/01-u-dentology-com-mx": {
@@ -6127,6 +6137,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-27/12-u-spasenses-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-28/01-u-sundoviz-com": {
    "telegram": {
     "views": 1
@@ -6175,6 +6190,16 @@
     "views": 1
    }
   },
+  "auto-2026-12-28/10-u-summervgame-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-28/11-u-summitracing-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/01-u-tcd-ie": {
    "telegram": {
     "views": 1
@@ -6200,7 +6225,17 @@
     "views": 1
    }
   },
+  "auto-2026-12-29/06-u-tecniclima-pt": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-29/07-u-tecnico-electricista-caracas-org": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-29/08-u-tecnicobre2000-com": {
    "telegram": {
     "views": 1
    }
@@ -6220,6 +6255,16 @@
     "views": 1
    }
   },
+  "auto-2026-12-30/04-u-tomanifesto-gr": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-30/05-u-top-services-be": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-30/06-u-tophaandbold-dk": {
    "telegram": {
     "views": 1
@@ -6231,6 +6276,16 @@
    }
   },
   "auto-2026-12-31/01-u-twinsfun-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-31/02-u-typedeal-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-31/03-u-uacm-edu-mx": {
    "telegram": {
     "views": 1
    }
@@ -8954,6 +9009,16 @@
     "views": 1
    }
   },
+  "runs-100/74-bibliotecanacional": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/75-supersalud": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9852,17 +9917,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 856,
-   "answered": 828,
-   "insights": 828,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ARzT6f4Kj8r6bh8Np_9ZulA\"}"
+   "asked": 859,
+   "answered": 831,
+   "insights": 831,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ATPxeSlp8r0J0QXXTTtqBf5\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2027-01-01T23:17:21.841Z",
+   "at": "2027-01-02T00:32:15.151Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -10070,6 +10135,10 @@
     },
     {
      "date": "2027-01-01",
+     "members": 3
+    },
+    {
+     "date": "2027-01-02",
      "members": 3
     }
    ]

@@ -1,5 +1,5 @@
 {
- "since": "2027-01-01T23:00:46.269Z",
+ "since": "2027-01-02T00:21:07.156Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1266,14 +1266,30 @@
   "unizar.es": "2027-01-01",
   "unl.edu.ar": "2027-01-01",
   "unlu.edu.ar": "2027-01-01",
-  "unsta.edu.ar": "2027-01-01"
+  "unsta.edu.ar": "2027-01-01",
+  "vattenfall.nl": "2027-01-02",
+  "vazoux.com": "2027-01-02",
+  "vca.lv": "2027-01-02",
+  "vdl.np-downloader.com": "2027-01-02",
+  "velascoabogadosycia.cl": "2027-01-02",
+  "vendosuauto.com": "2027-01-02",
+  "veniracristo.org": "2027-01-02",
+  "ventaselectronicas.cl": "2027-01-02",
+  "veranvior.cl": "2027-01-02",
+  "verychat.io": "2027-01-02",
+  "verywellhealth.com": "2027-01-02",
+  "vesturkirkjan.fo": "2027-01-02"
  },
  "recent": [
-  "an-firing",
-  "pf-home",
-  "a11y-labels",
-  "an-firing",
-  "a11y-lang"
+  "seo-schema-props",
+  "geo-crawlers",
+  "seo-canonical-away",
+  "ax-button-name",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2027-01-02",
+  "count": 12,
+  "at": "2027-01-02T00:22:44.521Z"
+ }
 }

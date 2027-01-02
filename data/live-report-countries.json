@@ -3484,6 +3484,19 @@
    ],
    "at": "2026-12-10"
   },
+  "braincomputing.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "brandlyit.com": {
    "country": "AG",
    "scope": "country",
@@ -10369,6 +10382,19 @@
    ],
    "at": "2026-11-17"
   },
+  "farport.co": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "Partita IVA printed (legal/contact page)",
+    "address names IT (legal/contact page)",
+    "written in it, spoken in IT"
+   ],
+   "at": "2027-01-02"
+  },
   "farsonsdirect.com": {
    "country": "MT",
    "scope": "country",
@@ -11571,6 +11597,19 @@
     "written in es, spoken in AR"
    ],
    "at": "2026-11-12"
+  },
+  "gebsoftware.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "phone +390696848870",
+    "locale it-IT",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
   },
   "ged.com.do": {
    "country": "DO",
@@ -13345,6 +13384,19 @@
     "locale fr-FR"
    ],
    "at": "2026-12-31"
+  },
+  "hotelroyalsantina.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +3906448751",
+    "phone +390644875898 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "hotelterminuslyon.com": {
    "country": "FR",
@@ -20124,6 +20176,19 @@
    ],
    "at": "2026-11-09"
   },
+  "otiumhotel.eu": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +39 0640410547 (legal/contact page)",
+    "locale it-IT"
+   ],
+   "at": "2027-01-02"
+  },
   "otpbanka.me": {
    "country": "ME",
    "scope": "country",
@@ -22605,6 +22670,19 @@
    ],
    "at": "2026-12-09"
   },
+  "regenesy.ai": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry IT",
+    "schema.org addressCountry IT (legal/contact page)",
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)"
+   ],
+   "at": "2027-01-02"
+  },
   "regionalstudies.com.pk": {
    "country": "PK",
    "scope": "country",
@@ -24561,6 +24639,19 @@
     "written in is"
    ],
    "at": "2026-11-09"
+  },
+  "shsitalia.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed",
+    "Partita IVA printed (legal/contact page)",
+    "phone +390697615189",
+    "phone +390697615189 (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "siemens.com": {
    "country": "",
@@ -26571,6 +26662,19 @@
     "address names CR"
    ],
    "at": "2026-11-09"
+  },
+  "tecoda.com": {
+   "country": "IT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "Partita IVA printed (legal/contact page)",
+    "phone +39.06.78349256 (legal/contact page)",
+    "locale it-IT",
+    "locale it-IT (legal/contact page)"
+   ],
+   "at": "2027-01-02"
   },
   "tecpoint.ws": {
    "country": "HN",

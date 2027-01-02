@@ -685,6 +685,18 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-31/feed/03-u-uacm-edu-mx.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Codex Desktop sends raw Git diffs to analytics with analytics disabled</title>
+      <link>https://carlosandmunoz.com/social/pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic.html</link>
+      <guid isPermaLink="false">pick/codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Analytics</category>
+      <description>Via Hacker News, by aiunpacks, 2027-01-01.
+
+https://github.com/openai/codex/issues/71902</description>
+      <media:content url="https://opengraph.githubassets.com/67d2c76710c6f6160a282cd55db52997f488edb89b2abcc9e43e325be8b79c3c/openai/codex/issues/71902" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-162249: minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o.html</link>
       <guid isPermaLink="false">pick/cve-2026-162249-minimatch-cache-poisoning-through-defaults-o</guid>
@@ -725,6 +737,20 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-30. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-rx28-c24h-x234</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>I Audited 28 Shopify &amp; SaaS Sites for ChatGPT/Perplexity Readiness: 100% of Reachable Stores Missed Return-Policy Schema</title>
+      <link>https://carlosandmunoz.com/social/pick/i-audited-28-shopify-saas-sites-for-chatgpt-perplexity-readi.html</link>
+      <guid isPermaLink="false">pick/i-audited-28-shopify-saas-sites-for-chatgpt-perplexity-readi</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Most &quot;Generative Engine Optimization (GEO)&quot; advice online falls into two traps: Overpromising:...
+
+Via DEV, by Momo, 2026-12-28.
+
+https://dev.to/xingmxteam/i-audited-28-shopify-saas-sites-for-chatgptperplexity-readiness-100-of-reachable-stores-missed-526d</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2l48ulovhdd2djgcocc6.png" medium="image"/>
     </item>
     <item>
       <title>SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)</title>
@@ -929,46 +955,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #JavaScript #Programming #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/10-u-spartoo-com.jpg" length="191357" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/10-u-spartoo-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sparx-learning.com: 58. The gap: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-27/11-u-sparx-learning-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-27/11-u-sparx-learning-com</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 27 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-sparx-learning-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Automation #SRE #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/11-u-sparx-learning-com.jpg" length="201758" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/11-u-sparx-learning-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sudentista.com: 48. Start here: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-28/07-u-sudentista-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-28/07-u-sudentista-com</guid>
-      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.
-
-The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 28 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-sudentista-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-28/feed/07-u-sudentista-com.jpg" length="214310" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-28/feed/07-u-sudentista-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
